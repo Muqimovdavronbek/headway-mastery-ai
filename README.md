@@ -12,8 +12,13 @@
 [![Gemini AI](https://img.shields.io/badge/AI_Tutor-Gemini_3.5_Flash_Lite-10B981?style=for-the-badge&logo=googlegemini&logoColor=white)](https://aistudio.google.com)
 [![Offline First](https://img.shields.io/badge/Storage-Hive_Offline--First-F59E0B?style=for-the-badge)](https://docs.hivedb.dev)
 [![Tests](https://img.shields.io/badge/Tests-13%2F13_Passed-10B981?style=for-the-badge)](#tekshiruv-va-testlar)
+[![Release APK](https://img.shields.io/badge/Download_APK-v1.0.0-10B981?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Muqimovdavronbek/headway-mastery-ai/releases/tag/v1.0.0)
 
 *Android, iOS va Web uchun ishlab chiqilgan • 100% tabiiy o‘zbek (lotin) interfeysi • Oflayn xotira + Jonli Gemini AI Ustoz*
+
+### Android APK yuklab olish (v1.0.0)
+- [**Headway_Mastery_AI_v1.0.0_arm64.apk (20 MB — Tavsiya etiladi)**](https://github.com/Muqimovdavronbek/headway-mastery-ai/releases/download/v1.0.0/Headway_Mastery_AI_v1.0.0_arm64.apk)
+- [**Headway_Mastery_AI_v1.0.0_universal.apk (57 MB — Barcha Android qurilmalar)**](https://github.com/Muqimovdavronbek/headway-mastery-ai/releases/download/v1.0.0/Headway_Mastery_AI_v1.0.0_universal.apk)
 
 </div>
 
