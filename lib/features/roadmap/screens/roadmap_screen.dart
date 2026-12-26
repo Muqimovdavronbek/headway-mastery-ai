@@ -62,13 +62,29 @@ class _RoadmapScreenState extends ConsumerState<RoadmapScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        title: Row(
           children: [
-            Text('Headway Mastery AI'),
-            Text(
-              '25 kunlik 74 mavzuli yo‘l xaritasi',
-              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(10),
+              child: Image.asset(
+                'assets/images/app_logo.png',
+                width: 34,
+                height: 34,
+                fit: BoxFit.cover,
+              ),
+            ),
+            const SizedBox(width: 10),
+            const Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Headway Mastery AI'),
+                  Text(
+                    '25 kunlik 74 mavzuli yo‘l xaritasi',
+                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
+                  ),
+                ],
+              ),
             ),
           ],
         ),
