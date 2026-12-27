@@ -1,12 +1,13 @@
 import 'dart:convert';
-import 'dart:math';
 
 import 'package:http/http.dart' as http;
 
+import '../../data/curriculum_seed.dart';
 import '../../data/models/chat_message_model.dart';
 import '../../data/models/exercise_models.dart';
 import '../../data/models/topic_model.dart';
 import '../../data/models/vocab_card_model.dart';
+import '../../data/vocab_seed.dart';
 
 /// Context snapshot injected into every AI Tutor prompt.
 class TutorLearningContext {
@@ -177,6 +178,50 @@ class AiTutorService {
     );
   }
 
+  List<Map<String, dynamic>> _buildValidGeminiContents(
+    List<AiChatMessage> history,
+    String userMessage,
+  ) {
+    final recent =
+        history.length > 10 ? history.sublist(history.length - 10) : history;
+    final firstUserIdx = recent.indexWhere((m) => m.isUser);
+    final trimmedHistory =
+        firstUserIdx == -1 ? <AiChatMessage>[] : recent.sublist(firstUserIdx);
+
+    final turns = <Map<String, dynamic>>[];
+    for (final msg in trimmedHistory) {
+      final role = msg.isUser ? 'user' : 'model';
+      final text = msg.text.trim();
+      if (text.isEmpty) continue;
+      if (turns.isNotEmpty && turns.last['role'] == role) {
+        final parts = turns.last['parts'] as List<dynamic>;
+        final first = parts.first as Map<String, dynamic>;
+        first['text'] = '${first['text']}\n\n$text';
+      } else {
+        turns.add({
+          'role': role,
+          'parts': [
+            {'text': text},
+          ],
+        });
+      }
+    }
+
+    if (turns.isNotEmpty && turns.last['role'] == 'user') {
+      final parts = turns.last['parts'] as List<dynamic>;
+      final first = parts.first as Map<String, dynamic>;
+      first['text'] = '${first['text']}\n\n$userMessage';
+    } else {
+      turns.add({
+        'role': 'user',
+        'parts': [
+          {'text': userMessage},
+        ],
+      });
+    }
+    return turns;
+  }
+
   /// Sends user message to Gemini API if API key is configured, otherwise uses
   /// the intelligent offline Uzbek/English fallback tutor.
   Future<AiTutorReply> sendMessage({
@@ -187,30 +232,26 @@ class AiTutorService {
   }) async {
     final apiKey = resolveApiKey(savedApiKey);
     if (apiKey.isEmpty) {
-      return _offlineTutorReply(userMessage: userMessage, context: context);
+      return _offlineTutorReply(
+        userMessage: userMessage,
+        context: context,
+        history: history,
+      );
     }
 
     final systemPrompt = _buildSystemPrompt(context);
-    final recentHistory =
-        history.length > 8 ? history.sublist(history.length - 8) : history;
+    final contents = _buildValidGeminiContents(history, userMessage);
 
-    final contents = <Map<String, dynamic>>[
-      for (final msg in recentHistory)
-        {
-          'role': msg.isUser ? 'user' : 'model',
-          'parts': [
-            {'text': msg.text},
-          ],
-        },
-      {
-        'role': 'user',
-        'parts': [
-          {'text': userMessage},
-        ],
-      },
+    // Current live Gemini models (no deprecated sampling params like temperature!)
+    const models = [
+      'gemini-3.5-flash-lite',
+      'gemini-3.8-flash',
+      'gemini-3.6-flash',
+      'gemini-2.5-flash',
     ];
+    int lastStatus = 0;
+    String lastErr = '';
 
-    const models = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-2.5-flash'];
     for (final model in models) {
       try {
         final uri = Uri.parse(
@@ -228,12 +269,11 @@ class AiTutorService {
                 },
                 'contents': contents,
                 'generationConfig': {
-                  'temperature': 0.65,
-                  'maxOutputTokens': 700,
+                  'maxOutputTokens': 900,
                 },
               }),
             )
-            .timeout(const Duration(seconds: 18));
+            .timeout(const Duration(seconds: 20));
 
         if (response.statusCode == 200) {
           final data = jsonDecode(response.body) as Map<String, dynamic>;
@@ -254,19 +294,43 @@ class AiTutorService {
               );
             }
           }
+        } else {
+          lastStatus = response.statusCode;
+          try {
+            final errData = jsonDecode(response.body) as Map<String, dynamic>;
+            lastErr = errData['error']?['message']?.toString() ??
+                'HTTP ${response.statusCode}';
+          } catch (_) {
+            lastErr = 'HTTP ${response.statusCode}';
+          }
+          if (lastStatus == 401 ||
+              lastStatus == 403 ||
+              (lastStatus == 400 &&
+                  lastErr.toLowerCase().contains('api key'))) {
+            break;
+          }
         }
-      } catch (_) {
-        // Fall through to secondary model or offline tutor.
+      } catch (e) {
+        lastErr = e.toString();
       }
     }
 
     final fallback = _offlineTutorReply(
       userMessage: userMessage,
       context: context,
+      history: history,
     );
+    final reasonUz = (lastStatus == 401 ||
+            lastStatus == 403 ||
+            lastErr.toLowerCase().contains('api key'))
+        ? 'Gemini API kaliti noto‘g‘ri yoki faol emas — Profil bo‘limidan tekshiring.'
+        : lastStatus == 429
+            ? 'Gemini API limiti vaqtincha tugagan (birozdan so‘ng qayta urinib ko‘ring).'
+            : 'Gemini serveriga ulanib bo‘lmadi (internet aloqasini tekshiring).';
+
     return AiTutorReply(
       text:
-          '⚠️ *Gemini serveriga ulanib bo‘lmadi (API kalit yoki internetni tekshiring). Oflayn AI Ustoz javob bermoqda:*\n\n${fallback.text}',
+          '⚠️ *$reasonUz Hozircha ichki aqlli Ustoz javob bermoqda:*\n\n${fallback.text}',
       englishSpeechText: fallback.englishSpeechText,
       usedLiveGemini: false,
     );
@@ -280,7 +344,7 @@ class AiTutorService {
   }) async {
     final apiKey = resolveApiKey(savedApiKey);
     if (apiKey.isNotEmpty) {
-      const vocabModels = ['gemini-3.5-flash-lite', 'gemini-3.5-flash'];
+      const vocabModels = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-2.5-flash'];
       for (final model in vocabModels) {
         try {
           final uri = Uri.parse(
@@ -300,13 +364,13 @@ class AiTutorService {
                 body: jsonEncode({
                   'contents': [
                     {
+                      'role': 'user',
                       'parts': [
                         {'text': prompt},
                       ],
                     },
                   ],
                   'generationConfig': {
-                    'temperature': 0.7,
                     'responseMimeType': 'application/json',
                   },
                 }),
@@ -407,36 +471,54 @@ Javobingiz ixcham, samimiy va amaliy bo'lsin.
   AiTutorReply _offlineTutorReply({
     required String userMessage,
     required TutorLearningContext context,
+    List<AiChatMessage> history = const [],
   }) {
     final trimmed = userMessage.trim();
-    final primary =
-        context.activeTopics.isNotEmpty ? context.activeTopics.first : null;
-    final topicTitle = primary?.titleUz ?? 'Ingliz tili';
-    final example = primary != null && primary.examples.isNotEmpty
-        ? primary.examples.first
-        : const TopicExample(
-            en: 'I practice English every day.',
-            uz: 'Men har kuni ingliz tilini mashq qilaman.',
-          );
+    final lower = trimmed.toLowerCase();
+    final primary = context.activeTopics.isNotEmpty
+        ? context.activeTopics.first
+        : CurriculumSeed.topics.first;
+    final topicTitle = primary.titleUz;
+    final userTurnCount = history.where((m) => m.isUser).length;
 
     if (context.mode == AiChatMode.roleplay) {
       final scenario = context.roleplayScenario ?? roleplayScenarios.first;
-      final followUps = {
-        'cafe':
-            'Great choice! Would you like anything to eat with that, or just the drink?',
-        'directions':
-            'Go straight ahead for two blocks, then turn left at the traffic lights. Are you walking or taking the bus?',
-        'interview':
-            'That sounds impressive! Can you give me an example of a challenge you solved recently?',
-        'travel':
-            'Thank you. How long are you planning to stay, and where will you be staying?',
-        'startup':
-            'Interesting! Who are your target users and what tech stack are you using?',
+      const roleplayTurns = {
+        'cafe': [
+          'Great choice! Would you like anything to eat with that, such as a croissant or a sandwich?',
+          'Certainly! Would you like it hot or iced, and what size — regular or large?',
+          'Sure thing! Your order comes to £6.50. Would you like to pay by card or cash?',
+          'Thank you very much! Please take a seat, and we will bring it right over.',
+        ],
+        'directions': [
+          'Go straight ahead for two blocks, then turn left at the traffic lights. Are you walking or taking the bus?',
+          'It is only about a five-minute walk from here. You will see a big library on your right.',
+          'Yes, exactly! Cross the street right after the library and the entrance is in front of you.',
+          'You are very welcome! Enjoy your time in the city!',
+        ],
+        'interview': [
+          'That sounds impressive! Can you tell me about a challenging problem you solved recently?',
+          'Great approach! How do you usually handle tight deadlines or teamwork?',
+          'Very clear answer. Where do you see yourself growing over the next two years?',
+          'Thank you for sharing! Do you have any questions for me about the team?',
+        ],
+        'travel': [
+          'Thank you. How long are you planning to stay, and where will you be staying?',
+          'Wonderful! Is this your first time visiting the United Kingdom?',
+          'Everything looks in order. Here is your passport back — gate B12 is down the hall to your left.',
+          'Safe travels and enjoy your stay in London!',
+        ],
+        'startup': [
+          'Interesting! Who are your target users and what makes your product different?',
+          'Nice! What tech stack are you using to build and scale it?',
+          'Smart architecture. What is the next big milestone you want to achieve this month?',
+          'Awesome vision! Wishing you and your team huge success with the launch!',
+        ],
       };
-      final enReply = followUps[scenario.id] ??
-          'That is really interesting! Could you tell me a bit more about it?';
+      final turns = roleplayTurns[scenario.id] ?? roleplayTurns['cafe']!;
+      final enReply = turns[userTurnCount % turns.length];
       final polished = _quickGrammarPolish(trimmed);
-      final tip = polished != trimmed
+      final tip = polished.toLowerCase() != trimmed.toLowerCase()
           ? '💡 Kichik maslahat: "$polished" desangiz yanada tabiiyroq chiqadi.'
           : '💡 Ajoyib! Jumlangiz tushunarli va tabiiy chiqdi.';
       return AiTutorReply(
@@ -449,48 +531,127 @@ Javobingiz ixcham, samimiy va amaliy bo'lsin.
     if (context.mode == AiChatMode.quickTranslate) {
       final polished = _quickGrammarPolish(trimmed);
       final score = _estimateQuickScore(trimmed, polished);
-      final nextPrompts = [
-        'Men har kuni ertalab kofe ichaman.',
-        'U kecha kutubxonaga bordi.',
-        'Hozir men ingliz tilini o‘rganyapman.',
-        'Agar vaqtim bo‘lsa, kitob o‘qiyman.',
-        'Ushbu loyiha allaqachon yakunlangan.',
-      ];
-      final nextUz =
-          primary != null && primary.examples.length > 1
-              ? primary.examples[1].uz
-              : nextPrompts[Random().nextInt(nextPrompts.length)];
-      final enNext = primary != null && primary.examples.length > 1
-          ? primary.examples[1].en
-          : example.en;
+      final bookExamples = CurriculumSeed.byBook(primary.book)
+          .expand((t) => t.examples)
+          .toList();
+      final nextEx = bookExamples.isNotEmpty
+          ? bookExamples[(userTurnCount + 1) % bookExamples.length]
+          : const TopicExample(
+              en: 'I study English every morning.',
+              uz: 'Men har kuni ertalab ingliz tilini o‘rganaman.',
+            );
       return AiTutorReply(
         text:
             '🎯 **Ball: $score/10**\n'
             "✅ To'g'ri variant: **$polished**\n"
             "💡 Izoh: So'z tartibi va fe'l shakliga e'tibor bering. Bugungi mavzu: *$topicTitle*.\n\n"
-            '➡️ Keyingi gapni tarjima qiling:\n🇺🇿 **"$nextUz"**',
-        englishSpeechText: '$polished. $enNext',
+            '➡️ Keyingi gapni tarjima qiling:\n🇺🇿 **"${nextEx.uz}"**',
+        englishSpeechText: nextEx.en,
         usedLiveGemini: false,
       );
     }
 
-    // Tutor mode offline analysis
+    // Tutor mode: greetings
+    if (RegExp(r'^(salom|assalomu? alaykum|hello|hi|hey|qalaysan|qalaysiz)[\s!.?]*$',
+            caseSensitive: false)
+        .hasMatch(lower)) {
+      final sample = primary.examples.isNotEmpty
+          ? primary.examples.first.en
+          : 'I am learning English today.';
+      return AiTutorReply(
+        text:
+            'Salom! Yaxshimisiz? 😊 Bugun **${context.currentDay}-kun**: *$topicTitle* (${primary.unitTag}) mavzusidamiz.\n\n'
+            '💡 **Qoida:** ${primary.grammarSummaryUz}\n\n'
+            '🗣️ **Mashq:** Try writing a sentence like *"$sample"* — men darhol tekshirib beraman!',
+        englishSpeechText: 'Hello! Ready to practice? $sample',
+        usedLiveGemini: false,
+      );
+    }
+
+    // Tutor mode: vocab lookup
+    if (RegExp(r"tarjima|nima degani|meaning|translate", caseSensitive: false)
+            .hasMatch(lower) ||
+        trimmed.split(RegExp(r'\s+')).length == 1) {
+      final cleanWord = lower
+          .replaceAll(RegExp(r'["?!.,]'), ' ')
+          .replaceAll(
+              RegExp(r'\b(tarjima|tarjimasi|nima|degani|meaning|translate)\b'),
+              ' ')
+          .trim();
+      if (cleanWord.length >= 2) {
+        final deck = VocabSeed.buildInitialDeck();
+        final found = deck.where(
+          (v) =>
+              v.word.toLowerCase() == cleanWord ||
+              v.translationUz.toLowerCase().contains(cleanWord),
+        );
+        if (found.isNotEmpty) {
+          final card = found.first;
+          return AiTutorReply(
+            text:
+                '📘 **Lug‘at:** **${card.word}** ${card.phonetic} *(${card.partOfSpeech})*\n'
+                '🇺🇿 **Tarjimasi:** ${card.translationUz}\n\n'
+                '✅ **Misol:** ${card.exampleEn}\n'
+                '💡 *(${card.exampleUz})*\n\n'
+                '🗣️ **Mashq:** Can you write your own sentence using "${card.word}"?',
+            englishSpeechText: '${card.word}. ${card.exampleEn}',
+            usedLiveGemini: false,
+          );
+        }
+      }
+    }
+
+    // Tutor mode: Uzbek / grammar explanation query
+    if (_looksUzbek(trimmed) ||
+        RegExp(r'\b(explain|rule|grammar|example|tushuntir|qoida|farqi|misol|bugungi mavzu)\b',
+                caseSensitive: false)
+            .hasMatch(lower)) {
+      TopicModel matched = primary;
+      for (final t in CurriculumSeed.topics) {
+        if (lower.contains(t.titleUz.toLowerCase().split(',').first.trim()) &&
+            t.titleUz.length > 4) {
+          matched = t;
+          break;
+        }
+      }
+      final formulas = matched.formulas.map((f) => '• $f').join('\n');
+      final ex = matched.examples.isNotEmpty ? matched.examples.first : null;
+      final exBlock = ex != null ? '\n✅ **Misol:** ${ex.en}\n🇺🇿 *${ex.uz}*' : '';
+      const followEn = 'Now try making your own sentence using this rule!';
+      return AiTutorReply(
+        text:
+            '📚 **${matched.titleUz}** (${matched.unitTag})\n\n'
+            '💡 **Tushuntirish:** ${matched.grammarSummaryUz}\n\n'
+            '**Formulalar:**\n$formulas$exBlock\n\n'
+            '🗣️ **Mashq:** $followEn',
+        englishSpeechText: ex != null ? '${ex.en}. $followEn' : followEn,
+        usedLiveGemini: false,
+      );
+    }
+
+    // Tutor mode offline English analysis with rotating follow-ups
     final polished = _quickGrammarPolish(trimmed);
     final hasChange =
         polished.toLowerCase() != trimmed.toLowerCase() && trimmed.isNotEmpty;
     final analysis = hasChange
-        ? "Kichik grammatik tuzatish kiritildi: bosh harf, 'to be' yoki fe'l shakli moslashtirildi. Bugungi qoida ($topicTitle): ${primary?.grammarSummaryUz ?? ''}"
-        : "Gap tuzilishi yaxshi! Bugungi mavzu ($topicTitle) bo'yicha yana murakkabroq gap tuzib ko'ring. Formula: ${primary?.formulas.isNotEmpty == true ? primary!.formulas.first : 'Subject + Verb + Object'}.";
+        ? "Kichik grammatik tuzatish kiritildi: bosh harf, 'to be' yoki fe'l shakli moslashtirildi. Bugungi qoida ($topicTitle): ${primary.grammarSummaryUz}"
+        : "Barakalla! Gap grammatik jihatdan yaxshi tuzildi. Bugungi mavzu ($topicTitle) formulasi: ${primary.formulas.isNotEmpty ? primary.formulas.first : 'Subject + Verb + Object'}.";
 
-    const followUpEn = 'Can you make one more sentence using today’s grammar rule?';
+    const followUps = [
+      'Great! Now can you turn that sentence into a question?',
+      'Nice work! Can you write a negative version of that sentence?',
+      'Well done! How would you say that in the past tense?',
+      'Good job! Can you add a time expression like every day or yesterday?',
+      'Awesome! Try making one more sentence about your daily routine.',
+    ];
+    final followUpEn = followUps[userTurnCount % followUps.length];
 
     return AiTutorReply(
       text:
           "✅ **To'g'ri variant:** $polished\n\n"
           '💡 **Xato tahlili:** $analysis\n\n'
-          '🗣️ **Davom ettirish savoli:** $followUpEn\n'
-          '*(O‘zbekcha: Bugungi qoidadan foydalanib yana bitta gap tuzib bera olasizmi?)*',
-      englishSpeechText: '$polished. $followUpEn',
+          '🗣️ **Davom ettirish savoli:** $followUpEn',
+      englishSpeechText: '$polished $followUpEn',
       usedLiveGemini: false,
     );
   }

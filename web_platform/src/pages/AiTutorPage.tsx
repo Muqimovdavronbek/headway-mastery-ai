@@ -4,6 +4,8 @@ import {
   Briefcase,
   Code2,
   Coffee,
+  ExternalLink,
+  KeyRound,
   MapPin,
   Mic,
   MicOff,
@@ -42,12 +44,15 @@ export const AiTutorPage: React.FC = () => {
     startNewPractice,
     sendChatMessage,
     clearChat,
+    setGeminiApiKey,
     showToast,
   } = useApp();
 
   const [input, setInput] = useState('');
   const [interimText, setInterimText] = useState('');
   const [isListening, setIsListening] = useState(false);
+  const [showKeyBox, setShowKeyBox] = useState(false);
+  const [keyDraft, setKeyDraft] = useState('');
   const stopListeningRef = useRef<(() => void) | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
 
@@ -154,6 +159,16 @@ export const AiTutorPage: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2">
+            {!hasLiveKey && (
+              <button
+                type="button"
+                onClick={() => setShowKeyBox((v) => !v)}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-500/35 bg-indigo-500/15 px-3 py-2 text-xs font-extrabold text-indigo-500 transition hover:bg-indigo-500 hover:text-white dark:text-indigo-300"
+              >
+                <KeyRound className="h-3.5 w-3.5" />
+                Gemini AI ulash
+              </button>
+            )}
             <button
               type="button"
               onClick={() => startNewPractice()}
@@ -172,6 +187,48 @@ export const AiTutorPage: React.FC = () => {
             </button>
           </div>
         </div>
+
+        {/* Inline Gemini API Key Quick-Connect */}
+        {!hasLiveKey && showKeyBox && (
+          <div className="rounded-2xl border border-indigo-500/35 bg-indigo-500/10 p-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="font-extrabold text-indigo-600 dark:text-indigo-300">
+                ✨ Jonli Gemini 3.5/3.8 AI Ustozni ulash (bepul kalit)
+              </span>
+              <a
+                href="https://aistudio.google.com/apikey"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 font-bold text-emerald-600 underline dark:text-emerald-400"
+              >
+                Bepul kalit olish (AI Studio)
+                <ExternalLink className="h-3 w-3" />
+              </a>
+            </div>
+            <div className="mt-2.5 flex gap-2">
+              <input
+                type="password"
+                value={keyDraft}
+                onChange={(e) => setKeyDraft(e.target.value)}
+                placeholder="AIzaSy... kalitingizni shu yerga qo‘ying"
+                className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-900"
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  if (!keyDraft.trim()) return;
+                  setGeminiApiKey(keyDraft.trim());
+                  setKeyDraft('');
+                  setShowKeyBox(false);
+                  showToast('Gemini AI muvaffaqiyatli ulandi! Endi jonli AI javob beradi ✨');
+                }}
+                className="rounded-xl bg-emerald-500 px-4 py-2 text-xs font-extrabold text-slate-950 transition hover:bg-emerald-400"
+              >
+                Ulash
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* 3 Modes */}
         <div className="grid grid-cols-3 gap-2">

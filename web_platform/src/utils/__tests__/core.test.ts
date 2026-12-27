@@ -7,6 +7,10 @@ import audioManifest from '../../data/generated/audio_manifest.json';
 import { validateSentence } from '../sentenceValidator';
 import { normalizeAudioKey, sanitizeEnglishSpeech } from '../../services/voiceService';
 import {
+  buildValidGeminiContents,
+  sendAiTutorMessage,
+} from '../../services/aiTutorService';
+import {
   SM2_DEFAULT_EASE_FACTOR,
   SM2_MIN_EASE_FACTOR,
   masteryLabelUz,
@@ -124,5 +128,44 @@ describe('Curriculum & Seed Integrity', () => {
     expect(Object.keys(us).length).toBeGreaterThanOrEqual(400);
     expect(uk[normalizeAudioKey('My name is Aziz and I am a student.')]).toMatch(/^uk\/.+\.mp3$/);
     expect(us[normalizeAudioKey('morning')]).toMatch(/^us\/.+\.mp3$/);
+  });
+
+  it('builds strictly alternating Gemini contents starting with user turn', () => {
+    const history = [
+      { id: '1', isUser: false, text: 'Proactive greeting', timestamp: '', mode: 'tutor' as const },
+      { id: '2', isUser: false, text: 'Mode switch greeting', timestamp: '', mode: 'tutor' as const },
+      { id: '3', isUser: true, text: 'Hello', timestamp: '', mode: 'tutor' as const },
+      { id: '4', isUser: false, text: 'Hi there!', timestamp: '', mode: 'tutor' as const },
+    ];
+    const contents = buildValidGeminiContents(history, 'Check my sentence');
+    expect(contents[0].role).toBe('user');
+    expect(contents.map((c) => c.role)).toEqual(['user', 'model', 'user']);
+  });
+
+  it('provides intelligent offline grammar corrections and topic explanations', async () => {
+    const ctx = {
+      currentDay: 1,
+      activeTopics: [TOPICS[0]],
+      completedCount: 0,
+      totalTopics: TOTAL_TOPICS,
+      recentMistakes: [],
+      mode: 'tutor' as const,
+    };
+    const grammarReply = await sendAiTutorMessage({
+      userMessage: 'He have a apple and I going to home',
+      context: ctx,
+      history: [],
+      savedApiKey: '',
+    });
+    expect(grammarReply.text).toContain('He has');
+    expect(grammarReply.text).toContain('an apple');
+
+    const topicReply = await sendAiTutorMessage({
+      userMessage: 'Past Simple qoidasini tushuntir',
+      context: ctx,
+      history: [],
+      savedApiKey: '',
+    });
+    expect(topicReply.text.toLowerCase()).toContain('past simple');
   });
 });
