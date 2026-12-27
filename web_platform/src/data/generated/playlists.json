@@ -1,0 +1,137 @@
+[
+  {
+    "id": "b1_sb",
+    "titleUz": "Headway 1-kitob • Student's Book (5th)",
+    "categoryUz": "Student's Book Audio",
+    "book": 1,
+    "youtubeId": "PL3HtfCoOPWiyQfrnu68E5l1RQ2rKz7_0L",
+    "isSingleVideo": false,
+    "descriptionUz": "Beginner (A1) asosiy darslik to'liq audio materiallari."
+  },
+  {
+    "id": "b1_wb",
+    "titleUz": "Headway 1-kitob • Workbook Audio",
+    "categoryUz": "Workbook",
+    "book": 1,
+    "youtubeId": "PLuNCzywUpIu2x67o-LXoowW2482-eMiLJ",
+    "isSingleVideo": false,
+    "descriptionUz": "Beginner mashq daftari audio va javoblar to‘plami."
+  },
+  {
+    "id": "b2_sb",
+    "titleUz": "Headway 2-kitob • Student's Book (5th)",
+    "categoryUz": "Student's Book Audio",
+    "book": 2,
+    "youtubeId": "PL3HtfCoOPWiyEGTB_LaJua8H-2hso-mLC",
+    "isSingleVideo": false,
+    "descriptionUz": "Elementary (A2) asosiy darslik to'liq audio darslari."
+  },
+  {
+    "id": "b2_wb",
+    "titleUz": "Headway 2-kitob • Workbook Audio",
+    "categoryUz": "Workbook",
+    "book": 2,
+    "youtubeId": "PL3HtfCoOPWiyInDEsoB-R1bGZViYQTXJB",
+    "isSingleVideo": false,
+    "descriptionUz": "Elementary Workbook mashqlari uchun audio playlist."
+  },
+  {
+    "id": "b3_sb",
+    "titleUz": "Headway 3-kitob • Student's Book (5th)",
+    "categoryUz": "Student's Book Audio",
+    "book": 3,
+    "youtubeId": "PL3HtfCoOPWiyGe9-Ag3XJTPj_LJ7IEQhw",
+    "isSingleVideo": false,
+    "descriptionUz": "Pre-Intermediate (B1) darslik to‘liq audio to‘plami."
+  },
+  {
+    "id": "b3_ans",
+    "titleUz": "Headway 3-kitob • Javoblar va Tahlil",
+    "categoryUz": "Javoblar",
+    "book": 3,
+    "youtubeId": "PLg2AlSyBkqgLKN56Ga2Ror5oOsalnjchZ",
+    "isSingleVideo": false,
+    "descriptionUz": "3-kitob barcha mashqlari uchun tushuntirilgan javoblar."
+  },
+  {
+    "id": "b4_sb",
+    "titleUz": "Headway 4-kitob • Student's Book (5th)",
+    "categoryUz": "Student's Book Audio",
+    "book": 4,
+    "youtubeId": "PL0Qt_qoYxX05vnWX7ZqbgYqprrOLVvODF",
+    "isSingleVideo": false,
+    "descriptionUz": "Intermediate (B1+) Student‘s Book video-audio darslari."
+  },
+  {
+    "id": "b4_audio",
+    "titleUz": "Headway 4-kitob • To‘liq Audio Tracks",
+    "categoryUz": "Audio",
+    "book": 4,
+    "youtubeId": "PL1TR9V081r9yYhVtdPD2TnKmsRjhU90eI",
+    "isSingleVideo": false,
+    "descriptionUz": "4-kitob tinglab tushunish (Listening) audio fayllari."
+  },
+  {
+    "id": "b5_sb",
+    "titleUz": "Headway 5-kitob • Student's Book (5th)",
+    "categoryUz": "Student's Book Audio",
+    "book": 5,
+    "youtubeId": "PL3I-BFFnt8uyFAYFSW8s8Ihx8XnvEfZ6N",
+    "isSingleVideo": false,
+    "descriptionUz": "Upper-Intermediate (B2) asosiy darslik audio playlisti."
+  },
+  {
+    "id": "b6_sb",
+    "titleUz": "Headway 6-kitob • Student's Book (5th)",
+    "categoryUz": "Student's Book Audio",
+    "book": 6,
+    "youtubeId": "PLV6qYi5ExQOEWSqFeKwPREsXndBrGGciV",
+    "isSingleVideo": false,
+    "descriptionUz": "Advanced (C1) daraja uchun asosiy darslik audiolari."
+  },
+  {
+    "id": "b6_ans",
+    "titleUz": "Headway 6-kitob • Javoblar to‘plami",
+    "categoryUz": "Javoblar",
+    "book": 6,
+    "youtubeId": "PLg2AlSyBkqgLT_oh2p4IXgixdjputoA38",
+    "isSingleVideo": false,
+    "descriptionUz": "Advanced darajadagi mashqlarning to‘liq yechimlari."
+  },
+  {
+    "id": "speaking_ibrat",
+    "titleUz": "Speaking Mashqlari (Ibrat Farzandlari)",
+    "categoryUz": "Speaking",
+    "book": 0,
+    "youtubeId": "PLkREkayoYCyL-yNHcysi40HSTykiwI1eg",
+    "isSingleVideo": false,
+    "descriptionUz": "Kundalik inglizcha nutqni ravonlashtirish video darslari."
+  },
+  {
+    "id": "listening_hub",
+    "titleUz": "Listening Mashqlari To‘plami",
+    "categoryUz": "Listening",
+    "book": 0,
+    "youtubeId": "PLa1EWRyH9McBeqXqzf2A-QPTM3S3B0qp2",
+    "isSingleVideo": false,
+    "descriptionUz": "Eshitib tushunish qobiliyatini oshiruvchi audio-video mashqlar."
+  },
+  {
+    "id": "essential_4000",
+    "titleUz": "4000 Essential English Words (1–6 kitoblar)",
+    "categoryUz": "Lug'at",
+    "book": 0,
+    "youtubeId": "PL1NJRI7LTSZfB-TWTs6fhFn25eN5YRkyF",
+    "isSingleVideo": false,
+    "descriptionUz": "Eng ko‘p qo‘llaniladigan 4000 ta inglizcha so‘z kursi."
+  },
+  {
+    "id": "words_3600",
+    "titleUz": "3600 Eng Muhim Inglizcha So‘z (Yagona Video)",
+    "categoryUz": "Lug'at",
+    "book": 0,
+    "youtubeId": "4cJ6etTuL7s",
+    "isSingleVideo": true,
+    "descriptionUz": "Tezkor takrorlash uchun 3600 ta eng muhim so‘z darsi."
+  }
+]

@@ -1,0 +1,110 @@
+import { describe, expect, it } from 'vitest';
+import { TOPICS, TOTAL_DAYS, TOTAL_TOPICS } from '../../data/curriculum';
+import { ALL_GRAMMAR_DRILLS, ALL_SENTENCES } from '../../data/exercises';
+import { PLAYLISTS } from '../../data/playlists';
+import { buildInitialVocabDeck } from '../../data/vocab';
+import { validateSentence } from '../sentenceValidator';
+import {
+  SM2_DEFAULT_EASE_FACTOR,
+  SM2_MIN_EASE_FACTOR,
+  masteryLabelUz,
+  reviewSm2,
+} from '../sm2';
+
+describe('SM-2 Spaced Repetition Engine', () => {
+  it('advances intervals correctly for quality >= 3', () => {
+    const r1 = reviewSm2({
+      quality: 5,
+      repetitions: 0,
+      intervalDays: 0,
+      easeFactor: SM2_DEFAULT_EASE_FACTOR,
+    });
+    expect(r1.repetitions).toBe(1);
+    expect(r1.intervalDays).toBe(1);
+
+    const r2 = reviewSm2({
+      quality: 4,
+      repetitions: r1.repetitions,
+      intervalDays: r1.intervalDays,
+      easeFactor: r1.easeFactor,
+    });
+    expect(r2.repetitions).toBe(2);
+    expect(r2.intervalDays).toBe(6);
+
+    const r3 = reviewSm2({
+      quality: 5,
+      repetitions: r2.repetitions,
+      intervalDays: r2.intervalDays,
+      easeFactor: r2.easeFactor,
+    });
+    expect(r3.repetitions).toBe(3);
+    expect(r3.intervalDays).toBeGreaterThan(10);
+  });
+
+  it('resets repetitions on failure and clamps min ease factor', () => {
+    const failed = reviewSm2({
+      quality: 0,
+      repetitions: 4,
+      intervalDays: 20,
+      easeFactor: 1.35,
+    });
+    expect(failed.repetitions).toBe(0);
+    expect(failed.intervalDays).toBe(1);
+    expect(failed.easeFactor).toBeGreaterThanOrEqual(SM2_MIN_EASE_FACTOR);
+  });
+
+  it('derives correct Uzbek mastery labels', () => {
+    expect(masteryLabelUz(0, 0)).toBe('Yangi');
+    expect(masteryLabelUz(1, 1)).toBe("O'rganilmoqda");
+    expect(masteryLabelUz(3, 12)).toBe('Mustahkam');
+    expect(masteryLabelUz(5, 30)).toBe('Yodlangan');
+  });
+});
+
+describe('Sentence Validator', () => {
+  it('accepts exact and punctuation/case normalized matches', () => {
+    const res = validateSentence({
+      selectedTiles: ['My', 'name', 'is', 'Aziz'],
+      expectedSentence: 'my name is aziz.',
+    });
+    expect(res.isCorrect).toBe(true);
+  });
+
+  it('accepts alternative variants and returns Uzbek feedback on mismatch', () => {
+    const alt = validateSentence({
+      selectedTiles: ['I', 'have', 'got', 'a', 'car'],
+      expectedSentence: 'I have a car',
+      acceptedAlternatives: ['I have got a car'],
+    });
+    expect(alt.isCorrect).toBe(true);
+
+    const wrong = validateSentence({
+      selectedTiles: ['I', 'car', 'have', 'a'],
+      expectedSentence: 'I have a car',
+    });
+    expect(wrong.isCorrect).toBe(false);
+    expect(wrong.matchedPrefixCount).toBe(1);
+    expect(wrong.feedbackUz).toContain('1 ta');
+  });
+});
+
+describe('Curriculum & Seed Integrity', () => {
+  it('contains exact 74 sequential topics across 25 days and 6 books', () => {
+    expect(TOPICS.length).toBe(TOTAL_TOPICS);
+    const days = new Set(TOPICS.map((t) => t.day));
+    expect(days.size).toBe(TOTAL_DAYS);
+    TOPICS.forEach((topic, idx) => {
+      expect(topic.id).toBe(idx + 1);
+      expect(topic.videoIds.length).toBeGreaterThan(0);
+      expect(topic.book).toBeGreaterThanOrEqual(1);
+      expect(topic.book).toBeLessThanOrEqual(6);
+    });
+  });
+
+  it('contains rich vocab, sentences, grammar drills, and playlists', () => {
+    expect(buildInitialVocabDeck().length).toBeGreaterThanOrEqual(120);
+    expect(ALL_SENTENCES.length).toBeGreaterThanOrEqual(74);
+    expect(ALL_GRAMMAR_DRILLS.length).toBeGreaterThanOrEqual(51);
+    expect(PLAYLISTS.length).toBe(15);
+  });
+});
