@@ -214,21 +214,52 @@ function estimateQuickScore(raw: string, polished: string): number {
   return 8;
 }
 
+function looksUzbek(text: string): boolean {
+  const lower = text.toLowerCase();
+  if (/[o‘g‘]|o'|g'|sh|ch/.test(lower) && /\b(men|siz|bu|va|uchun|bilan|xato|tahlil|izoh|gap|mavzu|to['‘’]g['‘’]ri|o['‘’]zbek|qoida|javob|ball|tarjima|yozing)\b/.test(lower)) {
+    return true;
+  }
+  return /\b(o['‘’]zbekcha|xato tahlili|izoh:|davom ettirish savoli|ball:|keyingi gapni)\b/.test(
+    lower,
+  );
+}
+
+function stripUzbekParentheticals(text: string): string {
+  return text
+    .replace(/\((?:O['‘’]zbekcha|Uzbek|Tarjima)[^)]*\)/gi, '')
+    .replace(/\([^)]*(?:o['‘’]|g['‘’]|qiling|bering|yozing|misol|masalan)[^)]*\)/gi, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 function extractEnglishForTts(reply: string): string {
   const chunks: string[] = [];
   for (const line of reply.split('\n')) {
     const clean = line.replace(/\*\*/g, '').replace(/\*/g, '').trim();
+    if (!clean) continue;
+    if (clean.startsWith('💡') || clean.startsWith('🎯') || clean.startsWith('🇺🇿') || clean.startsWith('⚠️')) {
+      continue;
+    }
     if (clean.startsWith('✅') || clean.startsWith('🗣️')) {
       const idx = clean.indexOf(':');
-      if (idx !== -1 && idx + 1 < clean.length) {
-        chunks.push(clean.slice(idx + 1).trim());
-      } else {
-        chunks.push(clean.replace(/^[✅🗣️💡🎯]\s*/, ''));
+      const rawBody =
+        idx !== -1 && idx + 1 < clean.length
+          ? clean.slice(idx + 1).trim()
+          : clean.replace(/^[✅🗣️]\s*/, '').trim();
+      const englishOnly = stripUzbekParentheticals(rawBody);
+      if (englishOnly && !looksUzbek(englishOnly)) {
+        chunks.push(englishOnly);
       }
     }
   }
   if (chunks.length > 0) return chunks.join('. ');
-  return reply.replace(/[*#✅💡🗣️🎯⚡🎭]/g, '').trim();
+
+  // Fallback: keep only lines that look like English (never read Uzbek with an English voice)
+  const englishLines = reply
+    .split('\n')
+    .map((l) => stripUzbekParentheticals(l.replace(/[*#✅💡🗣️🎯⚡🎭🇺🇿⚠️]/g, '').trim()))
+    .filter((l) => l.length > 2 && !looksUzbek(l));
+  return englishLines.slice(0, 3).join('. ');
 }
 
 function offlineTutorReply(

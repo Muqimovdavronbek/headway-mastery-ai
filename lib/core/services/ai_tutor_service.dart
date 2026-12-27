@@ -536,24 +536,68 @@ Javobingiz ixcham, samimiy va amaliy bo'lsin.
     return 8;
   }
 
+  bool _looksUzbek(String text) {
+    final lower = text.toLowerCase();
+    if (RegExp(r"\b(o['‘’]zbekcha|xato tahlili|izoh:|davom ettirish savoli|ball:|keyingi gapni)\b")
+        .hasMatch(lower)) {
+      return true;
+    }
+    if (RegExp(r"[o‘g‘]|o'|g'|sh|ch").hasMatch(lower) &&
+        RegExp(r"\b(men|siz|bu|va|uchun|bilan|xato|tahlil|izoh|gap|mavzu|to['‘’]g['‘’]ri|o['‘’]zbek|qoida|javob|ball|tarjima|yozing)\b")
+            .hasMatch(lower)) {
+      return true;
+    }
+    return false;
+  }
+
+  String _stripUzbekParentheticals(String text) {
+    return text
+        .replaceAll(
+          RegExp(r"\((?:O['‘’]zbekcha|Uzbek|Tarjima)[^)]*\)", caseSensitive: false),
+          '',
+        )
+        .replaceAll(
+          RegExp(r"\([^)]*(?:o['‘’]|g['‘’]|qiling|bering|yozing|misol|masalan)[^)]*\)",
+              caseSensitive: false),
+          '',
+        )
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .trim();
+  }
+
   String _extractEnglishForTts(String reply) {
     final lines = reply.split('\n');
     final englishChunks = <String>[];
     for (final line in lines) {
       final clean = line.replaceAll('**', '').replaceAll('*', '').trim();
+      if (clean.isEmpty) continue;
+      if (clean.startsWith('💡') ||
+          clean.startsWith('🎯') ||
+          clean.startsWith('🇺🇿') ||
+          clean.startsWith('⚠️')) {
+        continue;
+      }
       if (clean.startsWith('✅') || clean.startsWith('🗣️')) {
         final idx = clean.indexOf(':');
-        if (idx != -1 && idx + 1 < clean.length) {
-          englishChunks.add(clean.substring(idx + 1).trim());
-        } else {
-          englishChunks.add(clean.replaceAll(RegExp(r'^[✅🗣️💡🎯]\s*'), ''));
+        final rawBody = idx != -1 && idx + 1 < clean.length
+            ? clean.substring(idx + 1).trim()
+            : clean.replaceAll(RegExp(r'^[✅🗣️]\s*'), '').trim();
+        final englishOnly = _stripUzbekParentheticals(rawBody);
+        if (englishOnly.isNotEmpty && !_looksUzbek(englishOnly)) {
+          englishChunks.add(englishOnly);
         }
       }
     }
     if (englishChunks.isNotEmpty) {
       return englishChunks.join('. ');
     }
-    return reply.replaceAll(RegExp(r'[*#✅💡🗣️🎯⚡🎭]'), '').trim();
+    final fallbackLines = lines
+        .map((l) => _stripUzbekParentheticals(
+            l.replaceAll(RegExp(r'[*#✅💡🗣️🎯⚡🎭🇺🇿⚠️]'), '').trim()))
+        .where((l) => l.length > 2 && !_looksUzbek(l))
+        .take(3)
+        .toList();
+    return fallbackLines.join('. ');
   }
 
   List<VocabCardModel> _offlineGeneratedWords(

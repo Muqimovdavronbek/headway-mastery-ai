@@ -21,6 +21,7 @@ import {
   sendAiTutorMessage,
 } from '../services/aiTutorService';
 import { storageService } from '../services/storageService';
+import { voiceService } from '../services/voiceService';
 import type {
   AiChatMessage,
   AiChatMode,
@@ -187,6 +188,8 @@ interface AppContextValue {
   setDarkMode: (dark: boolean) => void;
   setGeminiApiKey: (key: string) => void;
   setTtsAccent: (accent: 'en-GB' | 'en-US') => void;
+  setTtsRate: (rate: number) => void;
+  setTtsVoiceName: (voiceName: string) => void;
   updateReminderSettings: (settings: ReminderSettings) => void;
 
   // Vocab actions
@@ -292,6 +295,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
       html.classList.add('light');
     }
   }, [progress.isDarkMode]);
+
+  // Sync TTS voice config globally
+  useEffect(() => {
+    voiceService.setConfig({
+      accent: progress.ttsAccent,
+      rate: progress.ttsRate ?? 0.8,
+      voiceName: progress.ttsVoiceName ?? '',
+    });
+  }, [progress.ttsAccent, progress.ttsRate, progress.ttsVoiceName]);
 
   const showToast = useCallback(
     (message: string, tone: ToastNotice['tone'] = 'emerald') => {
@@ -512,7 +524,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
   );
   const setTtsAccent = useCallback(
     (accent: 'en-GB' | 'en-US') =>
-      updateProgress((prev) => ({ ...prev, ttsAccent: accent })),
+      updateProgress((prev) => ({ ...prev, ttsAccent: accent, ttsVoiceName: '' })),
+    [updateProgress],
+  );
+  const setTtsRate = useCallback(
+    (ttsRate: number) =>
+      updateProgress((prev) => ({
+        ...prev,
+        ttsRate: Math.max(0.55, Math.min(1.15, Number(ttsRate.toFixed(2)))),
+      })),
+    [updateProgress],
+  );
+  const setTtsVoiceName = useCallback(
+    (ttsVoiceName: string) =>
+      updateProgress((prev) => ({ ...prev, ttsVoiceName })),
     [updateProgress],
   );
   const updateReminderSettings = useCallback(
@@ -843,6 +868,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
     setDarkMode,
     setGeminiApiKey,
     setTtsAccent,
+    setTtsRate,
+    setTtsVoiceName,
     updateReminderSettings,
     reviewVocabCard,
     addCustomWord,

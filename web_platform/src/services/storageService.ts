@@ -21,6 +21,8 @@ export const DEFAULT_USER_PROGRESS: UserProgressState = {
   isDarkMode: true,
   geminiApiKey: '',
   ttsAccent: 'en-GB',
+  ttsRate: 0.8,
+  ttsVoiceName: '',
   reminderSettings: {
     enabled: true,
     persistentNaggingEnabled: true,

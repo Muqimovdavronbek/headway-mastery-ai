@@ -73,7 +73,10 @@ class UserProgressNotifier extends StateNotifier<UserProgressState> {
       );
       _storage.saveUserProgress(state);
     }
-    VoiceService.instance.initTts(accent: state.ttsAccent);
+    VoiceService.instance.initTts(
+      accent: state.ttsAccent,
+      speed: state.ttsSpeed,
+    );
     _syncNotifications();
   }
 
@@ -312,6 +315,13 @@ class UserProgressNotifier extends StateNotifier<UserProgressState> {
   Future<void> setTtsAccent(String accent) async {
     state = state.copyWith(ttsAccent: accent);
     await VoiceService.instance.setAccent(accent);
+    await _storage.saveUserProgress(state);
+  }
+
+  Future<void> setTtsSpeed(double speed) async {
+    final clamped = speed.clamp(0.55, 1.10);
+    state = state.copyWith(ttsSpeed: clamped);
+    await VoiceService.instance.setSpeed(clamped);
     await _storage.saveUserProgress(state);
   }
 

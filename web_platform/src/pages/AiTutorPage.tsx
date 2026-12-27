@@ -46,6 +46,7 @@ export const AiTutorPage: React.FC = () => {
   } = useApp();
 
   const [input, setInput] = useState('');
+  const [interimText, setInterimText] = useState('');
   const [isListening, setIsListening] = useState(false);
   const stopListeningRef = useRef<(() => void) | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -81,14 +82,21 @@ export const AiTutorPage: React.FC = () => {
       return;
     }
     setIsListening(true);
+    setInterimText('');
     stopListeningRef.current = voiceService.listenOnce(progress.ttsAccent, {
+      onInterim: (partial) => {
+        setInterimText(partial);
+      },
       onResult: (transcript) => {
+        setInterimText('');
         setInput((prev) => (prev ? `${prev} ${transcript}` : transcript));
       },
       onError: (err) => {
-        showToast(`Mikrofon xatoligi: ${err}`, 'rose');
+        setInterimText('');
+        showToast(err, 'rose');
       },
       onEnd: () => {
+        setInterimText('');
         setIsListening(false);
         stopListeningRef.current = null;
       },
@@ -235,19 +243,33 @@ export const AiTutorPage: React.FC = () => {
                     AI Ustoz
                   </span>
                   {msg.englishSpeechText && (
-                    <button
-                      type="button"
-                      onClick={() =>
-                        voiceService.speak(
-                          msg.englishSpeechText!,
-                          progress.ttsAccent,
-                        )
-                      }
-                      className="inline-flex items-center gap-1 rounded-lg bg-emerald-500/15 px-2 py-0.5 text-[11px] font-bold text-emerald-600 transition hover:bg-emerald-500 hover:text-slate-950 dark:text-emerald-300"
-                    >
-                      <Volume2 className="h-3 w-3" />
-                      Tinglash
-                    </button>
+                    <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          voiceService.speak(msg.englishSpeechText!, {
+                            accent: progress.ttsAccent,
+                          })
+                        }
+                        className="inline-flex items-center gap-1 rounded-lg bg-emerald-500/15 px-2 py-0.5 text-[11px] font-bold text-emerald-600 transition hover:bg-emerald-500 hover:text-slate-950 dark:text-emerald-300"
+                      >
+                        <Volume2 className="h-3 w-3" />
+                        Tinglash
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          voiceService.speak(msg.englishSpeechText!, {
+                            accent: progress.ttsAccent,
+                            slow: true,
+                          })
+                        }
+                        title="Sekinroq tinglash"
+                        className="inline-flex items-center gap-1 rounded-lg bg-sky-500/15 px-2 py-0.5 text-[11px] font-bold text-sky-600 transition hover:bg-sky-500 hover:text-slate-950 dark:text-sky-300"
+                      >
+                        🐢 Sekin
+                      </button>
+                    </div>
                   )}
                 </div>
               )}
@@ -307,9 +329,16 @@ export const AiTutorPage: React.FC = () => {
 
           <input
             type="text"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder="Inglizcha gap yozing yoki savol bering..."
+            value={interimText ? `${input ? `${input} ` : ''}${interimText}` : input}
+            onChange={(e) => {
+              setInterimText('');
+              setInput(e.target.value);
+            }}
+            placeholder={
+              isListening
+                ? '🎙️ Eshitilmoqda — ingliz tilida bemalol gapiring...'
+                : 'Inglizcha gap yozing yoki savol bering...'
+            }
             className="min-w-0 flex-1 bg-transparent px-2 py-2 text-sm font-medium outline-none"
           />
 

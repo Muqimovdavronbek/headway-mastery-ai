@@ -140,16 +140,32 @@ export const FlashcardsGamePage: React.FC = () => {
               <span className="rounded-xl bg-emerald-500/15 px-3 py-1 text-xs font-extrabold text-emerald-500">
                 {card.book}-kitob • {card.partOfSpeech}
               </span>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  voiceService.speak(card.word, progress.ttsAccent);
-                }}
-                className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-500 hover:bg-emerald-500 hover:text-slate-950"
-              >
-                <Volume2 className="h-5 w-5" />
-              </button>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    voiceService.speak(card.word, progress.ttsAccent);
+                  }}
+                  className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-500 hover:bg-emerald-500 hover:text-slate-950"
+                >
+                  <Volume2 className="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  title="Sekin talaffuz"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    voiceService.speak(card.word, {
+                      accent: progress.ttsAccent,
+                      slow: true,
+                    });
+                  }}
+                  className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/15 text-sm hover:bg-sky-500 hover:text-slate-950"
+                >
+                  🐢
+                </button>
+              </div>
             </div>
 
             <div>

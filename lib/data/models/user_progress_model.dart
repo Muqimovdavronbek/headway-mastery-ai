@@ -184,6 +184,7 @@ class UserProgressState {
     this.isDarkMode = true,
     this.geminiApiKey = '',
     this.ttsAccent = 'en-GB',
+    this.ttsSpeed = 0.80,
     this.reminderSettings = const ReminderSettings(),
     this.lastProactiveDate = '',
     this.celebratedMissionDay = 0,
@@ -197,6 +198,7 @@ class UserProgressState {
   final bool isDarkMode;
   final String geminiApiKey;
   final String ttsAccent; // 'en-GB' or 'en-US'
+  final double ttsSpeed; // 0.65 (Sekin), 0.80 (O'rtacha), 0.95 (Tabiiy)
   final ReminderSettings reminderSettings;
   final String lastProactiveDate; // yyyy-MM-dd
   final int celebratedMissionDay;
@@ -213,6 +215,7 @@ class UserProgressState {
     bool? isDarkMode,
     String? geminiApiKey,
     String? ttsAccent,
+    double? ttsSpeed,
     ReminderSettings? reminderSettings,
     String? lastProactiveDate,
     int? celebratedMissionDay,
@@ -226,6 +229,7 @@ class UserProgressState {
       isDarkMode: isDarkMode ?? this.isDarkMode,
       geminiApiKey: geminiApiKey ?? this.geminiApiKey,
       ttsAccent: ttsAccent ?? this.ttsAccent,
+      ttsSpeed: ttsSpeed ?? this.ttsSpeed,
       reminderSettings: reminderSettings ?? this.reminderSettings,
       lastProactiveDate: lastProactiveDate ?? this.lastProactiveDate,
       celebratedMissionDay: celebratedMissionDay ?? this.celebratedMissionDay,
@@ -243,6 +247,7 @@ class UserProgressState {
         'isDarkMode': isDarkMode,
         'geminiApiKey': geminiApiKey,
         'ttsAccent': ttsAccent,
+        'ttsSpeed': ttsSpeed,
         'reminderSettings': reminderSettings.toJson(),
         'lastProactiveDate': lastProactiveDate,
         'celebratedMissionDay': celebratedMissionDay,
@@ -270,6 +275,7 @@ class UserProgressState {
       isDarkMode: json['isDarkMode'] as bool? ?? true,
       geminiApiKey: json['geminiApiKey'] as String? ?? '',
       ttsAccent: json['ttsAccent'] as String? ?? 'en-GB',
+      ttsSpeed: (json['ttsSpeed'] as num?)?.toDouble() ?? 0.80,
       reminderSettings: json['reminderSettings'] is Map<String, dynamic>
           ? ReminderSettings.fromJson(
               json['reminderSettings'] as Map<String, dynamic>,

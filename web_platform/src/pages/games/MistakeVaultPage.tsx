@@ -86,9 +86,13 @@ export const MistakeVaultPage: React.FC = () => {
                   </span>
                   <button
                     type="button"
-                    onClick={() =>
-                      voiceService.speak(m.correctAnswer, progress.ttsAccent)
-                    }
+                    onClick={() => {
+                      const speakText =
+                        m.category === 'vocab'
+                          ? m.prompt.split('—')[0].replace(/["']/g, '').trim()
+                          : m.correctAnswer;
+                      voiceService.speak(speakText, progress.ttsAccent);
+                    }}
                     className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-500 hover:bg-emerald-500 hover:text-slate-950"
                   >
                     <Volume2 className="h-4 w-4" />

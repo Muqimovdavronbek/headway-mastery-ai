@@ -4,6 +4,7 @@ import { ALL_GRAMMAR_DRILLS, ALL_SENTENCES } from '../../data/exercises';
 import { PLAYLISTS } from '../../data/playlists';
 import { buildInitialVocabDeck } from '../../data/vocab';
 import { validateSentence } from '../sentenceValidator';
+import { sanitizeEnglishSpeech } from '../../services/voiceService';
 import {
   SM2_DEFAULT_EASE_FACTOR,
   SM2_MIN_EASE_FACTOR,
@@ -106,5 +107,12 @@ describe('Curriculum & Seed Integrity', () => {
     expect(ALL_SENTENCES.length).toBeGreaterThanOrEqual(74);
     expect(ALL_GRAMMAR_DRILLS.length).toBeGreaterThanOrEqual(51);
     expect(PLAYLISTS.length).toBe(15);
+  });
+
+  it('sanitizes English TTS speech by removing Uzbek hints, markdown, and emojis', () => {
+    const raw =
+      '✅ **Hello!** How are you? *(O‘zbekcha: Salom! Qalaysiz?)* 🚀';
+    const cleaned = sanitizeEnglishSpeech(raw);
+    expect(cleaned).toBe('Hello! How are you?');
   });
 });

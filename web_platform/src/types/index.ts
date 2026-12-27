@@ -130,6 +130,8 @@ export interface UserProgressState {
   isDarkMode: boolean;
   geminiApiKey: string;
   ttsAccent: 'en-GB' | 'en-US';
+  ttsRate: number;
+  ttsVoiceName: string;
   reminderSettings: ReminderSettings;
   lastProactiveDate: string;
   celebratedMissionDay: number;

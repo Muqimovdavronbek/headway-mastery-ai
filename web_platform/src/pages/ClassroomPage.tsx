@@ -400,16 +400,32 @@ export const ClassroomPage: React.FC = () => {
                               🇺🇿 {ex.uz}
                             </p>
                           </div>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              voiceService.speak(ex.en, progress.ttsAccent)
-                            }
-                            aria-label="Inglizcha talaffuzni tinglash"
-                            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-500 transition hover:bg-emerald-500 hover:text-slate-950"
-                          >
-                            <Volume2 className="h-4 w-4" />
-                          </button>
+                          <div className="flex shrink-0 items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                voiceService.speak(ex.en, progress.ttsAccent)
+                              }
+                              aria-label="Inglizcha talaffuzni tinglash"
+                              className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-500 transition hover:bg-emerald-500 hover:text-slate-950"
+                            >
+                              <Volume2 className="h-4 w-4" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                voiceService.speak(ex.en, {
+                                  accent: progress.ttsAccent,
+                                  slow: true,
+                                })
+                              }
+                              title="Sekinroq tinglash"
+                              aria-label="Sekinroq tinglash"
+                              className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-500/15 text-xs font-bold text-sky-500 transition hover:bg-sky-500 hover:text-slate-950"
+                            >
+                              🐢
+                            </button>
+                          </div>
                         </div>
                       ))}
                     </div>

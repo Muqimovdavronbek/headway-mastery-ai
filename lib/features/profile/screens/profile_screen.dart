@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/services/ai_tutor_service.dart';
 import '../../../core/services/notification_service.dart';
+import '../../../core/services/voice_service.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/book_playlists_modal.dart';
 import '../../../data/curriculum_seed.dart';
@@ -561,7 +562,59 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       ButtonSegment(value: 'en-US', label: Text('US')),
                     ],
                     selected: {userState.ttsAccent},
-                    onSelectionChanged: (s) => notifier.setTtsAccent(s.first),
+                    onSelectionChanged: (s) async {
+                      await notifier.setTtsAccent(s.first);
+                      await VoiceService.instance.speak(
+                        'Hello! Welcome to Headway Mastery AI.',
+                        accent: s.first,
+                      );
+                    },
+                  ),
+                ),
+                const Divider(height: 1),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          const Text(
+                            'Nutq tezligi (Ovoz)',
+                            style: TextStyle(fontWeight: FontWeight.w700),
+                          ),
+                          Text(
+                            '${userState.ttsSpeed.toStringAsFixed(2)}x',
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w800,
+                              color: AppTheme.emerald,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      SegmentedButton<double>(
+                        showSelectedIcon: false,
+                        segments: const [
+                          ButtonSegment(value: 0.65, label: Text('🐢 Sekin')),
+                          ButtonSegment(value: 0.80, label: Text('O‘rtacha')),
+                          ButtonSegment(value: 0.95, label: Text('Tabiiy')),
+                        ],
+                        selected: {
+                          userState.ttsSpeed <= 0.72
+                              ? 0.65
+                              : (userState.ttsSpeed >= 0.88 ? 0.95 : 0.80),
+                        },
+                        onSelectionChanged: (s) async {
+                          await notifier.setTtsSpeed(s.first);
+                          await VoiceService.instance.speak(
+                            'Good morning! Practice English clearly every day.',
+                            accent: userState.ttsAccent,
+                          );
+                        },
+                      ),
+                    ],
                   ),
                 ),
               ],
