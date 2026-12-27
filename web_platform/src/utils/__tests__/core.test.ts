@@ -3,8 +3,9 @@ import { TOPICS, TOTAL_DAYS, TOTAL_TOPICS } from '../../data/curriculum';
 import { ALL_GRAMMAR_DRILLS, ALL_SENTENCES } from '../../data/exercises';
 import { PLAYLISTS } from '../../data/playlists';
 import { buildInitialVocabDeck } from '../../data/vocab';
+import audioManifest from '../../data/generated/audio_manifest.json';
 import { validateSentence } from '../sentenceValidator';
-import { sanitizeEnglishSpeech } from '../../services/voiceService';
+import { normalizeAudioKey, sanitizeEnglishSpeech } from '../../services/voiceService';
 import {
   SM2_DEFAULT_EASE_FACTOR,
   SM2_MIN_EASE_FACTOR,
@@ -114,5 +115,14 @@ describe('Curriculum & Seed Integrity', () => {
       '✅ **Hello!** How are you? *(O‘zbekcha: Salom! Qalaysiz?)* 🚀';
     const cleaned = sanitizeEnglishSpeech(raw);
     expect(cleaned).toBe('Hello! How are you?');
+  });
+
+  it('includes studio neural MP3 audio entries for UK and US across curriculum and vocab', () => {
+    const uk = (audioManifest as { uk: Record<string, string>; us: Record<string, string> }).uk;
+    const us = (audioManifest as { uk: Record<string, string>; us: Record<string, string> }).us;
+    expect(Object.keys(uk).length).toBeGreaterThanOrEqual(400);
+    expect(Object.keys(us).length).toBeGreaterThanOrEqual(400);
+    expect(uk[normalizeAudioKey('My name is Aziz and I am a student.')]).toMatch(/^uk\/.+\.mp3$/);
+    expect(us[normalizeAudioKey('morning')]).toMatch(/^us\/.+\.mp3$/);
   });
 });

@@ -1,3 +1,5 @@
+import audioManifestRaw from '../data/generated/audio_manifest.json';
+
 type SpeechRecognitionResultEvent = {
   resultIndex: number;
   results: ArrayLike<{
@@ -25,10 +27,18 @@ declare global {
   }
 }
 
+interface AudioManifest {
+  uk: Record<string, string>;
+  us: Record<string, string>;
+}
+
+const AUDIO_MANIFEST = audioManifestRaw as AudioManifest;
+
 export interface VoiceConfig {
   accent: 'en-GB' | 'en-US';
   rate: number; // 0.55 .. 1.15 (default 0.80 — calm & clear for learners)
-  voiceName: string; // '' = auto select best natural voice
+  voiceName: string; // '' = auto Studio Neural voice
+  geminiApiKey: string;
 }
 
 export interface EnglishVoiceOption {
@@ -86,57 +96,16 @@ let currentConfig: VoiceConfig = {
   accent: 'en-GB',
   rate: 0.8,
   voiceName: '',
+  geminiApiKey: '',
 };
 
 let cachedVoices: SpeechSynthesisVoice[] = [];
 let speakTimer: ReturnType<typeof setTimeout> | null = null;
 let activeAudio: HTMLAudioElement | null = null;
+let playbackGeneration = 0;
+
 const dictionaryAudioCache = new Map<string, string | null>();
-
-async function fetchHumanWordAudioUrl(
-  word: string,
-  accent: 'en-GB' | 'en-US',
-): Promise<string | null> {
-  const cleanWord = word.trim().toLowerCase();
-  if (!/^[a-z]+(?:-[a-z]+)?$/.test(cleanWord)) return null;
-  const cacheKey = `${accent}:${cleanWord}`;
-  if (dictionaryAudioCache.has(cacheKey)) {
-    return dictionaryAudioCache.get(cacheKey) ?? null;
-  }
-  try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 1600);
-    const res = await fetch(
-      `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(cleanWord)}`,
-      { signal: controller.signal },
-    );
-    clearTimeout(timer);
-    if (!res.ok) {
-      dictionaryAudioCache.set(cacheKey, null);
-      return null;
-    }
-    const data = (await res.json()) as Array<{
-      phonetics?: Array<{ audio?: string }>;
-    }>;
-    const audios = (data ?? [])
-      .flatMap((entry) => entry.phonetics ?? [])
-      .map((p) => (p.audio ?? '').trim())
-      .filter((u) => u.startsWith('http'));
-
-    if (audios.length === 0) {
-      dictionaryAudioCache.set(cacheKey, null);
-      return null;
-    }
-
-    const preferTag = accent === 'en-GB' ? '-uk' : '-us';
-    const picked =
-      audios.find((u) => u.toLowerCase().includes(preferTag)) ?? audios[0];
-    dictionaryAudioCache.set(cacheKey, picked);
-    return picked;
-  } catch {
-    return null;
-  }
-}
+const geminiAudioCache = new Map<string, string>();
 
 function refreshVoices(): SpeechSynthesisVoice[] {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return [];
@@ -176,11 +145,16 @@ function scoreVoice(v: SpeechSynthesisVoice, accent: 'en-GB' | 'en-US'): number 
   else if (quality === 'standard') score += 25;
   else score -= 120;
 
-  // Extra preference for top neural voices
   if (name.includes('natural') || name.includes('neural')) score += 45;
   if (name.includes('google')) score += 35;
   if (name.includes('enhanced') || name.includes('premium')) score += 35;
-  if (name.includes('aria') || name.includes('sonia') || name.includes('jenny') || name.includes('samantha') || name.includes('daniel')) {
+  if (
+    name.includes('aria') ||
+    name.includes('sonia') ||
+    name.includes('jenny') ||
+    name.includes('samantha') ||
+    name.includes('daniel')
+  ) {
     score += 20;
   }
 
@@ -208,7 +182,7 @@ function pickBestVoice(
 }
 
 /**
- * Removes markdown, emojis, and Uzbek parenthetical hints so the English TTS
+ * Removes markdown, emojis, and Uzbek parenthetical hints so English TTS
  * reads only crisp, natural English.
  */
 export function sanitizeEnglishSpeech(raw: string): string {
@@ -219,6 +193,210 @@ export function sanitizeEnglishSpeech(raw: string): string {
     .replace(/\s*→\s*/g, ', ')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+export function normalizeAudioKey(text: string): string {
+  return text
+    .trim()
+    .toLowerCase()
+    .replace(/[’‘`]/g, "'")
+    .replace(/[.,!?;:"()[\]*_`#~^|]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function lookupStudioMp3Paths(
+  cleanText: string,
+  accent: 'en-GB' | 'en-US',
+): string[] {
+  const bucket = accent === 'en-US' ? AUDIO_MANIFEST.us : AUDIO_MANIFEST.uk;
+  const fallbackBucket = accent === 'en-US' ? AUDIO_MANIFEST.uk : AUDIO_MANIFEST.us;
+
+  const fullKey = normalizeAudioKey(cleanText);
+  const direct = bucket[fullKey] ?? fallbackBucket[fullKey];
+  if (direct) return [`./audio/${direct}`];
+
+  // Try matching multi-sentence strings sentence-by-sentence
+  const sentences = cleanText
+    .split(/(?<=[.!?])\s+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (sentences.length > 1) {
+    const matchedPaths: string[] = [];
+    for (const s of sentences) {
+      const k = normalizeAudioKey(s);
+      const hit = bucket[k] ?? fallbackBucket[k];
+      if (!hit) return [];
+      matchedPaths.push(`./audio/${hit}`);
+    }
+    return matchedPaths;
+  }
+
+  return [];
+}
+
+/**
+ * Maps learner speed setting (0.65 / 0.80 / 0.95) to smooth playbackRate
+ * on MP3s that were already synthesized at a calm -10% studio learner pace.
+ */
+function computeStudioPlaybackRate(rate: number, slow: boolean): number {
+  if (slow) return 0.78;
+  // 0.65 -> 0.82, 0.80 -> 0.98, 0.95 -> 1.12
+  return Math.max(0.7, Math.min(1.25, Number((rate + 0.18).toFixed(2))));
+}
+
+function playAudioSequential(
+  urls: string[],
+  playbackRate: number,
+  gen: number,
+  onAllFailed: () => void,
+): void {
+  if (typeof Audio === 'undefined' || urls.length === 0) {
+    onAllFailed();
+    return;
+  }
+
+  let idx = 0;
+  const playNext = () => {
+    if (gen !== playbackGeneration || idx >= urls.length) return;
+    const url = urls[idx++];
+    const audio = new Audio(url);
+    audio.playbackRate = playbackRate;
+    activeAudio = audio;
+    audio.onended = () => {
+      if (activeAudio === audio) activeAudio = null;
+      if (gen === playbackGeneration && idx < urls.length) {
+        playNext();
+      }
+    };
+    audio.onerror = () => {
+      if (activeAudio === audio) activeAudio = null;
+      if (gen === playbackGeneration) onAllFailed();
+    };
+    void audio.play().catch(() => {
+      if (activeAudio === audio) activeAudio = null;
+      if (gen === playbackGeneration) onAllFailed();
+    });
+  };
+
+  playNext();
+}
+
+async function fetchGeminiStudioAudioUrl(
+  text: string,
+  accent: 'en-GB' | 'en-US',
+  apiKey: string,
+  slow: boolean,
+): Promise<string | null> {
+  const key = apiKey.trim();
+  if (!key) return null;
+  const voice = accent === 'en-GB' ? 'Aoede' : 'Kore';
+  const style = slow
+    ? 'calm, slow, crystal-clear English teacher pronunciation'
+    : 'warm, clear, natural English teacher pronunciation';
+  const cacheKey = `${voice}|${slow ? 'slow' : 'norm'}|${text}`;
+  const cached = geminiAudioCache.get(cacheKey);
+  if (cached) return cached;
+
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 9000);
+    const res = await fetch(
+      'https://generativelanguage.googleapis.com/v1beta/interactions',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': key,
+        },
+        signal: controller.signal,
+        body: JSON.stringify({
+          model: 'gemini-3.8-flash-lite-tts',
+          input: [
+            {
+              type: 'user_input',
+              content: [
+                {
+                  type: 'text',
+                  text,
+                  annotations: [{ type: 'speech_metadata', style }],
+                },
+              ],
+            },
+          ],
+          response_format: { type: 'audio' },
+          generation_config: {
+            speech_config: [{ voice }],
+          },
+        }),
+      },
+    );
+    clearTimeout(timer);
+    if (!res.ok) return null;
+    const data = await res.json();
+    const steps: Array<{
+      type?: string;
+      content?: Array<{ type?: string; data?: string; mime_type?: string }>;
+    }> = data?.steps ?? [];
+    for (let i = steps.length - 1; i >= 0; i--) {
+      if (steps[i].type !== 'model_output') continue;
+      const audioPart = (steps[i].content ?? []).find((c) => c.type === 'audio' && c.data);
+      if (audioPart?.data) {
+        const mime = audioPart.mime_type || 'audio/wav';
+        const dataUrl = `data:${mime};base64,${audioPart.data}`;
+        geminiAudioCache.set(cacheKey, dataUrl);
+        return dataUrl;
+      }
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+async function fetchHumanWordAudioUrl(
+  word: string,
+  accent: 'en-GB' | 'en-US',
+): Promise<string | null> {
+  const cleanWord = word.trim().toLowerCase();
+  if (!/^[a-z]+(?:-[a-z]+)?$/.test(cleanWord)) return null;
+  const cacheKey = `${accent}:${cleanWord}`;
+  if (dictionaryAudioCache.has(cacheKey)) {
+    return dictionaryAudioCache.get(cacheKey) ?? null;
+  }
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    const res = await fetch(
+      `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(cleanWord)}`,
+      { signal: controller.signal },
+    );
+    clearTimeout(timer);
+    if (!res.ok) {
+      dictionaryAudioCache.set(cacheKey, null);
+      return null;
+    }
+    const data = (await res.json()) as Array<{
+      phonetics?: Array<{ audio?: string }>;
+    }>;
+    const audios = (data ?? [])
+      .flatMap((entry) => entry.phonetics ?? [])
+      .map((p) => (p.audio ?? '').trim())
+      .filter((u) => u.startsWith('http'));
+
+    if (audios.length === 0) {
+      dictionaryAudioCache.set(cacheKey, null);
+      return null;
+    }
+
+    const preferTag = accent === 'en-GB' ? '-uk' : '-us';
+    const picked =
+      audios.find((u) => u.toLowerCase().includes(preferTag)) ?? audios[0];
+    dictionaryAudioCache.set(cacheKey, picked);
+    return picked;
+  } catch {
+    return null;
+  }
 }
 
 export const voiceService = {
@@ -268,7 +446,7 @@ export const voiceService = {
           slow?: boolean;
         },
   ): void {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    if (typeof window === 'undefined') return;
     const clean = sanitizeEnglishSpeech(text);
     if (!clean) return;
 
@@ -279,22 +457,26 @@ export const voiceService = {
 
     const accent = opts.accent ?? currentConfig.accent;
     const voiceName = opts.voiceName ?? currentConfig.voiceName;
-    let rate = opts.rate ?? currentConfig.rate;
-    if (opts.slow) {
-      rate = Math.max(0.55, Number((rate * 0.78).toFixed(2)));
-    }
+    const baseRate = opts.rate ?? currentConfig.rate;
+    const slow = Boolean(opts.slow);
+    const studioPlaybackRate = computeStudioPlaybackRate(baseRate, slow);
 
-    try {
-      this.stopSpeaking();
+    this.stopSpeaking();
+    const gen = ++playbackGeneration;
 
-      const { voice, quality } = pickBestVoice(accent, voiceName);
-      // Robotic local synthesizers (like eSpeak) sound much harsher when fast
-      const adjustedRate =
-        quality === 'robotic' ? Math.min(rate, 0.74) : Math.max(0.55, Math.min(1.15, rate));
-      const pitch = quality === 'robotic' ? 0.94 : 1.0;
+    const speakWithBrowserSynth = () => {
+      if (gen !== playbackGeneration || !('speechSynthesis' in window)) return;
+      try {
+        const { voice, quality } = pickBestVoice(accent, voiceName);
+        const targetRate = slow ? Math.max(0.55, baseRate * 0.78) : baseRate;
+        const adjustedRate =
+          quality === 'robotic'
+            ? Math.min(targetRate, 0.72)
+            : Math.max(0.55, Math.min(1.15, targetRate));
+        const pitch = quality === 'robotic' ? 0.94 : 1.0;
 
-      const speakWithSynth = () => {
         speakTimer = setTimeout(() => {
+          if (gen !== playbackGeneration) return;
           const utterance = new SpeechSynthesisUtterance(clean);
           utterance.lang = voice?.lang || accent;
           utterance.rate = adjustedRate;
@@ -303,47 +485,75 @@ export const voiceService = {
           if (voice) utterance.voice = voice;
           window.speechSynthesis.speak(utterance);
         }, 35);
-      };
-
-      // For single English words, try real studio-recorded human pronunciation first
-      const isSingleWord = /^[a-zA-Z]+(?:-[a-zA-Z]+)?$/.test(clean);
-      if (isSingleWord && typeof Audio !== 'undefined') {
-        void fetchHumanWordAudioUrl(clean, accent).then((audioUrl) => {
-          if (!audioUrl) {
-            speakWithSynth();
-            return;
-          }
-          try {
-            const audio = new Audio(audioUrl);
-            audio.playbackRate = opts.slow
-              ? Math.max(0.68, Math.min(0.85, rate))
-              : Math.max(0.82, Math.min(1.1, rate + 0.12));
-            activeAudio = audio;
-            audio.onended = () => {
-              if (activeAudio === audio) activeAudio = null;
-            };
-            audio.onerror = () => {
-              if (activeAudio === audio) activeAudio = null;
-              speakWithSynth();
-            };
-            void audio.play().catch(() => {
-              if (activeAudio === audio) activeAudio = null;
-              speakWithSynth();
-            });
-          } catch {
-            speakWithSynth();
-          }
-        });
-        return;
+      } catch {
+        // Ignore synthesis errors
       }
+    };
 
-      speakWithSynth();
-    } catch {
-      // Ignore synthesis errors in restricted environments
+    // If user explicitly picked a specific browser voice, honor it directly
+    if (voiceName) {
+      speakWithBrowserSynth();
+      return;
     }
+
+    // 1. Instant Studio Neural MP3 (en-GB-SoniaNeural / en-US-JennyNeural)
+    const studioUrls = lookupStudioMp3Paths(clean, accent);
+    if (studioUrls.length > 0 && typeof Audio !== 'undefined') {
+      playAudioSequential(studioUrls, studioPlaybackRate, gen, () => {
+        speakWithBrowserSynth();
+      });
+      return;
+    }
+
+    // 2. Dynamic text with Gemini 3.8 Flash-Lite Studio Neural TTS (when API key is set)
+    if (currentConfig.geminiApiKey && typeof Audio !== 'undefined') {
+      void fetchGeminiStudioAudioUrl(
+        clean,
+        accent,
+        currentConfig.geminiApiKey,
+        slow,
+      ).then((dataUrl) => {
+        if (gen !== playbackGeneration) return;
+        if (dataUrl) {
+          playAudioSequential([dataUrl], 1.0, gen, () => speakWithBrowserSynth());
+          return;
+        }
+        // Fallback to Dictionary API for single words or browser synth
+        if (/^[a-zA-Z]+(?:-[a-zA-Z]+)?$/.test(clean)) {
+          void fetchHumanWordAudioUrl(clean, accent).then((dictUrl) => {
+            if (gen !== playbackGeneration) return;
+            if (dictUrl) {
+              playAudioSequential([dictUrl], studioPlaybackRate, gen, speakWithBrowserSynth);
+            } else {
+              speakWithBrowserSynth();
+            }
+          });
+        } else {
+          speakWithBrowserSynth();
+        }
+      });
+      return;
+    }
+
+    // 3. Single custom word -> Free Dictionary API real human studio MP3
+    if (/^[a-zA-Z]+(?:-[a-zA-Z]+)?$/.test(clean) && typeof Audio !== 'undefined') {
+      void fetchHumanWordAudioUrl(clean, accent).then((dictUrl) => {
+        if (gen !== playbackGeneration) return;
+        if (dictUrl) {
+          playAudioSequential([dictUrl], studioPlaybackRate, gen, speakWithBrowserSynth);
+        } else {
+          speakWithBrowserSynth();
+        }
+      });
+      return;
+    }
+
+    // 4. Final offline fallback
+    speakWithBrowserSynth();
   },
 
   stopSpeaking(): void {
+    playbackGeneration++;
     if (speakTimer) {
       clearTimeout(speakTimer);
       speakTimer = null;
@@ -386,7 +596,6 @@ export const voiceService = {
       return null;
     }
 
-    // Stop TTS so the microphone doesn't record the app's own voice
     this.stopSpeaking();
 
     const recognition = new Ctor();

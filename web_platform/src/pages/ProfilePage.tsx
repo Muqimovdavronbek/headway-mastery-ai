@@ -447,6 +447,17 @@ export const ProfilePage: React.FC = () => {
 
                 {/* Speech Speed Presets */}
                 <div className="space-y-2 rounded-2xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-800/40">
+                  <div className="flex items-center justify-between gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1.5 text-[11px] font-bold text-emerald-600 dark:text-emerald-300">
+                    <span>
+                      ✨ Studiya Neyron Ovoz:{' '}
+                      {progress.ttsAccent === 'en-GB'
+                        ? 'Sonia (UK)'
+                        : 'Jenny (US)'}
+                    </span>
+                    <span className="rounded-md bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-extrabold">
+                      HD MP3
+                    </span>
+                  </div>
                   <div className="flex items-center justify-between">
                     <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
                       Nutq tezligi

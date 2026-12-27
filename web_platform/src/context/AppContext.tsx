@@ -302,8 +302,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
       accent: progress.ttsAccent,
       rate: progress.ttsRate ?? 0.8,
       voiceName: progress.ttsVoiceName ?? '',
+      geminiApiKey: progress.geminiApiKey ?? '',
     });
-  }, [progress.ttsAccent, progress.ttsRate, progress.ttsVoiceName]);
+  }, [
+    progress.ttsAccent,
+    progress.ttsRate,
+    progress.ttsVoiceName,
+    progress.geminiApiKey,
+  ]);
 
   const showToast = useCallback(
     (message: string, tone: ToastNotice['tone'] = 'emerald') => {
