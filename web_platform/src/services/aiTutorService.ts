@@ -147,7 +147,7 @@ export function buildProactiveGreeting(
     text:
       `Salom! Bugun **${ctx.currentDay}-kun**: *${topicTitle}* (${unitTag}) mavzusidamiz. ` +
       `Hozirgacha **${ctx.completedCount}/${ctx.totalTopics}** mavzuni yakunladingiz! 🚀\n\n` +
-      `Menga ingliz tilida gap yozing (xatolarini tahlil qilaman), istalgan grammatika qoidasini so‘rang yoki so‘z tarjimasini tekshiring!\n\n` +
+      `Menga ingliz tilida gap yozing (xatolarini tahlil qilaman), grammatika qoidasi so‘rang yoki so‘z tarjimasini tekshiring!\n\n` +
       `✨ Namuna: *"${sampleEn}"*${mistakeHint}`,
     timestamp: new Date().toISOString(),
     mode: 'tutor',
@@ -175,7 +175,7 @@ function buildSystemPrompt(ctx: TutorLearningContext): string {
 ✅ To'g'ri variant: <tabiiy inglizcha gap>
 💡 Xato tahlili: <o'zbek tilida qisqa, aniq va samimiy tushuntirish>
 🗣️ Davom ettirish savoli: <inglizcha qisqa savol>
-- Agar o'quvchi o'zbek tilida grammatika savoli yoki tarjima so'rasa, aniq o'zbekcha tushuntirish, 1-2 ta formula va inglizcha misollar ber, oxirida 🗣️ bilan qisqa inglizcha savol qo'sh.`
+- Agar o'quvchi o'zbek tilida savol bersa, yordam so'rasa yoki grammatika/tarjima so'rasa, tabiiy o'zbek tilida aniq, samimiy va amaliy javob ber, kerak bo'lsa 1-2 ta inglizcha misol keltir.`
       : ctx.mode === 'roleplay'
         ? `Rejim: SUHBAT (Roleplay — ${ctx.roleplayScenario?.titleUz ?? 'Kundalik suhbat'}). Tabiiy ingliz tilida suhbatdosh sifatida javob ber (2–3 gap, 🗣️ bilan boshla), so'ng alohida qatorda 💡 bilan o'zbekcha 1 ta foydali maslahat yoki grammatik tuzatish qo'sh.`
         : `Rejim: TEZKOR TARJIMA. Foydalanuvchining tarjimasini 10 ballik tizimda bahola (🎯 Ball: X/10), ✅ Eng tabiiy inglizcha variantni ko'rsat, 💡 qisqa o'zbekcha izoh ber va bugungi mavzudan yana 1 ta yangi o'zbekcha gap ber (🇺🇿 "..." formatida)!`;
@@ -186,18 +186,21 @@ Inglizcha gap va misollar aniq va tabiiy ingliz tilida bo'lsin.
 
 O'quvchi holati:
 - Joriy kun: ${ctx.currentDay} / 25
-- Faol mavzular: ${activeList}
+- Faol mavzular: $activeList_placeholder
 - Yakunlangan mavzular: ${ctx.completedCount} / ${ctx.totalTopics}
 - So'nggi xatolar: ${mistakesText}
 
 ${modeInstructions}
-Javobingiz ixcham, samimiy va amaliy bo'lsin.`;
+Javobingiz ixcham, samimiy, aqlli va foydali bo'lsin.`.replace(
+    '$activeList_placeholder',
+    activeList,
+  );
 }
 
 function looksUzbek(text: string): boolean {
   const lower = text.toLowerCase();
   if (
-    /\b(o['‘’]zbekcha|xato tahlili|izoh:|davom ettirish savoli|ball:|keyingi gapni|tushuntir|qanday|nima|qoida|farqi|tarjima|salom|assalom|rahmat|yordam|mavzu)\b/.test(
+    /\b(o['‘’]zbekcha|xato tahlili|izoh:|davom ettirish savoli|ball:|keyingi gapni|tushuntir|qanday|nima|qoida|farqi|tarjima|salom|assalom|rahmat|yordam|mavzu|kerak|tushunmadim|bilmayman|yaxshi|arzimaydi|boshla|o['‘’]rgan|gapir)\b/.test(
       lower,
     )
   ) {
@@ -205,7 +208,7 @@ function looksUzbek(text: string): boolean {
   }
   if (
     /[o‘g‘]|o'|g'|sh|ch/.test(lower) &&
-    /\b(men|siz|bu|va|uchun|bilan|xato|tahlil|izoh|gap|mavzu|to['‘’]g['‘’]ri|o['‘’]zbek|qoida|javob|ball|tarjima|yozing|misol|qachon|kerak)\b/.test(
+    /\b(men|siz|bu|va|uchun|bilan|xato|tahlil|izoh|gap|mavzu|to['‘’]g['‘’]ri|o['‘’]zbek|qoida|javob|ball|tarjima|yozing|misol|qachon|kerak|haqida|bo['‘’]yicha)\b/.test(
       lower,
     )
   ) {
@@ -234,7 +237,8 @@ export function extractEnglishForTts(reply: string): string {
       clean.startsWith('💡') ||
       clean.startsWith('🎯') ||
       clean.startsWith('🇺🇿') ||
-      clean.startsWith('⚠️')
+      clean.startsWith('⚠️') ||
+      clean.startsWith('🔑')
     ) {
       continue;
     }
@@ -256,7 +260,7 @@ export function extractEnglishForTts(reply: string): string {
     .split('\n')
     .map((l) =>
       stripUzbekParentheticals(
-        l.replace(/[*#✅💡🗣️🎯⚡🎭🇺🇿⚠️]/g, '').trim(),
+        l.replace(/[*#✅💡🗣️🎯⚡🎭🇺🇿⚠️🔑]/g, '').trim(),
       ),
     )
     .filter((l) => l.length > 2 && !looksUzbek(l));
@@ -287,7 +291,7 @@ const GRAMMAR_RULES: GrammarFixRule[] = [
   { pattern: /\bdoesn't goes\b/gi, replacement: "doesn't go", noteUz: "'doesn't' dan keyin fe'l asl shaklida (V1) keladi." },
   { pattern: /\b(can|must|should|will|could|would) to ([a-z]+)\b/gi, replacement: '$1 $2', noteUz: "Modal fe'llardan (can, must, should, will) keyin 'to' ishlatilmaydi." },
   { pattern: /\bi am (go|work|study|live|like|want|know|speak)\b/gi, replacement: 'I $1', noteUz: "Doimiy harakat uchun Present Simple da 'am' qo‘yilmaydi (masalan: 'I study', hozirgi davomiy uchun esa 'I am studying')." },
-  { pattern: /\b(i) (going|working|studying|learning|reading|writing|playing)\b/gi, replacement: 'I am $2', noteUz: "Present Continuous zamonida '-ing' fe'lidan oldin 'am' yordamchi fe'li kerak ('I am $2')." },
+  { pattern: /\b(i) (going|working|studying|learning|reading|writing|playing)\b/gi, replacement: 'I am $2', noteUz: "Present Continuous zamonida '-ing' fe'lidan oldin 'am' yordamchi fe'li kerak." },
   { pattern: /\b(he|she|it) (going|working|studying|learning|reading|writing|playing)\b/gi, replacement: '$1 is $2', noteUz: "Present Continuous zamonida He/She/It dan keyin 'is + V-ing' keladi." },
   { pattern: /\b(you|we|they) (going|working|studying|learning|reading|writing|playing)\b/gi, replacement: '$1 are $2', noteUz: "Present Continuous zamonida You/We/They dan keyin 'are + V-ing' keladi." },
   { pattern: /\bi have (\d+) years\b/gi, replacement: 'I am $1 years old', noteUz: "Ingliz tilida yosh 'have' bilan emas, 'to be' bilan aytiladi ('I am $1 years old')." },
@@ -316,7 +320,6 @@ function analyzeEnglishGrammar(input: string): {
     }
   }
 
-  // Standalone lowercase 'i' -> 'I'
   if (/(^|\s)i(\s|'|$|[.,!?])/.test(text)) {
     text = text.replace(/(^|\s)i(?=\s|'|$|[.,!?])/g, '$1I');
   }
@@ -330,16 +333,19 @@ function analyzeEnglishGrammar(input: string): {
   return { polished: text, notes };
 }
 
-function findMatchingTopic(query: string): TopicModel | null {
+/**
+ * Matches ONLY explicit grammar topic requests (never false-matches generic words
+ * like "yordam" against "yordamchi fe'llari").
+ */
+function findExplicitGrammarTopic(query: string): TopicModel | null {
   const q = query.toLowerCase();
-  const topicNumMatch = q.match(/(?:mavzu|topic|#)\s*(\d{1,2})/);
+  const topicNumMatch = q.match(/(?:mavzu|topic|#)\s*(\d{1,2})\b/);
   if (topicNumMatch) {
     const id = Number(topicNumMatch[1]);
-    const found = TOPICS.find((t) => t.id === id);
-    if (found) return found;
+    return TOPICS.find((t) => t.id === id) ?? null;
   }
 
-  const keywords: Array<[RegExp, number]> = [
+  const rules: Array<[RegExp, number]> = [
     [/present continuous|hozirgi davomiy/, 13],
     [/present simple|hozirgi oddiy/, 5],
     [/past continuous|o['‘’]tgan davomiy/, 29],
@@ -347,37 +353,28 @@ function findMatchingTopic(query: string): TopicModel | null {
     [/past simple|o['‘’]tgan zamon/, 10],
     [/present perfect/, 26],
     [/future perfect/, 48],
-    [/going to|kelasi zamon/, 14],
-    [/passive|majhul/, 36],
+    [/be going to|going to|kelasi zamon/, 14],
+    [/passive voice|\bpassive\b|majhul/, 36],
     [/conditional|shart gap/, 38],
     [/reported speech|o['‘’]zlashtirma/, 50],
-    [/relative clause|who.*which/, 43],
-    [/used to/, 41],
-    [/modal|must|have to|should|can/, 34],
+    [/relative clause/, 43],
+    [/\bused to\b/, 41],
+    [/\bmodal\b|\bmust\b|\bhave to\b|\bshould\b/, 34],
     [/there is|there are/, 8],
-    [/some|any|much|many/, 22],
-    [/article|artikl|\ba\/an\b|\bthe\b/, 16],
+    [/\bsome\b.*\bany\b|\bmuch\b.*\bmany\b/, 22],
+    [/\barticle\b|\bartikl\b|\ba\/an\b/, 16],
     [/comparative|superlative|sifat daraja/, 23],
-    [/for.*since|since.*for/, 32],
+    [/\bfor\b.*\bsince\b|\bsince\b.*\bfor\b/, 32],
     [/gerund|infinitive/, 31],
     [/inversion|cleft/, 68],
     [/causative|have something done/, 64],
-    [/phrasal/, 74],
+    [/phrasal verb/, 74],
     [/\bto be\b|\bam\/is\/are\b/, 1],
   ];
 
-  for (const [regex, id] of keywords) {
+  for (const [regex, id] of rules) {
     if (regex.test(q)) {
       return TOPICS.find((t) => t.id === id) ?? null;
-    }
-  }
-
-  // Fuzzy match against topic titles
-  const words = q.split(/\s+/).filter((w) => w.length >= 4);
-  for (const t of TOPICS) {
-    const hay = `${t.titleUz} ${t.grammarSummaryUz}`.toLowerCase();
-    if (words.some((w) => hay.includes(w))) {
-      return t;
     }
   }
   return null;
@@ -387,17 +384,21 @@ function findMatchingVocab(query: string): VocabCard | null {
   const q = query
     .toLowerCase()
     .replace(/["'?!.,]/g, ' ')
-    .replace(/\b(tarjima|tarjimasi|nima|degani|inglizcha|ozbekcha|o‘zbekcha|so‘z|soz|qanday|boladi|bo‘ladi|translate|meaning|of|the|word)\b/g, ' ')
+    .replace(
+      /\b(tarjima|tarjimasi|nima|degani|inglizcha|ozbekcha|o‘zbekcha|so‘z|soz|qanday|boladi|bo‘ladi|translate|meaning|of|the|word)\b/g,
+      ' ',
+    )
     .replace(/\s+/g, ' ')
     .trim();
-  if (!q || q.length < 2) return null;
+  if (!q || q.length < 3) return null;
 
-  return (
-    SEEDED_VOCAB.find((v) => v.word.toLowerCase() === q) ??
-    SEEDED_VOCAB.find((v) => v.translationUz.toLowerCase().includes(q)) ??
-    SEEDED_VOCAB.find((v) => q.includes(v.word.toLowerCase()) && v.word.length >= 4) ??
-    null
-  );
+  const exactWord = SEEDED_VOCAB.find((v) => v.word.toLowerCase() === q);
+  if (exactWord) return exactWord;
+
+  // Match Uzbek translation using whole-word boundary
+  const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const wordRegex = new RegExp(`(^|[\\s,/])${escaped}($|[\\s,/])`, 'i');
+  return SEEDED_VOCAB.find((v) => wordRegex.test(v.translationUz)) ?? null;
 }
 
 const ROLEPLAY_TURNS: Record<string, string[]> = {
@@ -492,7 +493,6 @@ function offlineTutorReply(
     const { polished, notes } = analyzeEnglishGrammar(trimmed);
     const score = estimateTranslationScore(polished, targetEn);
 
-    // Collect diverse examples from active book
     const bookExamples = TOPICS.filter((t) => t.book === primary.book).flatMap(
       (t) => t.examples,
     );
@@ -520,23 +520,164 @@ function offlineTutorReply(
     };
   }
 
-  // 3. Tutor mode — Handle greetings naturally
-  if (/^(salom|assalomu? alaykum|hello|hi|hey|qalaysan|qalaysiz)[\s!.?]*$/i.test(lower)) {
-    const sample = primary.examples[0]?.en ?? 'I am learning English today.';
+  // 3. Intent: Help / How it works ("yordam", "yordam kerak", "help", "nima qila olasan")
+  if (
+    /\b(yordam|help|qanday ishlaydi|nima qila olasan|qanday foydalan|ko['‘’]mak)\b/i.test(
+      lower,
+    )
+  ) {
     return {
       text:
-        `Salom! Yaxshimisiz? 😊 Bugun **${ctx.currentDay}-kun**: *${topicTitle}* (${formatUnitTag(primary)}) mavzusidamiz.\n\n` +
-        `💡 **Qoida:** ${primary.grammarSummaryUz}\n\n` +
-        `🗣️ **Mashq uchun:** Try writing a sentence like *"${sample}"* — men darhol tekshirib beraman!`,
-      englishSpeechText: `Hello! Ready to practice? ${sample}`,
+        `Albatta, jon deb yordam beraman! 🤝 Mana hozir men bilan nimalar qilishingiz mumkin:\n\n` +
+        `1️⃣ **Inglizcha gap tekshirish:** menga xohlagan inglizcha gapingizni yozing (masalan: *"He have a apple yesterday"*) — xatosini topib tushuntiraman.\n` +
+        `2️⃣ **Grammatika qoidasi:** istalgan mavzuni so‘rang (masalan: *"Past Simple qoidasi"* yoki *"bugungi mavzu"*).\n` +
+        `3️⃣ **Lug‘at tarjimasi:** so‘z yozing (masalan: *"engineer tarjimasi"* yoki *"journalist"*).\n` +
+        `4️⃣ **Suhbat va Tarjima:** tepadan **Suhbat (Roleplay)** yoki **Tezkor Tarjima** rejimiga o‘ting.\n\n` +
+        `🔑 *Eslatma: Hozir **Oflayn Ustoz** ishlayapti. Istalgan mavzuda erkin suhbatlashish uchun tepadagi **"Gemini AI ulash"** tugmasi orqali bepul API kalit ulang!*`,
+      englishSpeechText: 'Hello! How can I help you practice English today?',
       usedLiveGemini: false,
     };
   }
 
-  // 4. Tutor mode — Vocabulary lookup ("tarjima", "nima degani", or matching seed word)
+  // 4. Intent: Greetings
+  if (
+    /^(salom|assalomu? alaykum|hello|hi|hey|qalaysan|qalaysiz|xayrli tong|xayrli kun)[\s!.?]*$/i.test(
+      lower,
+    )
+  ) {
+    const sample = primary.examples[0]?.en ?? 'I am learning English today.';
+    return {
+      text:
+        `Salom! Yaxshimisiz? 😊 Bugun **${ctx.currentDay}-kun**: *${topicTitle}* (${formatUnitTag(primary)}) mavzusidamiz.\n\n` +
+        `Menga ingliz tilida 1 ta gap yozib yuboring — xatolarini tekshirib beraman! Yoki *"bugungi mavzu"* deb yozing, qoidasini tushuntiraman.\n\n` +
+        `🗣️ **Namuna:** "${sample}"`,
+      englishSpeechText: `Hello! ${sample}`,
+      usedLiveGemini: false,
+    };
+  }
+
+  // 5. Intent: Thanks
+  if (/^(rahmat|katta rahmat|tashakkur|thanks|thank you)[\s!.?]*$/i.test(lower)) {
+    return {
+      text:
+        `Arzimaydi! 😊 Har kuni oz-ozdan mashq qilsangiz, 25 kunda katta natija ko‘rasiz.\n\n` +
+        `🗣️ **Davom etamizmi?** Try writing one English sentence about your day!`,
+      englishSpeechText: 'You are welcome! Try writing one English sentence about your day.',
+      usedLiveGemini: false,
+    };
+  }
+
+  // 6. Intent: Affirmation / Continue ("ha", "tushundim", "xo'p", "ok", "davom et", "keyingi")
+  if (
+    /^(ha|xo['‘’]p|ok|okay|tushundim|yaxshi|zo['‘’]r|davom et|keyingi|boshlaylik|tayyorman)[\s!.?]*$/i.test(
+      lower,
+    )
+  ) {
+    const challenges = [
+      {
+        uz: 'Ushbu gapdagi xatoni topib to‘g‘ri yozing: **"She have two brother."**',
+        en: 'Try fixing this sentence: She have two brother.',
+      },
+      {
+        uz: 'Quyidagi gapni ingliz tiliga tarjima qiling: **"Men har kuni ertalab ingliz tilini o‘rganaman."**',
+        en: 'Translate into English: I study English every morning.',
+      },
+      {
+        uz: 'Ushbu gapdagi xatoni tuzating: **"Yesterday I did went to the office."**',
+        en: 'Try fixing this sentence: Yesterday I did went to the office.',
+      },
+      {
+        uz: `Bugungi mavzu (*${topicTitle}*) bo‘yicha o‘zingizdan 1 ta inglizcha gap yozing!`,
+        en: 'Now write one English sentence using today’s grammar rule.',
+      },
+    ];
+    const picked = challenges[userTurnCount % challenges.length];
+    return {
+      text: `Ajoyib! 🔥 Keling amaliy mashq qilamiz:\n\n🎯 ${picked.uz}\n\nJavobingizni yozing — darhol tekshiraman!`,
+      englishSpeechText: picked.en,
+      usedLiveGemini: false,
+    };
+  }
+
+  // 7. Intent: Short vague / confused Uzbek words ("nima", "nimaga", "tushunmadim", "yo'q")
+  if (
+    /^(nima|nimaga|nega|qanaqa|yo['‘’]q|tushunmadim|bilmayman|hm+|\?+)[\s!.?]*$/i.test(
+      lower,
+    )
+  ) {
+    return {
+      text:
+        `Hechqisi yo‘q, birga o‘rganamiz! 😊 Aynan nimada qiynalyapsiz?\n\n` +
+        `• **"bugungi mavzu"** deb yozing — *${topicTitle}* qoidasini sodda tushuntirib beraman.\n` +
+        `• **"yordam"** deb yozing — barcha imkoniyatlarni ko‘rsataman.\n` +
+        `• Yoki ingliz tilida oddiy 1 ta gap yozing (masalan: *"I am a student."*), tekshirib beraman!\n\n` +
+        `🔑 *To‘liq erkin AI suhbat uchun tepadagi **"Gemini AI ulash"** tugmasini bosing.*`,
+      englishSpeechText: 'No worries! Let us practice step by step.',
+      usedLiveGemini: false,
+    };
+  }
+
+  // 8. Intent: Study plan / motivation / how to learn English
+  if (
+    /\b(reja|qanday o['‘’]rgan|ielts|speaking|listening|kunlik|necha kun|maslahat)\b/i.test(
+      lower,
+    )
+  ) {
+    return {
+      text:
+        `📈 **Sizning shaxsiy o‘qish rejangiz (${ctx.currentDay}-kun, ${ctx.completedCount}/${ctx.totalTopics} mavzu):**\n\n` +
+        `1. Har kuni **Yo‘l xaritasidan 3 ta mavzu** videosini ko‘ring (15–20 daqiqa).\n` +
+        `2. Har mavzudan so‘ng **Gap Tuzish** va **Grammatika** o‘yinini yechib yulduzcha oling.\n` +
+        `3. Kechqurun **SM-2 Kartochkalar**da 10–15 ta so‘zni takrorlang va bu yerda **Suhbat (Roleplay)** qiling!\n\n` +
+        `🗣️ **Hozir sinab ko‘ramizmi?** Write one sentence about your goal in English!`,
+      englishSpeechText: 'Write one sentence about your English learning goal!',
+      usedLiveGemini: false,
+    };
+  }
+
+  // 9. Intent: Explicit "bugungi mavzu" or specific grammar topic
+  if (/bugungi mavzu|shu mavzu/i.test(lower)) {
+    const formulas = primary.formulas.map((f) => `• \`${f}\``).join('\n');
+    const ex = primary.examples[0];
+    const exBlock = ex ? `\n✅ **Misol:** ${ex.en}\n🇺🇿 *${ex.uz}*` : '';
+    return {
+      text:
+        `📚 **Bugungi mavzu: ${primary.titleUz}** (${formatUnitTag(primary)})\n\n` +
+        `💡 **Tushuntirish:** ${primary.grammarSummaryUz}\n\n` +
+        `**Formulalar:**\n${formulas}${exBlock}\n\n` +
+        `🗣️ **Mashq:** Now try making your own sentence using this rule!`,
+      englishSpeechText: ex ? ex.en : 'Try making your own sentence using this rule.',
+      usedLiveGemini: false,
+    };
+  }
+
+  const isGrammarQuestion =
+    /\b(qoida|qoidasi|tushuntir|nima|farqi|mavzu|misol|qanday|explain|rule|grammar|what is|how to use|difference)\b|\?$/i.test(
+      lower,
+    ) ||
+    (trimmed.split(/\s+/).length <= 3 &&
+      !/^(i|you|he|she|it|we|they)\b/i.test(lower));
+
+  const explicitTopic = isGrammarQuestion ? findExplicitGrammarTopic(trimmed) : null;
+  if (explicitTopic) {
+    const formulas = explicitTopic.formulas.map((f) => `• \`${f}\``).join('\n');
+    const ex = explicitTopic.examples[0];
+    const exBlock = ex ? `\n✅ **Misol:** ${ex.en}\n🇺🇿 *${ex.uz}*` : '';
+    return {
+      text:
+        `📚 **${explicitTopic.titleUz}** (${formatUnitTag(explicitTopic)})\n\n` +
+        `💡 **Tushuntirish:** ${explicitTopic.grammarSummaryUz}\n\n` +
+        `**Formulalar:**\n${formulas}${exBlock}\n\n` +
+        `🗣️ **Mashq:** Can you make one sentence using this grammar rule?`,
+      englishSpeechText: ex ? ex.en : 'Can you make one sentence using this grammar rule?',
+      usedLiveGemini: false,
+    };
+  }
+
+  // 10. Intent: Vocabulary lookup
   if (
     /tarjima|nima degani|qanday bo['‘’]ladi|meaning|translate/i.test(lower) ||
-    (trimmed.split(/\s+/).length === 1 && findMatchingVocab(trimmed) !== null)
+    trimmed.split(/\s+/).length === 1
   ) {
     const card = findMatchingVocab(trimmed);
     if (card) {
@@ -553,45 +694,33 @@ function offlineTutorReply(
     }
   }
 
-  // 5. Tutor mode — Grammar topic explanation request in Uzbek or English
-  if (
-    looksUzbek(trimmed) ||
-    /\b(explain|rule|difference|how to use|grammar|example|tushuntir|qoida|farqi|misol|bugungi mavzu)\b/i.test(
-      lower,
-    )
-  ) {
-    const matched =
-      /bugungi mavzu|shu mavzu/i.test(lower) ? primary : findMatchingTopic(trimmed) ?? primary;
-    const formulas = matched.formulas.map((f) => `• \`${f}\``).join('\n');
-    const ex = matched.examples[0];
-    const exBlock = ex ? `\n✅ **Misol:** ${ex.en}\n🇺🇿 *${ex.uz}*` : '';
-    const followEn = `Now try making your own sentence using this rule!`;
+  // 11. Free-form Uzbek text when offline -> honest, helpful response (NO random topic dump!)
+  if (looksUzbek(trimmed)) {
     return {
       text:
-        `📚 **${matched.titleUz}** (${formatUnitTag(matched)})\n\n` +
-        `💡 **Tushuntirish:** ${matched.grammarSummaryUz}\n\n` +
-        `**Formulalar:**\n${formulas}${exBlock}\n\n` +
-        `🗣️ **Mashq:** ${followEn}`,
-      englishSpeechText: ex ? `${ex.en}. ${followEn}` : followEn,
+        `Tushundim! Hozir **Oflayn Ustoz** rejimi faol — u inglizcha gaplarni tekshirish, 74 ta Headway grammatika qoidasini tushuntirish va lug‘at qidirishga moslangan.\n\n` +
+        `🔑 **Haqiqiy jonli Sun’iy Intellekt (Gemini AI)** bilan o‘zbek va ingliz tillarida istalgan mavzuda erkin gaplashish uchun tepadan **"Gemini AI ulash"** tugmasini bosib, Google AI Studio’dan bepul kalit kiriting!\n\n` +
+        `💡 Hozircha menga inglizcha gap yozing (masalan: *"I study English every day"*) yoki *"Past Simple qoidasi"* deb so‘rang.`,
+      englishSpeechText: 'Connect your free Gemini API key above for full live AI conversations!',
       usedLiveGemini: false,
     };
   }
 
-  // 6. Tutor mode — Deep English sentence check & rotating follow-up questions
+  // 12. English sentence grammar analyzer
   const { polished, notes } = analyzeEnglishGrammar(trimmed);
   const analysis =
     notes.length > 0
       ? notes.join(' ')
       : polished.toLowerCase() !== trimmed.toLowerCase()
-        ? `Gap ma'nosi to‘g‘ri! Faqat tinish belgisi yoki bosh harfni moslashtirdik.`
+        ? `Gap ma'nosi to‘g‘ri! Faqat bosh harf yoki tinish belgisini moslashtirdik.`
         : `Barakalla! Gap grammatik jihatdan to‘g‘ri tuzildi! Bugungi mavzu (*${topicTitle}*) formulasi: \`${primary.formulas[0] ?? 'Subject + Verb + Object'}\`.`;
 
   const followUps = [
     'Great! Now can you turn that sentence into a question?',
     'Nice work! Can you write a negative version of that sentence?',
     'Well done! How would you say that in the past tense?',
-    'Good job! Can you add a time expression (like every day, yesterday, or tomorrow)?',
-    `Awesome! Try making one more sentence about your daily routine.`,
+    'Good job! Can you add a time expression like every day or yesterday?',
+    'Awesome! Try making one more sentence about your daily routine.',
   ];
   const followUpEn = followUps[userTurnCount % followUps.length];
 
@@ -643,6 +772,61 @@ export function buildValidGeminiContents(
   return turns;
 }
 
+/**
+ * Verifies a Gemini API key with a quick ping and returns { ok, model, error }.
+ */
+export async function testGeminiApiKey(
+  rawKey: string,
+): Promise<{ ok: boolean; model?: string; errorUz?: string }> {
+  const apiKey = rawKey.trim();
+  if (!apiKey) return { ok: false, errorUz: 'API kalit bo‘sh.' };
+
+  const models = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-2.5-flash'];
+  let lastStatus = 0;
+  let lastMsg = '';
+
+  for (const model of models) {
+    try {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey,
+          },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: 'Say OK' }] }],
+            generationConfig: { maxOutputTokens: 16 },
+          }),
+        },
+      );
+      if (res.ok) return { ok: true, model };
+      lastStatus = res.status;
+      try {
+        const j = await res.json();
+        lastMsg = j?.error?.message ?? `HTTP ${res.status}`;
+      } catch {
+        lastMsg = `HTTP ${res.status}`;
+      }
+      if (res.status === 401 || res.status === 403) break;
+    } catch (e) {
+      lastMsg = e instanceof Error ? e.message : 'Tarmoq xatoligi';
+    }
+  }
+
+  if (lastStatus === 401 || lastStatus === 403 || /api key/i.test(lastMsg)) {
+    return {
+      ok: false,
+      errorUz: 'API kalit noto‘g‘ri. Google AI Studio’dan to‘g‘ri kalitni nusxalang.',
+    };
+  }
+  if (lastStatus === 429) {
+    return { ok: false, errorUz: 'API kalit limiti tugagan (429).' };
+  }
+  return { ok: false, errorUz: `Ulanishda xatolik: ${lastMsg}` };
+}
+
 export async function sendAiTutorMessage({
   userMessage,
   context,
@@ -662,26 +846,94 @@ export async function sendAiTutorMessage({
   const systemPrompt = buildSystemPrompt(context);
   const contents = buildValidGeminiContents(history, userMessage);
 
-  // Current live Gemini models (no deprecated sampling params like temperature!)
-  const models = [
+  // Try modern Interactions API first, then classic generateContent with x-goog-api-key
+  const interactionModels = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
+  const transcriptText = contents
+    .map((t) => `${t.role === 'user' ? 'Student' : 'Tutor'}: ${t.parts[0].text}`)
+    .join('\n\n');
+
+  let lastErrorStatus = 0;
+  let lastErrorMsg = '';
+
+  for (const model of interactionModels) {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 18000);
+      const res = await fetch(
+        'https://generativelanguage.googleapis.com/v1beta/interactions',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey,
+          },
+          signal: controller.signal,
+          body: JSON.stringify({
+            model,
+            system_instruction: systemPrompt,
+            input: transcriptText,
+            generation_config: { max_output_tokens: 900 },
+          }),
+        },
+      );
+      clearTimeout(timer);
+
+      if (res.ok) {
+        const data = await res.json();
+        const steps: Array<{
+          type?: string;
+          content?: Array<{ type?: string; text?: string }>;
+        }> = data?.steps ?? [];
+        const replyText = steps
+          .filter((s) => s.type === 'model_output')
+          .flatMap((s) => s.content ?? [])
+          .filter((c) => c.type === 'text' && c.text)
+          .map((c) => c.text ?? '')
+          .join('\n')
+          .trim();
+        if (replyText) {
+          return {
+            text: replyText,
+            englishSpeechText: extractEnglishForTts(replyText),
+            usedLiveGemini: true,
+          };
+        }
+      } else {
+        lastErrorStatus = res.status;
+        try {
+          const errJson = await res.json();
+          lastErrorMsg = errJson?.error?.message ?? `HTTP ${res.status}`;
+        } catch {
+          lastErrorMsg = `HTTP ${res.status}`;
+        }
+        if (res.status === 401 || res.status === 403) break;
+      }
+    } catch {
+      // Fall through to generateContent
+    }
+  }
+
+  // Fallback to v1beta generateContent (supports all current Flash models)
+  const classicModels = [
     'gemini-3.5-flash-lite',
     'gemini-3.8-flash',
     'gemini-3.6-flash',
     'gemini-2.5-flash',
   ];
 
-  let lastErrorStatus = 0;
-  let lastErrorMsg = '';
-
-  for (const model of models) {
+  for (const model of classicModels) {
+    if (lastErrorStatus === 401 || lastErrorStatus === 403) break;
     try {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 20000);
       const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
         {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey,
+          },
           signal: controller.signal,
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: systemPrompt }] },
@@ -715,7 +967,6 @@ export async function sendAiTutorMessage({
         } catch {
           lastErrorMsg = `HTTP ${res.status}`;
         }
-        // Invalid API key — no need to retry other models
         if (res.status === 400 && /api key/i.test(lastErrorMsg)) break;
         if (res.status === 401 || res.status === 403) break;
       }
@@ -758,10 +1009,13 @@ export async function generateTopicVocabWithAi({
       try {
         const prompt = `Generate 5 useful English vocabulary words for a student learning Headway Book ${topic.book} Unit ${topic.unit}: "${topic.titleUz}". Avoid these words: ${Array.from(existingWordsLower).slice(0, 25).join(', ')}. Return ONLY a valid JSON array of objects with keys: word, translationUz (natural Uzbek Latin), exampleEn, exampleUz, partOfSpeech (in Uzbek), phonetic.`;
         const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
+          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
           {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {
+              'Content-Type': 'application/json',
+              'x-goog-api-key': apiKey,
+            },
             body: JSON.stringify({
               contents: [{ role: 'user', parts: [{ text: prompt }] }],
               generationConfig: {

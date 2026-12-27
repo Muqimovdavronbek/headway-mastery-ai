@@ -255,12 +255,15 @@ class AiTutorService {
     for (final model in models) {
       try {
         final uri = Uri.parse(
-          'https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent?key=$apiKey',
+          'https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent',
         );
         final response = await http
             .post(
               uri,
-              headers: {'Content-Type': 'application/json'},
+              headers: {
+                'Content-Type': 'application/json',
+                'x-goog-api-key': apiKey,
+              },
               body: jsonEncode({
                 'systemInstruction': {
                   'parts': [
@@ -551,6 +554,23 @@ Javobingiz ixcham, samimiy va amaliy bo'lsin.
       );
     }
 
+    // Tutor mode: help intent ("yordam", "yordam kerak", "help")
+    if (RegExp(r"\b(yordam|help|qanday ishlaydi|nima qila olasan|ko['‘’]mak)\b",
+            caseSensitive: false)
+        .hasMatch(lower)) {
+      return const AiTutorReply(
+        text:
+            'Albatta, jon deb yordam beraman! 🤝 Mana hozir men bilan nimalar qilishingiz mumkin:\n\n'
+            '1️⃣ **Inglizcha gap tekshirish:** menga inglizcha gap yozing — xatosini topib tushuntiraman.\n'
+            '2️⃣ **Grammatika qoidasi:** istalgan mavzuni so‘rang (masalan: *"Past Simple qoidasi"* yoki *"bugungi mavzu"*).\n'
+            '3️⃣ **Lug‘at tarjimasi:** so‘z yozing (masalan: *"engineer tarjimasi"*).\n'
+            '4️⃣ **Suhbat va Tarjima:** yuqoridan **Suhbat** yoki **Tezkor Tarjima** rejimiga o‘ting.\n\n'
+            '🔑 *Eslatma: To‘liq jonli Gemini AI uchun Profil → Gemini AI API Kaliti bo‘limidan bepul kalit ulang!*',
+        englishSpeechText: 'Hello! How can I help you practice English today?',
+        usedLiveGemini: false,
+      );
+    }
+
     // Tutor mode: greetings
     if (RegExp(r'^(salom|assalomu? alaykum|hello|hi|hey|qalaysan|qalaysiz)[\s!.?]*$',
             caseSensitive: false)
@@ -561,9 +581,38 @@ Javobingiz ixcham, samimiy va amaliy bo'lsin.
       return AiTutorReply(
         text:
             'Salom! Yaxshimisiz? 😊 Bugun **${context.currentDay}-kun**: *$topicTitle* (${primary.unitTag}) mavzusidamiz.\n\n'
-            '💡 **Qoida:** ${primary.grammarSummaryUz}\n\n'
-            '🗣️ **Mashq:** Try writing a sentence like *"$sample"* — men darhol tekshirib beraman!',
-        englishSpeechText: 'Hello! Ready to practice? $sample',
+            'Menga ingliz tilida 1 ta gap yozing — xatolarini tekshirib beraman! Yoki *"bugungi mavzu"* deb yozing.\n\n'
+            '🗣️ **Namuna:** "$sample"',
+        englishSpeechText: 'Hello! $sample',
+        usedLiveGemini: false,
+      );
+    }
+
+    // Tutor mode: short vague / confused words ("nima", "yo'q", "tushunmadim")
+    if (RegExp(r"^(nima|nimaga|nega|qanaqa|yo['‘’]q|tushunmadim|bilmayman|hm+|\?+)[\s!.?]*$",
+            caseSensitive: false)
+        .hasMatch(lower)) {
+      return AiTutorReply(
+        text:
+            'Hechqisi yo‘q, birga o‘rganamiz! 😊 Aynan nimada qiynalyapsiz?\n\n'
+            '• **"bugungi mavzu"** deb yozing — *$topicTitle* qoidasini sodda tushuntirib beraman.\n'
+            '• **"yordam"** deb yozing — barcha imkoniyatlarni ko‘rsataman.\n'
+            '• Yoki ingliz tilida oddiy 1 ta gap yozing (masalan: *"I am a student."*), tekshirib beraman!',
+        englishSpeechText: 'No worries! Let us practice step by step.',
+        usedLiveGemini: false,
+      );
+    }
+
+    // Tutor mode: thanks
+    if (RegExp(r'^(rahmat|katta rahmat|tashakkur|thanks|thank you)[\s!.?]*$',
+            caseSensitive: false)
+        .hasMatch(lower)) {
+      return const AiTutorReply(
+        text:
+            'Arzimaydi! 😊 Har kuni oz-ozdan mashq qilsangiz, 25 kunda katta natija ko‘rasiz.\n\n'
+            '🗣️ **Davom etamizmi?** Try writing one English sentence about your day!',
+        englishSpeechText:
+            'You are welcome! Try writing one English sentence about your day.',
         usedLiveGemini: false,
       );
     }
@@ -578,12 +627,10 @@ Javobingiz ixcham, samimiy va amaliy bo'lsin.
               RegExp(r'\b(tarjima|tarjimasi|nima|degani|meaning|translate)\b'),
               ' ')
           .trim();
-      if (cleanWord.length >= 2) {
+      if (cleanWord.length >= 3) {
         final deck = VocabSeed.buildInitialDeck();
         final found = deck.where(
-          (v) =>
-              v.word.toLowerCase() == cleanWord ||
-              v.translationUz.toLowerCase().contains(cleanWord),
+          (v) => v.word.toLowerCase() == cleanWord,
         );
         if (found.isNotEmpty) {
           final card = found.first;
@@ -601,30 +648,32 @@ Javobingiz ixcham, samimiy va amaliy bo'lsin.
       }
     }
 
-    // Tutor mode: Uzbek / grammar explanation query
-    if (_looksUzbek(trimmed) ||
-        RegExp(r'\b(explain|rule|grammar|example|tushuntir|qoida|farqi|misol|bugungi mavzu)\b',
-                caseSensitive: false)
-            .hasMatch(lower)) {
-      TopicModel matched = primary;
-      for (final t in CurriculumSeed.topics) {
-        if (lower.contains(t.titleUz.toLowerCase().split(',').first.trim()) &&
-            t.titleUz.length > 4) {
-          matched = t;
-          break;
-        }
-      }
-      final formulas = matched.formulas.map((f) => '• $f').join('\n');
-      final ex = matched.examples.isNotEmpty ? matched.examples.first : null;
+    // Tutor mode: explicit grammar topic or "bugungi mavzu"
+    if (RegExp(r'bugungi mavzu|shu mavzu', caseSensitive: false).hasMatch(lower)) {
+      final formulas = primary.formulas.map((f) => '• $f').join('\n');
+      final ex = primary.examples.isNotEmpty ? primary.examples.first : null;
       final exBlock = ex != null ? '\n✅ **Misol:** ${ex.en}\n🇺🇿 *${ex.uz}*' : '';
-      const followEn = 'Now try making your own sentence using this rule!';
       return AiTutorReply(
         text:
-            '📚 **${matched.titleUz}** (${matched.unitTag})\n\n'
-            '💡 **Tushuntirish:** ${matched.grammarSummaryUz}\n\n'
+            '📚 **Bugungi mavzu: ${primary.titleUz}** (${primary.unitTag})\n\n'
+            '💡 **Tushuntirish:** ${primary.grammarSummaryUz}\n\n'
             '**Formulalar:**\n$formulas$exBlock\n\n'
-            '🗣️ **Mashq:** $followEn',
-        englishSpeechText: ex != null ? '${ex.en}. $followEn' : followEn,
+            '🗣️ **Mashq:** Now try making your own sentence using this rule!',
+        englishSpeechText:
+            ex != null ? ex.en : 'Now try making your own sentence using this rule.',
+        usedLiveGemini: false,
+      );
+    }
+
+    // Tutor mode: free-form Uzbek message when offline
+    if (_looksUzbek(trimmed)) {
+      return const AiTutorReply(
+        text:
+            'Tushundim! Hozir **Oflayn Ustoz** rejimi faol — u inglizcha gaplarni tekshirish va grammatika qoidalarini ko‘rsatishga moslangan.\n\n'
+            '🔑 **Haqiqiy jonli Gemini AI** bilan erkin suhbatlashish uchun Profil → Gemini AI API Kaliti bo‘limidan bepul kalit ulang!\n\n'
+            '💡 Hozircha menga inglizcha gap yozing yoki *"bugungi mavzu"* / *"yordam"* deb yozing.',
+        englishSpeechText:
+            'Connect your free Gemini API key in Profile for full live AI conversations!',
         usedLiveGemini: false,
       );
     }

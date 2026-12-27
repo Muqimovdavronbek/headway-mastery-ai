@@ -167,5 +167,25 @@ describe('Curriculum & Seed Integrity', () => {
       savedApiKey: '',
     });
     expect(topicReply.text.toLowerCase()).toContain('past simple');
+
+    // Regression tests: "yordam kerak" must give help (NOT Present Simple yordamchi fe'llari!),
+    // and "nima" must ask a clarifying question (NOT dump Topic 1!)
+    const helpReply = await sendAiTutorMessage({
+      userMessage: 'yordam kerak',
+      context: ctx,
+      history: [],
+      savedApiKey: '',
+    });
+    expect(helpReply.text).toContain('yordam beraman');
+    expect(helpReply.text).not.toContain('Present Simple');
+
+    const vagueReply = await sendAiTutorMessage({
+      userMessage: 'nima',
+      context: ctx,
+      history: [],
+      savedApiKey: '',
+    });
+    expect(vagueReply.text).toContain('nimada qiynalyapsiz');
+    expect(vagueReply.text).not.toContain('Formulalar:');
   });
 });

@@ -18,7 +18,11 @@ import {
 } from 'lucide-react';
 import { MarkdownText } from '../components/MarkdownText';
 import { useApp } from '../context/AppContext';
-import { AI_MODES, ROLEPLAY_SCENARIOS } from '../services/aiTutorService';
+import {
+  AI_MODES,
+  ROLEPLAY_SCENARIOS,
+  testGeminiApiKey,
+} from '../services/aiTutorService';
 import { voiceService } from '../services/voiceService';
 import type { RoleplayScenario } from '../types';
 
@@ -53,6 +57,7 @@ export const AiTutorPage: React.FC = () => {
   const [isListening, setIsListening] = useState(false);
   const [showKeyBox, setShowKeyBox] = useState(false);
   const [keyDraft, setKeyDraft] = useState('');
+  const [isTestingKey, setIsTestingKey] = useState(false);
   const stopListeningRef = useRef<(() => void) | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
 
@@ -188,7 +193,24 @@ export const AiTutorPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Inline Gemini API Key Quick-Connect */}
+        {/* Always-visible compact banner when Gemini API key is not connected yet */}
+        {!hasLiveKey && !showKeyBox && (
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5 text-xs">
+            <p className="font-semibold text-amber-700 dark:text-amber-200">
+              ⚡ Hozir <strong>Oflayn Ustoz</strong> faol. Jonli <strong>Gemini AI</strong> bilan erkin suhbatlashish uchun bepul API kalitni ulang!
+            </p>
+            <button
+              type="button"
+              onClick={() => setShowKeyBox(true)}
+              className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-amber-500 px-3 py-1.5 text-[11px] font-extrabold text-slate-950 transition hover:bg-amber-400"
+            >
+              <KeyRound className="h-3 w-3" />
+              Kalitni ulash
+            </button>
+          </div>
+        )}
+
+        {/* Inline Gemini API Key Quick-Connect with live verification */}
         {!hasLiveKey && showKeyBox && (
           <div className="rounded-2xl border border-indigo-500/35 bg-indigo-500/10 p-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -215,16 +237,27 @@ export const AiTutorPage: React.FC = () => {
               />
               <button
                 type="button"
-                onClick={() => {
-                  if (!keyDraft.trim()) return;
-                  setGeminiApiKey(keyDraft.trim());
-                  setKeyDraft('');
-                  setShowKeyBox(false);
-                  showToast('Gemini AI muvaffaqiyatli ulandi! Endi jonli AI javob beradi ✨');
+                disabled={isTestingKey || !keyDraft.trim()}
+                onClick={async () => {
+                  const candidate = keyDraft.trim();
+                  if (!candidate) return;
+                  setIsTestingKey(true);
+                  const res = await testGeminiApiKey(candidate);
+                  setIsTestingKey(false);
+                  if (res.ok) {
+                    setGeminiApiKey(candidate);
+                    setKeyDraft('');
+                    setShowKeyBox(false);
+                    showToast(
+                      `Gemini AI (${res.model}) muvaffaqiyatli ulandi! ✨`,
+                    );
+                  } else {
+                    showToast(res.errorUz || 'API kalit tekshiruvdan o‘tmadi.', 'rose');
+                  }
                 }}
-                className="rounded-xl bg-emerald-500 px-4 py-2 text-xs font-extrabold text-slate-950 transition hover:bg-emerald-400"
+                className="rounded-xl bg-emerald-500 px-4 py-2 text-xs font-extrabold text-slate-950 transition hover:bg-emerald-400 disabled:opacity-50"
               >
-                Ulash
+                {isTestingKey ? 'Tekshirilmoqda...' : 'Tekshirish va Ulash'}
               </button>
             </div>
           </div>
