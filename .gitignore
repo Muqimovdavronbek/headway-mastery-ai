@@ -52,3 +52,6 @@ app.*.map.json
 web_platform/node_modules/
 web_platform/dist/
 web_platform/.vite/
+web_platform/.env.local
+ai_proxy/node_modules/
+ai_proxy/.wrangler/

@@ -37,8 +37,9 @@ const AUDIO_MANIFEST = audioManifestRaw as AudioManifest;
 export interface VoiceConfig {
   accent: 'en-GB' | 'en-US';
   rate: number; // 0.55 .. 1.15 (default 0.80 — calm & clear for learners)
-  voiceName: string; // '' = auto Studio Neural voice
+  voiceName: string; // '' = auto Studio Neural Female voice
   geminiApiKey: string;
+  proxyUrl?: string;
 }
 
 export interface EnglishVoiceOption {
@@ -97,6 +98,7 @@ let currentConfig: VoiceConfig = {
   rate: 0.8,
   voiceName: '',
   geminiApiKey: '',
+  proxyUrl: '',
 };
 
 let cachedVoices: SpeechSynthesisVoice[] = [];
@@ -280,6 +282,40 @@ function playAudioSequential(
   };
 
   playNext();
+}
+
+async function fetchProxyStudioAudioUrl(
+  text: string,
+  accent: 'en-GB' | 'en-US',
+  proxyUrl: string,
+  slow: boolean,
+): Promise<string | null> {
+  const base = proxyUrl.replace(/\/+$/, '');
+  if (!base) return null;
+  const cacheKey = `proxy|${accent}|${slow ? 'slow' : 'norm'}|${text}`;
+  const cached = geminiAudioCache.get(cacheKey);
+  if (cached) return cached;
+
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 9000);
+    const res = await fetch(`${base}/api/tts`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: controller.signal,
+      body: JSON.stringify({ text, accent, slow }),
+    });
+    clearTimeout(timer);
+    if (!res.ok) return null;
+    const data = (await res.json()) as { dataUrl?: string };
+    if (data.dataUrl) {
+      geminiAudioCache.set(cacheKey, data.dataUrl);
+      return data.dataUrl;
+    }
+    return null;
+  } catch {
+    return null;
+  }
 }
 
 async function fetchGeminiStudioAudioUrl(
@@ -490,13 +526,18 @@ export const voiceService = {
       }
     };
 
-    // If user explicitly picked a specific browser voice, honor it directly
-    if (voiceName) {
+    // 1. ALWAYS prefer Instant Studio Neural Female MP3 (en-GB-SoniaNeural / en-US-JennyNeural)
+    // unless the user explicitly selected a NON-robotic custom browser voice.
+    const customVoiceQuality = voiceName
+      ? pickBestVoice(accent, voiceName).quality
+      : 'robotic';
+    const useCustomBrowserVoice = Boolean(voiceName && customVoiceQuality !== 'robotic');
+
+    if (useCustomBrowserVoice) {
       speakWithBrowserSynth();
       return;
     }
 
-    // 1. Instant Studio Neural MP3 (en-GB-SoniaNeural / en-US-JennyNeural)
     const studioUrls = lookupStudioMp3Paths(clean, accent);
     if (studioUrls.length > 0 && typeof Audio !== 'undefined') {
       playAudioSequential(studioUrls, studioPlaybackRate, gen, () => {
@@ -505,14 +546,14 @@ export const voiceService = {
       return;
     }
 
-    // 2. Dynamic text with Gemini 3.8 Flash-Lite Studio Neural TTS (when API key is set)
-    if (currentConfig.geminiApiKey && typeof Audio !== 'undefined') {
-      void fetchGeminiStudioAudioUrl(
-        clean,
-        accent,
-        currentConfig.geminiApiKey,
-        slow,
-      ).then((dataUrl) => {
+    // 2. Dynamic text with Studio Neural Female TTS (via Gemini API key or secure AI Proxy)
+    const activeKey = currentConfig.geminiApiKey.trim();
+    const activeProxy = (currentConfig.proxyUrl ?? '').trim();
+    if ((activeKey || activeProxy) && typeof Audio !== 'undefined') {
+      const fetchAudio = activeKey
+        ? fetchGeminiStudioAudioUrl(clean, accent, activeKey, slow)
+        : fetchProxyStudioAudioUrl(clean, accent, activeProxy, slow);
+      void fetchAudio.then((dataUrl) => {
         if (gen !== playbackGeneration) return;
         if (dataUrl) {
           playAudioSequential([dataUrl], 1.0, gen, () => speakWithBrowserSynth());
