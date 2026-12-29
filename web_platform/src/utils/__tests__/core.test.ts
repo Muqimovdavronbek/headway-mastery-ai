@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { TOPICS, TOTAL_DAYS, TOTAL_TOPICS } from '../../data/curriculum';
 import { ALL_GRAMMAR_DRILLS, ALL_SENTENCES } from '../../data/exercises';
+import {
+  LIBRARY_RESOURCES,
+  OFFICIAL_WORDLIST,
+  PORTFOLIO_ITEMS,
+  READINGS,
+} from '../../data/headway5e';
 import { PLAYLISTS } from '../../data/playlists';
 import { buildInitialVocabDeck } from '../../data/vocab';
 import audioManifest from '../../data/generated/audio_manifest.json';
@@ -108,10 +114,22 @@ describe('Curriculum & Seed Integrity', () => {
   });
 
   it('contains rich vocab, sentences, grammar drills, and playlists', () => {
-    expect(buildInitialVocabDeck().length).toBeGreaterThanOrEqual(120);
-    expect(ALL_SENTENCES.length).toBeGreaterThanOrEqual(74);
-    expect(ALL_GRAMMAR_DRILLS.length).toBeGreaterThanOrEqual(51);
+    expect(buildInitialVocabDeck().length).toBeGreaterThanOrEqual(300);
+    expect(ALL_SENTENCES.length).toBeGreaterThanOrEqual(140);
+    expect(ALL_GRAMMAR_DRILLS.length).toBeGreaterThanOrEqual(200);
     expect(PLAYLISTS.length).toBe(15);
+  });
+
+  it('includes complete Headway 5e readings, wordlist, portfolio, and library', () => {
+    expect(READINGS.length).toBe(33);
+    expect(READINGS.filter((r) => r.book === 1).length).toBe(21);
+    expect(READINGS.filter((r) => r.book === 2).length).toBe(12);
+    expect(OFFICIAL_WORDLIST.length).toBeGreaterThanOrEqual(950);
+    expect(PORTFOLIO_ITEMS.length).toBe(311);
+    expect(LIBRARY_RESOURCES.length).toBe(12);
+    for (const res of LIBRARY_RESOURCES) {
+      expect(res.url.startsWith('https://drive.google.com/')).toBe(true);
+    }
   });
 
   it('sanitizes English TTS speech by removing Uzbek hints, markdown, and emojis', () => {

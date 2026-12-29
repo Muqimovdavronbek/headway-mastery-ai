@@ -339,6 +339,1082 @@
       "explanationUz": "'Come up with' phrasal verb — yangi g'oya yoki yechim o'ylab topmoq.",
       "acceptedAlternatives": [],
       "extraDistractors": []
+    },
+    {
+      "id": "s_hw5_1",
+      "topicId": 1,
+      "book": 1,
+      "promptUz": "Salom, mening ismim Sandra, tanishganimdan xursandman",
+      "expectedEn": "Hello my name is Sandra nice to meet you",
+      "explanationUz": "Tanishuvda 'My name is...' va 'Nice to meet you' iboralari ketma-ket keladi.",
+      "acceptedAlternatives": [
+        "Hello my name's Sandra nice to meet you"
+      ],
+      "extraDistractors": [
+        "am",
+        "your"
+      ]
+    },
+    {
+      "id": "s_hw5_2",
+      "topicId": 1,
+      "book": 1,
+      "promptUz": "Bu ingliz tilida nima deyiladi?",
+      "expectedEn": "What is this in English",
+      "explanationUz": "Savol so'zi + is + this + in English tartibi ishlatiladi.",
+      "acceptedAlternatives": [
+        "What's this in English"
+      ],
+      "extraDistractors": [
+        "on",
+        "are"
+      ]
+    },
+    {
+      "id": "s_hw5_3",
+      "topicId": 1,
+      "book": 1,
+      "promptUz": "Xayrli kun, iltimos bitta qahva bering",
+      "expectedEn": "Good afternoon a coffee please",
+      "explanationUz": "Headway Beg U1 Everyday English: muloyim buyurtma oxirida 'please' turadi.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "is",
+        "an"
+      ]
+    },
+    {
+      "id": "s_hw5_4",
+      "topicId": 2,
+      "book": 1,
+      "promptUz": "Holli Kanadadan va uning ofisi Monrealda",
+      "expectedEn": "Holly is from Canada and her office is in Montreal",
+      "explanationUz": "Ayol uchun egalik 'her', shahar oldidan 'in' predlogi keladi.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "his",
+        "are"
+      ]
+    },
+    {
+      "id": "s_hw5_5",
+      "topicId": 2,
+      "book": 1,
+      "promptUz": "Klod shifokor va u Fransiyadan",
+      "expectedEn": "Claude is a doctor and he is from France",
+      "explanationUz": "Kasb oldidan 'a', mamlakat oldidan 'from' ishlatiladi.",
+      "acceptedAlternatives": [
+        "Claude is a doctor and he's from France"
+      ],
+      "extraDistractors": [
+        "his",
+        "an"
+      ]
+    },
+    {
+      "id": "s_hw5_6",
+      "topicId": 2,
+      "book": 1,
+      "promptUz": "Manzaraga qarang, u juda go'zal",
+      "expectedEn": "Look at the view it is very beautiful",
+      "explanationUz": "'Look at' (qaramoq) fe'l birikmasi va sifat oldidan 'very' keladi.",
+      "acceptedAlternatives": [
+        "Look at the view it's very beautiful"
+      ],
+      "extraDistractors": [
+        "in",
+        "are"
+      ]
+    },
+    {
+      "id": "s_hw5_7",
+      "topicId": 3,
+      "book": 1,
+      "promptUz": "U hamshira emas, u o'qituvchi",
+      "expectedEn": "She is not a nurse she is a teacher",
+      "explanationUz": "Inkor gap: 'is not' (isn't), kasblar oldidan 'a' artikli qo'yiladi.",
+      "acceptedAlternatives": [
+        "She isn't a nurse she's a teacher"
+      ],
+      "extraDistractors": [
+        "aren't",
+        "an"
+      ]
+    },
+    {
+      "id": "s_hw5_8",
+      "topicId": 3,
+      "book": 1,
+      "promptUz": "Siz va singlingiz Glazgodanmisiz?",
+      "expectedEn": "Are you and your sister from Glasgow",
+      "explanationUz": "Ko'plikdagi ega bilan so'roq gap 'Are' bilan boshlanadi.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "Is",
+        "am"
+      ]
+    },
+    {
+      "id": "s_hw5_9",
+      "topicId": 3,
+      "book": 1,
+      "promptUz": "Kechirasiz, men bu so'zni tushunmadim",
+      "expectedEn": "I am sorry I do not understand this word",
+      "explanationUz": "Headway Beg U3 Everyday English: muloyim uzr va izoh.",
+      "acceptedAlternatives": [
+        "I'm sorry I don't understand this word"
+      ],
+      "extraDistractors": [
+        "isn't",
+        "doesn't"
+      ]
+    },
+    {
+      "id": "s_hw5_10",
+      "topicId": 4,
+      "book": 1,
+      "promptUz": "Jenni Ianning xotini va u hamshira",
+      "expectedEn": "Jenny is Ian's wife and she is a nurse",
+      "explanationUz": "Egalik qo'shimchasi 's ('Ian's wife') egasidan keyin qo'yiladi.",
+      "acceptedAlternatives": [
+        "Jenny is Ian's wife and she's a nurse"
+      ],
+      "extraDistractors": [
+        "have",
+        "her"
+      ]
+    },
+    {
+      "id": "s_hw5_11",
+      "topicId": 4,
+      "book": 1,
+      "promptUz": "Bekxemlarning to'rtta farzandi bor",
+      "expectedEn": "The Beckhams have four children",
+      "explanationUz": "Ko'plikdagi oila nomi bilan 'have' ishlatiladi, 'children' noto'g'ri ko'plik.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "has",
+        "childs"
+      ]
+    },
+    {
+      "id": "s_hw5_12",
+      "topicId": 4,
+      "book": 1,
+      "promptUz": "Opamning do'koni shahar markazida",
+      "expectedEn": "My sister's shop is in the city centre",
+      "explanationUz": "Egalik 's va joylashuv uchun 'in the city centre' ishlatiladi.",
+      "acceptedAlternatives": [
+        "My sister's shop is in the city center"
+      ],
+      "extraDistractors": [
+        "are",
+        "on"
+      ]
+    },
+    {
+      "id": "s_hw5_13",
+      "topicId": 5,
+      "book": 1,
+      "promptUz": "Men pivo ichmayman lekin ingliz choyini yaxshi ko'raman",
+      "expectedEn": "I do not drink beer but I love English tea",
+      "explanationUz": "Present Simple inkori 'do not' + V1, qarama-qarshilik 'but'.",
+      "acceptedAlternatives": [
+        "I don't drink beer but I love English tea"
+      ],
+      "extraDistractors": [
+        "doesn't",
+        "am"
+      ]
+    },
+    {
+      "id": "s_hw5_14",
+      "topicId": 5,
+      "book": 1,
+      "promptUz": "Uyda uchta tilda gaplashamiz",
+      "expectedEn": "We speak three languages at home",
+      "explanationUz": "Present Simple da 'we' bilan fe'l o'zgarmaydi, 'at home' oxirida keladi.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "speaks",
+        "in"
+      ]
+    },
+    {
+      "id": "s_hw5_15",
+      "topicId": 5,
+      "book": 1,
+      "promptUz": "Bu sendvich qancha turadi?",
+      "expectedEn": "How much is this sandwich",
+      "explanationUz": "Narx so'rash formulasi: 'How much is + birlik ot?'.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "many",
+        "are"
+      ]
+    },
+    {
+      "id": "s_hw5_16",
+      "topicId": 6,
+      "book": 1,
+      "promptUz": "Tobi odatda ertalab soat o'n yarimda turadi",
+      "expectedEn": "Toby usually gets up at ten thirty in the morning",
+      "explanationUz": "Chastota ravishi 'usually' fe'ldan oldin, vaqt oldidan 'at' keladi.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "get",
+        "on"
+      ]
+    },
+    {
+      "id": "s_hw5_17",
+      "topicId": 6,
+      "book": 1,
+      "promptUz": "U hech qachon tushlik yemaydi",
+      "expectedEn": "He never eats lunch",
+      "explanationUz": "'He' bilan 'eats' (-s), 'never' asosiy fe'ldan oldin turadi.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "eat",
+        "doesn't"
+      ]
+    },
+    {
+      "id": "s_hw5_18",
+      "topicId": 6,
+      "book": 1,
+      "promptUz": "Musiqa darslari soat ikkidan chorak o'tganda boshlanadi",
+      "expectedEn": "Music classes start at quarter past two",
+      "explanationUz": "Ko'plik ega ('classes') bilan fe'l -s olmaydi, 2:15 = 'quarter past two'.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "starts",
+        "to"
+      ]
+    },
+    {
+      "id": "s_hw5_19",
+      "topicId": 7,
+      "book": 1,
+      "promptUz": "Nega ovqat pishirishni yoqtirasiz?",
+      "expectedEn": "Why do you like cooking",
+      "explanationUz": "Wh- so'roq: 'Why + do + you + like + V-ing?'.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "does",
+        "are"
+      ]
+    },
+    {
+      "id": "s_hw5_20",
+      "topicId": 7,
+      "book": 1,
+      "promptUz": "U har oy bizga zaytun moyi yetkazib beradi",
+      "expectedEn": "He delivers olive oil to us every month",
+      "explanationUz": "He bilan 'delivers', predlogdan keyin to'ldiruvchi olmosh 'us'.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "we",
+        "deliver"
+      ]
+    },
+    {
+      "id": "s_hw5_21",
+      "topicId": 7,
+      "book": 1,
+      "promptUz": "Iltimos, chipta olsam bo'ladimi?",
+      "expectedEn": "Can I have a ticket please",
+      "explanationUz": "Headway Beg U7 Everyday English: 'Can I have... please?'.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "Do",
+        "am"
+      ]
+    },
+    {
+      "id": "s_hw5_22",
+      "topicId": 8,
+      "book": 1,
+      "promptUz": "Devorlarda mening ko'plab rasmlarim bor",
+      "expectedEn": "There are a lot of my pictures on the walls",
+      "explanationUz": "Ko'plik uchun 'There are', devorda = 'on the walls'.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "is",
+        "in"
+      ]
+    },
+    {
+      "id": "s_hw5_23",
+      "topicId": 8,
+      "book": 1,
+      "promptUz": "Kechirasiz, bu yaqin atrofda bank bormi?",
+      "expectedEn": "Excuse me is there a bank near here",
+      "explanationUz": "So'roq gapda 'Is there a...?' va 'near here' birikmasi ishlatiladi.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "are",
+        "any"
+      ]
+    },
+    {
+      "id": "s_hw5_24",
+      "topicId": 8,
+      "book": 1,
+      "promptUz": "Kofe stolining ustida PlayStation bor",
+      "expectedEn": "There is a PlayStation on the coffee table",
+      "explanationUz": "Birlik uchun 'There is', ustida = 'on'.",
+      "acceptedAlternatives": [
+        "There's a PlayStation on the coffee table"
+      ],
+      "extraDistractors": [
+        "are",
+        "under"
+      ]
+    },
+    {
+      "id": "s_hw5_25",
+      "topicId": 9,
+      "book": 1,
+      "promptUz": "Siz qayerda tug'ilgansiz?",
+      "expectedEn": "Where were you born",
+      "explanationUz": "Tug'ilgan joyni so'rash formulasi: 'Where were you born?'.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "was",
+        "did"
+      ]
+    },
+    {
+      "id": "s_hw5_26",
+      "topicId": 9,
+      "book": 1,
+      "promptUz": "O'tgan shanba Tina lotereya chiptasi sotib oldi",
+      "expectedEn": "Last Saturday Tina bought a lottery ticket",
+      "explanationUz": "'Buy' fe'lining o'tgan zamoni — 'bought'.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "buyed",
+        "buys"
+      ]
+    },
+    {
+      "id": "s_hw5_27",
+      "topicId": 9,
+      "book": 1,
+      "promptUz": "Chipta uning sumkasida emas edi",
+      "expectedEn": "The ticket was not in her bag",
+      "explanationUz": "Birlikdagi ot uchun o'tgan zamon inkori 'was not' (wasn't).",
+      "acceptedAlternatives": [
+        "The ticket wasn't in her bag"
+      ],
+      "extraDistractors": [
+        "were",
+        "didn't"
+      ]
+    },
+    {
+      "id": "s_hw5_28",
+      "topicId": 10,
+      "book": 1,
+      "promptUz": "Dam olish kunlaringiz yaxshi o'tdimi?",
+      "expectedEn": "Did you have a good weekend",
+      "explanationUz": "Past Simple so'roq: 'Did + you + have...?'.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "had",
+        "Were"
+      ]
+    },
+    {
+      "id": "s_hw5_29",
+      "topicId": 10,
+      "book": 1,
+      "promptUz": "Men kechqurun tashqariga chiqmadim chunki charchagan edim",
+      "expectedEn": "I did not go out in the evening because I was tired",
+      "explanationUz": "'did not + V1' ('go out') va holat uchun 'was tired'.",
+      "acceptedAlternatives": [
+        "I didn't go out in the evening because I was tired"
+      ],
+      "extraDistractors": [
+        "went",
+        "were"
+      ]
+    },
+    {
+      "id": "s_hw5_30",
+      "topicId": 10,
+      "book": 1,
+      "promptUz": "Opam keldi va men uchun kechki ovqat pishirdi",
+      "expectedEn": "My sister visited me and cooked dinner for me",
+      "explanationUz": "To'g'ri fe'llarga -ed qo'shiladi: 'visited', 'cooked'.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "visit",
+        "cooking"
+      ]
+    },
+    {
+      "id": "s_hw5_31",
+      "topicId": 11,
+      "book": 1,
+      "promptUz": "Siz kompyuterda ko'p narsalarni qila olasizmi?",
+      "expectedEn": "Can you do lots of things on your computer",
+      "explanationUz": "'Can + Ega + V1' so'roq tartibi, kompyuterda = 'on your computer'.",
+      "acceptedAlternatives": [
+        "Can you do a lot of things on your computer"
+      ],
+      "extraDistractors": [
+        "Do",
+        "to"
+      ]
+    },
+    {
+      "id": "s_hw5_32",
+      "topicId": 11,
+      "book": 1,
+      "promptUz": "Men fransuz tilida umuman gapira olmayman",
+      "expectedEn": "I cannot speak French at all",
+      "explanationUz": "Qobiliyatsizlik: 'cannot / can't + V1', umuman = 'at all'.",
+      "acceptedAlternatives": [
+        "I can't speak French at all"
+      ],
+      "extraDistractors": [
+        "don't",
+        "speaks"
+      ]
+    },
+    {
+      "id": "s_hw5_33",
+      "topicId": 11,
+      "book": 1,
+      "promptUz": "IBM birinchi smartfonni 1993-yilda yaratgan",
+      "expectedEn": "IBM made the first smartphone in 1993",
+      "explanationUz": "O'tgan aniq yil ('in 1993') -> Past Simple 'made'.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "make",
+        "on"
+      ]
+    },
+    {
+      "id": "s_hw5_34",
+      "topicId": 12,
+      "book": 1,
+      "promptUz": "Bir finjon ko'k choy ichishni xohlaysizmi?",
+      "expectedEn": "Would you like a cup of green tea",
+      "explanationUz": "Muloyim taklif: 'Would you like + ot?'.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "Do",
+        "some"
+      ]
+    },
+    {
+      "id": "s_hw5_35",
+      "topicId": 12,
+      "book": 1,
+      "promptUz": "Men bu yerda tez-tez ovqatlanishni istardim",
+      "expectedEn": "I would like to eat here more often",
+      "explanationUz": "Istak: 'would like to + V1'.",
+      "acceptedAlternatives": [
+        "I'd like to eat here more often"
+      ],
+      "extraDistractors": [
+        "eating",
+        "will"
+      ]
+    },
+    {
+      "id": "s_hw5_36",
+      "topicId": 12,
+      "book": 1,
+      "promptUz": "U qizil go'shtni yoqtirmaydi lekin baliqni yaxshi ko'radi",
+      "expectedEn": "She does not like red meat but she loves fish",
+      "explanationUz": "She bilan inkor 'does not like', darak 'loves'.",
+      "acceptedAlternatives": [
+        "She doesn't like red meat but she loves fish"
+      ],
+      "extraDistractors": [
+        "don't",
+        "love"
+      ]
+    },
+    {
+      "id": "s_hw5_37",
+      "topicId": 13,
+      "book": 1,
+      "promptUz": "Bolalar hozir hovuzda suzishyapti",
+      "expectedEn": "The kids are swimming in the pool right now",
+      "explanationUz": "Ayni damdagi harakat: 'are + V-ing' ('are swimming').",
+      "acceptedAlternatives": [
+        "The children are swimming in the pool right now"
+      ],
+      "extraDistractors": [
+        "swim",
+        "is"
+      ]
+    },
+    {
+      "id": "s_hw5_38",
+      "topicId": 13,
+      "book": 1,
+      "promptUz": "Men bugun kostyum va galstuk kiymayapman",
+      "expectedEn": "I am not wearing a suit and tie today",
+      "explanationUz": "Bugungi vaqtinchalik holat: Present Continuous inkor 'am not wearing'.",
+      "acceptedAlternatives": [
+        "I'm not wearing a suit and tie today"
+      ],
+      "extraDistractors": [
+        "don't",
+        "wear"
+      ]
+    },
+    {
+      "id": "s_hw5_39",
+      "topicId": 13,
+      "book": 1,
+      "promptUz": "Jia ertangi ish safari uchun chamadonini yig'moqda",
+      "expectedEn": "Jia is packing her bags for her business trip tomorrow",
+      "explanationUz": "Ayni paytdagi harakat: 'is packing'.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "packs",
+        "are"
+      ]
+    },
+    {
+      "id": "s_hw5_40",
+      "topicId": 14,
+      "book": 1,
+      "promptUz": "Kelasi yozda Milena Londonga bormoqchi",
+      "expectedEn": "Next summer Milena is going to London",
+      "explanationUz": "Aniq reja uchun 'is going to + joy'.",
+      "acceptedAlternatives": [
+        "Milena is going to London next summer"
+      ],
+      "extraDistractors": [
+        "goes",
+        "will going"
+      ]
+    },
+    {
+      "id": "s_hw5_41",
+      "topicId": 14,
+      "book": 1,
+      "promptUz": "Uning rafiqasi Kaliforniyada nemis tilidan dars bermoqchi",
+      "expectedEn": "His wife is going to teach German in California",
+      "explanationUz": "'is going to + V1' ('to teach').",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "teaching",
+        "are"
+      ]
+    },
+    {
+      "id": "s_hw5_42",
+      "topicId": 14,
+      "book": 1,
+      "promptUz": "Biz qishloqlarda shifokorlarni o'qitmoqchimiz",
+      "expectedEn": "We are going to train doctors in the villages",
+      "explanationUz": "We + are going to + V1 ('train').",
+      "acceptedAlternatives": [
+        "We're going to train doctors in the villages"
+      ],
+      "extraDistractors": [
+        "is",
+        "training"
+      ]
+    },
+    {
+      "id": "s_hw5_43",
+      "topicId": 15,
+      "book": 2,
+      "promptUz": "Mening sinfdoshlarim dunyoning turli burchaklaridan",
+      "expectedEn": "My classmates are from all over the world",
+      "explanationUz": "Ko'plik ('classmates') bilan 'are', ibora: 'all over the world'.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "is",
+        "in"
+      ]
+    },
+    {
+      "id": "s_hw5_44",
+      "topicId": 15,
+      "book": 2,
+      "promptUz": "London qimmat lekin men bu yerda yashashni yaxshi ko'raman",
+      "expectedEn": "London is expensive but I love living here",
+      "explanationUz": "'love + V-ing' ('love living') va qarama-qarshilik 'but'.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "are",
+        "live"
+      ]
+    },
+    {
+      "id": "s_hw5_45",
+      "topicId": 15,
+      "book": 2,
+      "promptUz": "Ularning uyi katta emas lekin juda qulay",
+      "expectedEn": "Their house is not very big but it is comfortable",
+      "explanationUz": "Egalik 'Their', inkor 'is not'.",
+      "acceptedAlternatives": [
+        "Their house isn't very big but it's comfortable"
+      ],
+      "extraDistractors": [
+        "They",
+        "are"
+      ]
+    },
+    {
+      "id": "s_hw5_46",
+      "topicId": 16,
+      "book": 2,
+      "promptUz": "Amish fermerlari ertalab soat beshda uyg'onadilar",
+      "expectedEn": "Amish farmers wake up at five in the morning",
+      "explanationUz": "Ko'plik ega bilan fe'l -s olmaydi, soat oldidan 'at'.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "wakes",
+        "on"
+      ]
+    },
+    {
+      "id": "s_hw5_47",
+      "topicId": 16,
+      "book": 2,
+      "promptUz": "Tish shifokori odamlarning tishlariga g'amxo'rlik qiladi",
+      "expectedEn": "A dentist looks after people's teeth",
+      "explanationUz": "He/she/it bilan 'looks after', egalik 'people's'.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "look",
+        "tooths"
+      ]
+    },
+    {
+      "id": "s_hw5_48",
+      "topicId": 16,
+      "book": 2,
+      "promptUz": "Kechirasiz, soat necha bo'ldi?",
+      "expectedEn": "Excuse me what time is it",
+      "explanationUz": "Headway Elem U2 Everyday English: aniq vaqtni so'rash.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "hours",
+        "are"
+      ]
+    },
+    {
+      "id": "s_hw5_49",
+      "topicId": 17,
+      "book": 2,
+      "promptUz": "Siz yashash uchun ishlaysizmi yoki ishlash uchun yashaysizmi?",
+      "expectedEn": "Do you work to live or live to work",
+      "explanationUz": "Headway Elem U3: 'Do you + V1...?' so'roq strukturasi.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "Are",
+        "Does"
+      ]
+    },
+    {
+      "id": "s_hw5_50",
+      "topicId": 17,
+      "book": 2,
+      "promptUz": "Men yakshanba oqshomlari oilam bilan dam olaman",
+      "expectedEn": "I relax with my family on Sunday evenings",
+      "explanationUz": "Kunlar oldidan 'on' predlogi qo'yiladi.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "in",
+        "relaxes"
+      ]
+    },
+    {
+      "id": "s_hw5_51",
+      "topicId": 17,
+      "book": 2,
+      "promptUz": "Kechikkanim uchun uzr so'rayman",
+      "expectedEn": "I am sorry I am late",
+      "explanationUz": "Headway Elem U3 Social expressions.",
+      "acceptedAlternatives": [
+        "I'm sorry I'm late"
+      ],
+      "extraDistractors": [
+        "be",
+        "do"
+      ]
+    },
+    {
+      "id": "s_hw5_52",
+      "topicId": 18,
+      "book": 2,
+      "promptUz": "Parlament binosi ichida mingdan ortiq xona bor",
+      "expectedEn": "There are more than a thousand rooms inside Parliament",
+      "explanationUz": "Ko'plik uchun 'There are', dan ortiq = 'more than'.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "is",
+        "much"
+      ]
+    },
+    {
+      "id": "s_hw5_53",
+      "topicId": 18,
+      "book": 2,
+      "promptUz": "Pochta bankning ro'parasida joylashgan",
+      "expectedEn": "The post office is opposite the bank",
+      "explanationUz": "'Opposite' (ro'parasida) predlogi to'g'ridan-to'g'ri ot oldida keladi.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "between",
+        "next"
+      ]
+    },
+    {
+      "id": "s_hw5_54",
+      "topicId": 18,
+      "book": 2,
+      "promptUz": "Kutubxona yopiq edi shuning uchun uyda o'qidim",
+      "expectedEn": "The library was closed so I studied at home",
+      "explanationUz": "Sabab-natija bog'lovchisi 'so' (shuning uchun).",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "because",
+        "but"
+      ]
+    },
+    {
+      "id": "s_hw5_55",
+      "topicId": 19,
+      "book": 2,
+      "promptUz": "U to'qqiz yoshida violonchel chala olar edi",
+      "expectedEn": "He could play the cello when he was nine",
+      "explanationUz": "O'tmishdagi qobiliyat: 'could + V1' ('could play').",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "can",
+        "to"
+      ]
+    },
+    {
+      "id": "s_hw5_56",
+      "topicId": 19,
+      "book": 2,
+      "promptUz": "Iltimos, derazani ochib bera olasizmi?",
+      "expectedEn": "Could you open the window please",
+      "explanationUz": "Muloyim iltimos: 'Could you + V1 ... please?'.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "to",
+        "Do"
+      ]
+    },
+    {
+      "id": "s_hw5_57",
+      "topicId": 19,
+      "book": 2,
+      "promptUz": "Ularning yetti farzandining hammasi musiqachi",
+      "expectedEn": "All seven of their children are musicians",
+      "explanationUz": "Ko'plikda 'are', egalik 'their'.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "is",
+        "childs"
+      ]
+    },
+    {
+      "id": "s_hw5_58",
+      "topicId": 20,
+      "book": 2,
+      "promptUz": "Bu baliqlarni tutish uchun qancha vaqt ketdi?",
+      "expectedEn": "How long did it take to catch these fish",
+      "explanationUz": "Past Simple savol: 'How long did it take + to V1?'.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "took",
+        "does"
+      ]
+    },
+    {
+      "id": "s_hw5_59",
+      "topicId": 20,
+      "book": 2,
+      "promptUz": "Men bu hikoyadan juda hayratlandim",
+      "expectedEn": "I was very surprised by this story",
+      "explanationUz": "Odam tuyg'usi uchun -ed sifat ('surprised') ishlatiladi.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "surprising",
+        "were"
+      ]
+    },
+    {
+      "id": "s_hw5_60",
+      "topicId": 20,
+      "book": 2,
+      "promptUz": "U 2016-yilda nufuzli mukofotni qo'lga kiritdi",
+      "expectedEn": "He won a major award in 2016",
+      "explanationUz": "'Win' -> 'won', yil oldidan 'in'.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "winned",
+        "on"
+      ]
+    },
+    {
+      "id": "s_hw5_61",
+      "topicId": 21,
+      "book": 2,
+      "promptUz": "U o'z ixtirosi uchun pul so'ramadi",
+      "expectedEn": "He did not ask for money for his invention",
+      "explanationUz": "Past Simple inkori: 'did not ask'.",
+      "acceptedAlternatives": [
+        "He didn't ask for money for his invention"
+      ],
+      "extraDistractors": [
+        "asked",
+        "wasn't"
+      ]
+    },
+    {
+      "id": "s_hw5_62",
+      "topicId": 21,
+      "book": 2,
+      "promptUz": "Iltimos, sekinroq va aniqroq gapiring",
+      "expectedEn": "Please speak more slowly and clearly",
+      "explanationUz": "Harakatni tasvirlovchi ravishlar (-ly): 'slowly', 'clearly'.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "slow",
+        "clear"
+      ]
+    },
+    {
+      "id": "s_hw5_63",
+      "topicId": 21,
+      "book": 2,
+      "promptUz": "Nil Armstrong 1969-yil 20-iyulda Oyga qadam qo'ydi",
+      "expectedEn": "Neil Armstrong stepped onto the Moon on 20 July 1969",
+      "explanationUz": "Aniq sana oldidan 'on' predlogi qo'yiladi.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "in",
+        "at"
+      ]
+    },
+    {
+      "id": "s_hw5_64",
+      "topicId": 22,
+      "book": 2,
+      "promptUz": "Ajoyib ko'cha taomi uchun qancha pul kerak?",
+      "expectedEn": "How much money do you need for great street food",
+      "explanationUz": "'Money' sanalmaydi -> 'How much money'.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "many",
+        "are"
+      ]
+    },
+    {
+      "id": "s_hw5_65",
+      "topicId": 22,
+      "book": 2,
+      "promptUz": "Muzlatkichda hech qanday sut qolmagan",
+      "expectedEn": "There is not any milk left in the fridge",
+      "explanationUz": "Sanalmaydigan ot inkori: 'There is not any'.",
+      "acceptedAlternatives": [
+        "There isn't any milk left in the fridge"
+      ],
+      "extraDistractors": [
+        "aren't",
+        "some"
+      ]
+    },
+    {
+      "id": "s_hw5_66",
+      "topicId": 22,
+      "book": 2,
+      "promptUz": "Sizga achchiq taomlar yoqadimi?",
+      "expectedEn": "Do you like spicy food",
+      "explanationUz": "Umumiy yoqtirish: 'Do you like...?'.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "Would",
+        "Are"
+      ]
+    },
+    {
+      "id": "s_hw5_67",
+      "topicId": 23,
+      "book": 2,
+      "promptUz": "Katta shaharlar qishloqlarga qaraganda shovqinliroq",
+      "expectedEn": "Big cities are noisier than villages",
+      "explanationUz": "Qiyosiy daraja: noisy -> noisier + than.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "more noisy",
+        "noisiest"
+      ]
+    },
+    {
+      "id": "s_hw5_68",
+      "topicId": 23,
+      "book": 2,
+      "promptUz": "Registon Osiyodagi eng mashhur obidalardan biridir",
+      "expectedEn": "Registan is one of the most famous landmarks in Asia",
+      "explanationUz": "Orttirma daraja: 'one of the most + sifat + ko'plik ot'.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "more",
+        "landmark"
+      ]
+    },
+    {
+      "id": "s_hw5_69",
+      "topicId": 23,
+      "book": 2,
+      "promptUz": "Ko'prikdan o'ting va chapga buriling",
+      "expectedEn": "Walk over the bridge and turn left",
+      "explanationUz": "Yo'l ko'rsatish: 'walk over/across' va 'turn left'.",
+      "acceptedAlternatives": [
+        "Go over the bridge and turn left"
+      ],
+      "extraDistractors": [
+        "under",
+        "to"
+      ]
+    },
+    {
+      "id": "s_hw5_70",
+      "topicId": 24,
+      "book": 2,
+      "promptUz": "Bu ryukzak kimniki?",
+      "expectedEn": "Whose backpack is this",
+      "explanationUz": "Egalik so'rog'i: 'Whose + ot + is this?'.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "Who's",
+        "are"
+      ]
+    },
+    {
+      "id": "s_hw5_71",
+      "topicId": 24,
+      "book": 2,
+      "promptUz": "U muhim ish suhbatiga tayyorlanmoqda",
+      "expectedEn": "She is preparing for an important job interview",
+      "explanationUz": "Present Continuous: 'is preparing for', unli oldidan 'an'.",
+      "acceptedAlternatives": [
+        "She's preparing for an important job interview"
+      ],
+      "extraDistractors": [
+        "prepares",
+        "a"
+      ]
+    },
+    {
+      "id": "s_hw5_72",
+      "topicId": 24,
+      "book": 2,
+      "promptUz": "Ko'cha musiqachisi skripkada quvnoq kuy chalmoqda",
+      "expectedEn": "A street musician is playing a cheerful tune on his violin",
+      "explanationUz": "Ayni damda davom etayotgan harakat: 'is playing'.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "plays",
+        "in"
+      ]
+    },
+    {
+      "id": "s_hw5_73",
+      "topicId": 25,
+      "book": 2,
+      "promptUz": "Men yaxshi etik olish uchun pul yig'yapman",
+      "expectedEn": "I am saving money to buy good hiking boots",
+      "explanationUz": "Maqsad infinitivi: 'to buy'.",
+      "acceptedAlternatives": [
+        "I'm saving money to buy good hiking boots"
+      ],
+      "extraDistractors": [
+        "for",
+        "buying"
+      ]
+    },
+    {
+      "id": "s_hw5_74",
+      "topicId": 25,
+      "book": 2,
+      "promptUz": "Qora bulutlarga qarang, tez orada yomg'ir yog'adi",
+      "expectedEn": "Look at the dark clouds it is going to rain soon",
+      "explanationUz": "Aniq dalilga asoslangan kelajak: 'is going to rain'.",
+      "acceptedAlternatives": [
+        "Look at the dark clouds it's going to rain soon"
+      ],
+      "extraDistractors": [
+        "rains",
+        "going"
+      ]
+    },
+    {
+      "id": "s_hw5_75",
+      "topicId": 25,
+      "book": 2,
+      "promptUz": "Bugun tog'larda ob-havo qanday?",
+      "expectedEn": "What is the weather like in the mountains today",
+      "explanationUz": "Ob-havo so'rash iborasi: 'What's the weather like?'.",
+      "acceptedAlternatives": [
+        "What's the weather like in the mountains today"
+      ],
+      "extraDistractors": [
+        "how",
+        "does"
+      ]
+    },
+    {
+      "id": "s_hw5_76",
+      "topicId": 26,
+      "book": 2,
+      "promptUz": "Siz hech cho'lda yulduzlar ostida uxlaganmisiz?",
+      "expectedEn": "Have you ever slept under the stars in a desert",
+      "explanationUz": "Present Perfect tajriba: 'Have you ever + V3 (slept)?'.",
+      "acceptedAlternatives": [],
+      "extraDistractors": [
+        "Did",
+        "sleep"
+      ]
+    },
+    {
+      "id": "s_hw5_77",
+      "topicId": 26,
+      "book": 2,
+      "promptUz": "U hali Fudzi tog'iga chiqmagan",
+      "expectedEn": "He has not climbed Mount Fuji yet",
+      "explanationUz": "Present Perfect inkor + oxirida 'yet'.",
+      "acceptedAlternatives": [
+        "He hasn't climbed Mount Fuji yet"
+      ],
+      "extraDistractors": [
+        "never",
+        "already"
+      ]
+    },
+    {
+      "id": "s_hw5_78",
+      "topicId": 26,
+      "book": 2,
+      "promptUz": "Men hech qachon Janubiy Amerikada bo'lmaganman",
+      "expectedEn": "I have never been to South America",
+      "explanationUz": "'Have + never + been to' (hech qachon bormaganman).",
+      "acceptedAlternatives": [
+        "I've never been to South America"
+      ],
+      "extraDistractors": [
+        "went",
+        "ever"
+      ]
     }
   ],
   "grammarDrills": [
@@ -1106,6 +2182,2346 @@
       ],
       "correctIndex": 1,
       "explanationUz": "Qarama-qarshi natijani bog'lash uchun 'nevertheless' ('shunga qaramay') ishlatiladi."
+    },
+    {
+      "id": "g_hw5_1",
+      "topicId": 1,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "Hello! ___ name's Sandra. What's your name?",
+      "options": [
+        "I",
+        "My",
+        "Me",
+        "Your"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Otdan ('name') oldin egalik olmoshi 'My' ishlatiladi."
+    },
+    {
+      "id": "g_hw5_2",
+      "topicId": 1,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "This ___ Rashid. Nice to meet you!",
+      "options": [
+        "am",
+        "is",
+        "are",
+        "be"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Birlikdagi shaxsni tanishtirganda 'This is...' ishlatiladi."
+    },
+    {
+      "id": "g_hw5_3",
+      "topicId": 1,
+      "book": 1,
+      "type": "multipleChoice",
+      "question": "A: 'How are you today?' — B: '___'",
+      "options": [
+        "I'm fine, thanks.",
+        "My name is Ali.",
+        "It's a book.",
+        "Goodbye!"
+      ],
+      "correctIndex": 0,
+      "explanationUz": "Hol-ahvol so'ralganda 'I'm fine, thanks.' deb javob beriladi."
+    },
+    {
+      "id": "g_hw5_4",
+      "topicId": 1,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "What's this ___ English? — It's a sandwich.",
+      "options": [
+        "on",
+        "at",
+        "in",
+        "to"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "Til nomidan oldin 'in' predlogi qo'yiladi: 'in English'."
+    },
+    {
+      "id": "g_hw5_5",
+      "topicId": 1,
+      "book": 1,
+      "type": "multipleChoice",
+      "question": "Qaysi ko'plik shakli to'g'ri yozilgan?",
+      "options": [
+        "two bus",
+        "three sandwichs",
+        "five watches",
+        "four umbrella"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "-ch/-sh/-s/-x bilan tugagan otlarga ko'plikda -es qo'shiladi: watch -> watches."
+    },
+    {
+      "id": "g_hw5_6",
+      "topicId": 1,
+      "book": 1,
+      "type": "spotTheError",
+      "question": "Xatoni toping: 'My name am Michele.'",
+      "options": [
+        "My",
+        "name",
+        "am",
+        "Michele"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "'My name' (it) bilan 'am' emas, 'is' ishlatiladi: 'My name is Michele.'"
+    },
+    {
+      "id": "g_hw5_7",
+      "topicId": 2,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "This is Claude. ___ from France.",
+      "options": [
+        "He's",
+        "His",
+        "She's",
+        "Her"
+      ],
+      "correctIndex": 0,
+      "explanationUz": "'He is' qisqartmasi 'He's' (U Fransiyadan). 'His' esa egalik olmoshi."
+    },
+    {
+      "id": "g_hw5_8",
+      "topicId": 2,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "Holly is an architect. ___ office is in Montreal.",
+      "options": [
+        "She",
+        "Her",
+        "His",
+        "Their"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Ayol kishiga tegishli narsani bildirish uchun 'Her' + ot ishlatiladi."
+    },
+    {
+      "id": "g_hw5_9",
+      "topicId": 2,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "Where ___ Claude and Holly from?",
+      "options": [
+        "is",
+        "am",
+        "are",
+        "be"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "Ikki kishi (they) uchun 'are' ishlatiladi: 'Where are ... from?'"
+    },
+    {
+      "id": "g_hw5_10",
+      "topicId": 2,
+      "book": 1,
+      "type": "multipleChoice",
+      "question": "A: 'Look at the weather!' — B: 'Ugh! It's ___!'",
+      "options": [
+        "awful",
+        "architect",
+        "married",
+        "office"
+      ],
+      "correctIndex": 0,
+      "explanationUz": "Headway Beg U2: Yomon ob-havo uchun 'awful' (dahshatli) sifati ishlatiladi."
+    },
+    {
+      "id": "g_hw5_11",
+      "topicId": 2,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "I'm twenty-four and my brother is ___.",
+      "options": [
+        "eighteen",
+        "eighty-ten",
+        "ten-eight",
+        "eight-teen"
+      ],
+      "correctIndex": 0,
+      "explanationUz": "18 soni ingliz tilida 'eighteen' deb yoziladi."
+    },
+    {
+      "id": "g_hw5_12",
+      "topicId": 2,
+      "book": 1,
+      "type": "spotTheError",
+      "question": "Xatoni toping: 'His is a doctor in Montreal.'",
+      "options": [
+        "His",
+        "is",
+        "a doctor",
+        "in Montreal"
+      ],
+      "correctIndex": 0,
+      "explanationUz": "Gap egasi sifatida 'His' emas, kishilik olmoshi 'He' ishlatiladi."
+    },
+    {
+      "id": "g_hw5_13",
+      "topicId": 3,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "Shona ___ a nurse — she's a teacher.",
+      "options": [
+        "not is",
+        "isn't",
+        "aren't",
+        "am not"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "He/She/It uchun inkor shakli 'is not' / 'isn't'."
+    },
+    {
+      "id": "g_hw5_14",
+      "topicId": 3,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "A: 'Are you and your sister both teachers?' — B: 'No, we ___.'",
+      "options": [
+        "isn't",
+        "am not",
+        "aren't",
+        "not"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "'We' bilan qisqa inkor javob: 'No, we aren't.'"
+    },
+    {
+      "id": "g_hw5_15",
+      "topicId": 3,
+      "book": 1,
+      "type": "multipleChoice",
+      "question": "A: 'Is Adam from Manchester?' — B: '___'",
+      "options": [
+        "Yes, he's.",
+        "Yes, he is.",
+        "Yes, is he.",
+        "Yes, she is."
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Tasdiq qisqa javobda qisqartma ishlatilmaydi: 'Yes, he is.' (Yes, he's EMAS!)."
+    },
+    {
+      "id": "g_hw5_16",
+      "topicId": 3,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "Fiona and Kate ___ students, and Emma is a receptionist.",
+      "options": [
+        "is",
+        "am",
+        "are",
+        "be"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "Ko'plikdagi ega (Fiona and Kate = they) bilan 'are' keladi."
+    },
+    {
+      "id": "g_hw5_17",
+      "topicId": 3,
+      "book": 1,
+      "type": "multipleChoice",
+      "question": "Kechirim so'raganingizda javob qanday bo'ladi? 'I'm sorry!' — '___'",
+      "options": [
+        "That's all right.",
+        "Excuse me.",
+        "Good luck!",
+        "See you!"
+      ],
+      "correctIndex": 0,
+      "explanationUz": "Headway Beg U3 Everyday English: 'I'm sorry' ga 'That's all right' deb javob beriladi."
+    },
+    {
+      "id": "g_hw5_18",
+      "topicId": 3,
+      "book": 1,
+      "type": "spotTheError",
+      "question": "Xatoni toping: 'Are you from Glasgow? Yes, I'm.'",
+      "options": [
+        "Are",
+        "from Glasgow",
+        "Yes,",
+        "I'm"
+      ],
+      "correctIndex": 3,
+      "explanationUz": "Qisqa tasdiq javobda 'Yes, I am.' to'liq yoziladi, 'Yes, I'm' noto'g'ri."
+    },
+    {
+      "id": "g_hw5_19",
+      "topicId": 4,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "Jenny is ___ wife. She's a nurse.",
+      "options": [
+        "Ian",
+        "Ians",
+        "Ian's",
+        "Ian is"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "Egalikni bildirish uchun ism oxiriga 's qo'yiladi: 'Ian's wife'."
+    },
+    {
+      "id": "g_hw5_20",
+      "topicId": 4,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "David and Victoria Beckham ___ four children.",
+      "options": [
+        "has",
+        "have",
+        "are have",
+        "having"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Ko'plikdagi ega (they) bilan 'have' ishlatiladi."
+    },
+    {
+      "id": "g_hw5_21",
+      "topicId": 4,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "Victoria's sister, Louise, ___ a fashion boutique.",
+      "options": [
+        "have",
+        "has",
+        "is",
+        "are"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Uchinchi shaxs birlik (she = Louise) bilan 'has' ishlatiladi."
+    },
+    {
+      "id": "g_hw5_22",
+      "topicId": 4,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "We live in Belfast. ___ house is near the centre.",
+      "options": [
+        "Their",
+        "Your",
+        "Our",
+        "My"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "'We' (biz) ga mos egalik olmoshi — 'Our' (bizning)."
+    },
+    {
+      "id": "g_hw5_23",
+      "topicId": 4,
+      "book": 1,
+      "type": "multipleChoice",
+      "question": "Headway Beg U4: Telefonda 'Bu men, Melisa' deb qanday aytiladi?",
+      "options": [
+        "I'm Melisa.",
+        "This is Melisa.",
+        "It's me here.",
+        "She's Melisa."
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Ingliz tilida telefonda o'zini tanishtirganda 'This is [ism]' yoki 'Speaking' ishlatiladi."
+    },
+    {
+      "id": "g_hw5_24",
+      "topicId": 4,
+      "book": 1,
+      "type": "spotTheError",
+      "question": "Xatoni toping: 'My sister have two lovely cats.'",
+      "options": [
+        "My sister",
+        "have",
+        "two",
+        "lovely cats"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "'My sister' (she) bilan 'have' emas, 'has' ishlatiladi."
+    },
+    {
+      "id": "g_hw5_25",
+      "topicId": 5,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "I ___ speak Italian very well, so we speak English at home.",
+      "options": [
+        "not",
+        "doesn't",
+        "don't",
+        "aren't"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "Present Simple inkorida I/you/we/they bilan 'don't + V1' ishlatiladi."
+    },
+    {
+      "id": "g_hw5_26",
+      "topicId": 5,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "___ you like Italian food?",
+      "options": [
+        "Are",
+        "Does",
+        "Do",
+        "Is"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "Present Simple so'roq gapida 'you' bilan 'Do' yordamchi fe'li ishlatiladi."
+    },
+    {
+      "id": "g_hw5_27",
+      "topicId": 5,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "Alek comes from Poland. He is ___.",
+      "options": [
+        "Poland",
+        "Polish",
+        "Polander",
+        "Polian"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Poland (mamlakat) -> Polish (millat/til)."
+    },
+    {
+      "id": "g_hw5_28",
+      "topicId": 5,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "I'd like ___ apple and ___ banana, please.",
+      "options": [
+        "a / an",
+        "an / a",
+        "an / an",
+        "a / a"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Unli tovushdan oldin 'an' (an apple), undoshdan oldin 'a' (a banana)."
+    },
+    {
+      "id": "g_hw5_29",
+      "topicId": 5,
+      "book": 1,
+      "type": "multipleChoice",
+      "question": "Do'konda narx so'rash: '___ is this sandwich?'",
+      "options": [
+        "How many",
+        "How much",
+        "How old",
+        "What price are"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Narx so'raganda har doim 'How much is...?' ishlatiladi."
+    },
+    {
+      "id": "g_hw5_30",
+      "topicId": 5,
+      "book": 1,
+      "type": "spotTheError",
+      "question": "Xatoni toping: 'Do they likes football and tennis?'",
+      "options": [
+        "Do",
+        "they",
+        "likes",
+        "and tennis"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "So'roq gapda 'Do' dan keyin fe'lning asl shakli ('like') keladi."
+    },
+    {
+      "id": "g_hw5_31",
+      "topicId": 6,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "Toby usually ___ up at ten thirty in the morning.",
+      "options": [
+        "get",
+        "gets",
+        "getting",
+        "is get"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Present Simple he/she/it darak gapida fe'lga -s qo'shiladi: 'gets up'."
+    },
+    {
+      "id": "g_hw5_32",
+      "topicId": 6,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "He is always hungry in the evening because he ___ eats lunch.",
+      "options": [
+        "always",
+        "usually",
+        "never",
+        "often"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "Kechqurun doim och bo'lish sababi: u hech qachon ('never') tushlik qilmaydi."
+    },
+    {
+      "id": "g_hw5_33",
+      "topicId": 6,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "What time ___ Toby start his music classes?",
+      "options": [
+        "do",
+        "does",
+        "is",
+        "are"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "He/she/it bilan Present Simple so'roq gapida 'does + V1' ishlatiladi."
+    },
+    {
+      "id": "g_hw5_34",
+      "topicId": 6,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "My sister ___ work on Sundays.",
+      "options": [
+        "don't",
+        "isn't",
+        "doesn't",
+        "not"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "She bilan Present Simple inkori: 'doesn't + V1'."
+    },
+    {
+      "id": "g_hw5_35",
+      "topicId": 6,
+      "book": 1,
+      "type": "multipleChoice",
+      "question": "Soat 2:15 ingliz tilida qanday aytiladi?",
+      "options": [
+        "quarter to two",
+        "quarter past two",
+        "half past two",
+        "two fifty"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "15 daqiqa o'tganda 'quarter past' ishlatiladi: 'quarter past two'."
+    },
+    {
+      "id": "g_hw5_36",
+      "topicId": 6,
+      "book": 1,
+      "type": "spotTheError",
+      "question": "Xatoni toping: 'Does she goes to bed late on Fridays?'",
+      "options": [
+        "Does",
+        "she",
+        "goes",
+        "on Fridays"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "'Does' dan keyin fe'lga -s/-es qo'shilmaydi: 'Does she go...?'"
+    },
+    {
+      "id": "g_hw5_37",
+      "topicId": 7,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "Maria is my best friend. I love ___ very much.",
+      "options": [
+        "she",
+        "her",
+        "hers",
+        "him"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Fe'ldan ('love') keyin to'ldiruvchi olmosh (object pronoun) 'her' keladi."
+    },
+    {
+      "id": "g_hw5_38",
+      "topicId": 7,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "___ do you like cooking? — Because I love fresh food.",
+      "options": [
+        "Where",
+        "Who",
+        "Why",
+        "When"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "'Because' bilan boshlangan sabab javobi uchun 'Why' savoli beriladi."
+    },
+    {
+      "id": "g_hw5_39",
+      "topicId": 7,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "___ restaurants do you have? — I have two.",
+      "options": [
+        "How much",
+        "How many",
+        "What",
+        "Who"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Sanaladigan ko'plik ot ('restaurants') sonini so'rashda 'How many' ishlatiladi."
+    },
+    {
+      "id": "g_hw5_40",
+      "topicId": 7,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "Look at ___ tall building over there! That's the Burj Khalifa.",
+      "options": [
+        "this",
+        "that",
+        "these",
+        "those"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Uzoqdagi ('over there') birlik buyum uchun 'that' ishlatiladi."
+    },
+    {
+      "id": "g_hw5_41",
+      "topicId": 7,
+      "book": 1,
+      "type": "multipleChoice",
+      "question": "Kafeda muloyim so'rash: '___ a coffee and a croissant, please?'",
+      "options": [
+        "Can I have",
+        "Do I have",
+        "Am I have",
+        "Have I"
+      ],
+      "correctIndex": 0,
+      "explanationUz": "Headway Beg U7 Everyday English: 'Can I have...?' eng tabiiy muloyim so'rov."
+    },
+    {
+      "id": "g_hw5_42",
+      "topicId": 7,
+      "book": 1,
+      "type": "spotTheError",
+      "question": "Xatoni toping: 'He delivers olive oil to we every month.'",
+      "options": [
+        "delivers",
+        "olive oil",
+        "to we",
+        "every month"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "Predlogdan ('to') keyin 'we' emas, 'us' ishlatiladi: 'to us'."
+    },
+    {
+      "id": "g_hw5_43",
+      "topicId": 8,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "___ a huge TV on the wall in Jack's living room.",
+      "options": [
+        "There are",
+        "There's",
+        "Are there",
+        "They are"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Birlikdagi ot ('a huge TV') uchun 'There is' / 'There's' ishlatiladi."
+    },
+    {
+      "id": "g_hw5_44",
+      "topicId": 8,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "Are there ___ posters in Sophie's flat?",
+      "options": [
+        "a",
+        "some",
+        "any",
+        "an"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "Ko'plikdagi so'roq gaplarda 'any' ishlatiladi: 'Are there any...?'"
+    },
+    {
+      "id": "g_hw5_45",
+      "topicId": 8,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "There aren't ___ green parks near our hotel, only beaches.",
+      "options": [
+        "some",
+        "any",
+        "a",
+        "one"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Inkor gaplarda 'any' ishlatiladi: 'There aren't any...'."
+    },
+    {
+      "id": "g_hw5_46",
+      "topicId": 8,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "There are four chairs ___ the kitchen table.",
+      "options": [
+        "under",
+        "in",
+        "round",
+        "between"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "Stol atrofida degan ma'noda 'round the table' ishlatiladi."
+    },
+    {
+      "id": "g_hw5_47",
+      "topicId": 8,
+      "book": 1,
+      "type": "multipleChoice",
+      "question": "Yo'l so'rash (Headway Beg U8): 'Excuse me, is there a bank ___ here?'",
+      "options": [
+        "near",
+        "next",
+        "between",
+        "under"
+      ],
+      "correctIndex": 0,
+      "explanationUz": "'near here' — 'shu yaqin atrofda' degan kundalik ibora."
+    },
+    {
+      "id": "g_hw5_48",
+      "topicId": 8,
+      "book": 1,
+      "type": "spotTheError",
+      "question": "Xatoni toping: 'There is two old armchairs in the room.'",
+      "options": [
+        "There is",
+        "two old",
+        "armchairs",
+        "in the room"
+      ],
+      "correctIndex": 0,
+      "explanationUz": "Ko'plik ('two old armchairs') uchun 'There are' ishlatilishi kerak."
+    },
+    {
+      "id": "g_hw5_49",
+      "topicId": 9,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "Where ___ you born? — I was born in Tashkent.",
+      "options": [
+        "was",
+        "were",
+        "are",
+        "did"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "'You' bilan o'tgan zamonda har doim 'were' ishlatiladi."
+    },
+    {
+      "id": "g_hw5_50",
+      "topicId": 9,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "Last Saturday Tina ___ to the newsagent's and bought a ticket.",
+      "options": [
+        "go",
+        "goes",
+        "went",
+        "gone"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "'Go' fe'lining o'tgan zamon (V2) shakli — 'went'."
+    },
+    {
+      "id": "g_hw5_51",
+      "topicId": 9,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "Tina ___ a cup of tea and sat on the sofa.",
+      "options": [
+        "make",
+        "maked",
+        "made",
+        "makes"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "'Make' noto'g'ri fe'l: V2 shakli 'made'."
+    },
+    {
+      "id": "g_hw5_52",
+      "topicId": 9,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "The ticket ___ in her bag — it was in her jeans pocket!",
+      "options": [
+        "wasn't",
+        "weren't",
+        "didn't",
+        "isn't"
+      ],
+      "correctIndex": 0,
+      "explanationUz": "Birlik ('The ticket') uchun o'tgan zamon inkori: 'wasn't'."
+    },
+    {
+      "id": "g_hw5_53",
+      "topicId": 9,
+      "book": 1,
+      "type": "multipleChoice",
+      "question": "1995-yil ingliz tilida qanday o'qiladi?",
+      "options": [
+        "nineteen ninety-five",
+        "one thousand ninety-five",
+        "nineteen five-nine",
+        "ninety nineteen-five"
+      ],
+      "correctIndex": 0,
+      "explanationUz": "1995 yili ikki qismga bo'linib o'qiladi: 'nineteen ninety-five'."
+    },
+    {
+      "id": "g_hw5_54",
+      "topicId": 9,
+      "book": 1,
+      "type": "spotTheError",
+      "question": "Xatoni toping: 'She buyed a lottery ticket for two pounds.'",
+      "options": [
+        "She",
+        "buyed",
+        "a lottery ticket",
+        "for two pounds"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "'Buy' noto'g'ri fe'l, o'tgan zamoni 'bought' (buyed emas!)."
+    },
+    {
+      "id": "g_hw5_55",
+      "topicId": 10,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "___ you have a good weekend, Dave? — Yes, I did.",
+      "options": [
+        "Do",
+        "Were",
+        "Did",
+        "Had"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "Past Simple so'roq gaplari 'Did + Ega + V1' bilan tuziladi."
+    },
+    {
+      "id": "g_hw5_56",
+      "topicId": 10,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "No, I ___ go out on Sunday evening — I was too tired.",
+      "options": [
+        "don't",
+        "wasn't",
+        "didn't",
+        "not"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "Past Simple inkori: 'didn't + V1' ('didn't go out')."
+    },
+    {
+      "id": "g_hw5_57",
+      "topicId": 10,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "Where ___ you play golf yesterday?",
+      "options": [
+        "do",
+        "did",
+        "were",
+        "was"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "O'tgan zamonda Wh- so'roq: 'Where did you play...?'"
+    },
+    {
+      "id": "g_hw5_58",
+      "topicId": 10,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "My sister visited me and she ___ lasagne for dinner.",
+      "options": [
+        "cook",
+        "cooks",
+        "cooked",
+        "cooking"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "'Cook' to'g'ri fe'l: Past Simple da -ed qo'shiladi ('cooked')."
+    },
+    {
+      "id": "g_hw5_59",
+      "topicId": 10,
+      "book": 1,
+      "type": "multipleChoice",
+      "question": "Headway Beg U10 Everyday English: 'I went to Paris last week!' — '___!'",
+      "options": [
+        "Lucky you",
+        "That's wrong",
+        "Excuse me",
+        "No problem"
+      ],
+      "correctIndex": 0,
+      "explanationUz": "Birovning yaxshi yangiligiga havas bilan 'Lucky you!' deyiladi."
+    },
+    {
+      "id": "g_hw5_60",
+      "topicId": 10,
+      "book": 1,
+      "type": "spotTheError",
+      "question": "Xatoni toping: 'Did you went to the cinema last night?'",
+      "options": [
+        "Did",
+        "you",
+        "went",
+        "last night"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "'Did' dan keyin fe'l V1 shaklida keladi: 'Did you go...?'"
+    },
+    {
+      "id": "g_hw5_61",
+      "topicId": 11,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "___ you build a house in Minecraft? — Of course I can!",
+      "options": [
+        "Do",
+        "Are",
+        "Can",
+        "Does"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "Qobiliyatni so'rashda 'Can + Ega + V1' ishlatiladi."
+    },
+    {
+      "id": "g_hw5_62",
+      "topicId": 11,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "I'm terrible at French. I ___ speak it at all.",
+      "options": [
+        "can",
+        "can't",
+        "don't can",
+        "not can"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "'Can' ning inkori 'can't' (hech ham gapira olmayman)."
+    },
+    {
+      "id": "g_hw5_63",
+      "topicId": 11,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "Helen can speak French really ___ because her mum is French.",
+      "options": [
+        "good",
+        "well",
+        "betterly",
+        "bestly"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "'Good' — sifat; harakatni tasvirlovchi ravish shakli — 'well'."
+    },
+    {
+      "id": "g_hw5_64",
+      "topicId": 11,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "IBM ___ the first smartphone in 1993.",
+      "options": [
+        "make",
+        "makes",
+        "made",
+        "can make"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "Aniq o'tgan yil ('in 1993') -> Past Simple 'made'."
+    },
+    {
+      "id": "g_hw5_65",
+      "topicId": 11,
+      "book": 1,
+      "type": "multipleChoice",
+      "question": "Qaysi gap to'g'ri tuzilgan?",
+      "options": [
+        "He cans swim fast.",
+        "He can to swim fast.",
+        "He can swim fast.",
+        "Does he can swim fast?"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "Modal fe'l 'can' ga -s qo'shilmaydi va undan keyin 'to' ishlatilmaydi."
+    },
+    {
+      "id": "g_hw5_66",
+      "topicId": 11,
+      "book": 1,
+      "type": "spotTheError",
+      "question": "Xatoni toping: 'She can plays the piano very well.'",
+      "options": [
+        "She",
+        "can",
+        "plays",
+        "very well"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "'Can' dan keyin fe'lga -s qo'shilmaydi: 'She can play...'."
+    },
+    {
+      "id": "g_hw5_67",
+      "topicId": 12,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "___ you like a cup of herbal tea? — Yes, please!",
+      "options": [
+        "Do",
+        "Would",
+        "Are",
+        "Can"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Ayni damda biror narsa taklif qilganda 'Would you like...?' ishlatiladi."
+    },
+    {
+      "id": "g_hw5_68",
+      "topicId": 12,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "I ___ like to eat in the university canteen more often.",
+      "options": [
+        "am",
+        "would",
+        "do",
+        "will"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Istak bildirish: 'I'd like to + V1' ('I would like to...')."
+    },
+    {
+      "id": "g_hw5_69",
+      "topicId": 12,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "Could I have ___ water and ___ apple, please?",
+      "options": [
+        "some / an",
+        "any / a",
+        "a / some",
+        "some / a"
+      ],
+      "correctIndex": 0,
+      "explanationUz": "Iltimosda sanalmaydigan ot bilan 'some', unli bilan boshlangan birlik ot bilan 'an'."
+    },
+    {
+      "id": "g_hw5_70",
+      "topicId": 12,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "My wife doesn't like red meat, ___ she loves chicken and fish.",
+      "options": [
+        "because",
+        "so",
+        "but",
+        "or"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "Ikki qarama-qarshi fikr 'but' (ammo) bilan bog'lanadi."
+    },
+    {
+      "id": "g_hw5_71",
+      "topicId": 12,
+      "book": 1,
+      "type": "multipleChoice",
+      "question": "Restoranda ofitsiant: 'Are you ready to order?' — Mijoz: '___'",
+      "options": [
+        "Yes, I'd like the grilled fish, please.",
+        "Yes, I like fish.",
+        "No, I'm a chef.",
+        "It's twenty pounds."
+      ],
+      "correctIndex": 0,
+      "explanationUz": "Buyurtma berishda 'I'd like...' ishlatiladi ('I like...' esa umumiy yoqtirish)."
+    },
+    {
+      "id": "g_hw5_72",
+      "topicId": 12,
+      "book": 1,
+      "type": "spotTheError",
+      "question": "Xatoni toping: 'Would you like some coffees, please?'",
+      "options": [
+        "Would you",
+        "like",
+        "some",
+        "coffees"
+      ],
+      "correctIndex": 3,
+      "explanationUz": "'Coffee' ichimlik sifatida sanalmaydi: 'some coffee' (yoki 'a cup of coffee')."
+    },
+    {
+      "id": "g_hw5_73",
+      "topicId": 13,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "The kids ___ in the swimming pool right now.",
+      "options": [
+        "swim",
+        "swims",
+        "are swimming",
+        "is swimming"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "Ayni damda ('right now') davom etayotgan harakat: 'are swimming'."
+    },
+    {
+      "id": "g_hw5_74",
+      "topicId": 13,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "I'm on holiday, so I ___ a suit and tie today!",
+      "options": [
+        "don't wear",
+        "am not wearing",
+        "not wearing",
+        "isn't wearing"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Bugungi vaqtinchalik holat: Present Continuous inkor 'am not wearing'."
+    },
+    {
+      "id": "g_hw5_75",
+      "topicId": 13,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "Mark usually ___ to his parents' house on Christmas Day, but this year he's in Australia.",
+      "options": [
+        "is going",
+        "goes",
+        "go",
+        "went"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Odatdagi takroriy ish ('usually') -> Present Simple 'goes'."
+    },
+    {
+      "id": "g_hw5_76",
+      "topicId": 13,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "What ___ Jia doing this Sunday evening? — She's packing her bags.",
+      "options": [
+        "does",
+        "is",
+        "are",
+        "do"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Present Continuous so'roq: 'What is + Ega + V-ing?'."
+    },
+    {
+      "id": "g_hw5_77",
+      "topicId": 13,
+      "book": 1,
+      "type": "multipleChoice",
+      "question": "Do'konda kiyimni kiyib ko'rish iborasi:",
+      "options": [
+        "put up",
+        "try on",
+        "look at",
+        "take off"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "'try on' — kiyimni o'lchab/kiyib ko'rmoq."
+    },
+    {
+      "id": "g_hw5_78",
+      "topicId": 13,
+      "book": 1,
+      "type": "spotTheError",
+      "question": "Xatoni toping: 'Look! It rains outside right now.'",
+      "options": [
+        "Look!",
+        "It",
+        "rains",
+        "right now"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "'Look!' va 'right now' ayni damni bildiradi -> 'It is raining'."
+    },
+    {
+      "id": "g_hw5_79",
+      "topicId": 14,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "Next summer Milena ___ to London to study English.",
+      "options": [
+        "going",
+        "is going",
+        "goes to",
+        "went"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Aniq kelajak rejasi uchun 'is going to' / Present Continuous 'is going to London'."
+    },
+    {
+      "id": "g_hw5_80",
+      "topicId": 14,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "Georg's wife is going ___ German in California.",
+      "options": [
+        "teach",
+        "teaching",
+        "to teach",
+        "taught"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "'be going to + V1' formulasi: 'is going to teach'."
+    },
+    {
+      "id": "g_hw5_81",
+      "topicId": 14,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "___ Archie and Fiona going to work in Zambia for a year?",
+      "options": [
+        "Do",
+        "Is",
+        "Are",
+        "Will"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "Ko'plikdagi ega bilan 'be going to' so'rog'i: 'Are ... going to...?'"
+    },
+    {
+      "id": "g_hw5_82",
+      "topicId": 14,
+      "book": 1,
+      "type": "fillInBlank",
+      "question": "They went from Marseille to London ___ Eurostar train.",
+      "options": [
+        "in",
+        "on",
+        "by",
+        "with"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "Transport turlari oldidan artiklsiz 'by' ishlatiladi: 'by train', 'by ferry'."
+    },
+    {
+      "id": "g_hw5_83",
+      "topicId": 14,
+      "book": 1,
+      "type": "multipleChoice",
+      "question": "Xayrlashuv iborasi (Headway Beg U14): 'Have a safe trip!' — '___'",
+      "options": [
+        "Thank you! See you soon!",
+        "Yes, I am.",
+        "I'm fine.",
+        "Here you are."
+      ],
+      "correctIndex": 0,
+      "explanationUz": "Yaxshi tilakka 'Thank you! See you soon!' deb javob qaytariladi."
+    },
+    {
+      "id": "g_hw5_84",
+      "topicId": 14,
+      "book": 1,
+      "type": "spotTheError",
+      "question": "Xatoni toping: 'We going to visit Samarkand next weekend.'",
+      "options": [
+        "We",
+        "going to",
+        "visit",
+        "next weekend"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "'be going to' da 'to be' fe'lini tushirib bo'lmaydi: 'We are going to visit...'."
+    },
+    {
+      "id": "g_hw5_85",
+      "topicId": 15,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "Maria is from Milan. She's ___.",
+      "options": [
+        "Italy",
+        "Italian",
+        "Italish",
+        "Italien"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Headway Elem WB U1: Italy (mamlakat) -> Italian (millat)."
+    },
+    {
+      "id": "g_hw5_86",
+      "topicId": 15,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "They're from Brazil. ___ Brazilian.",
+      "options": [
+        "Their",
+        "They're",
+        "There",
+        "Them"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "'They are' qisqartmasi 'They're'; 'Their' esa egalik olmoshi."
+    },
+    {
+      "id": "g_hw5_87",
+      "topicId": 15,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "What's the opposite of 'expensive'? — ___.",
+      "options": [
+        "difficult",
+        "cheap",
+        "small",
+        "cold"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Headway Elem U1 Opposite adjectives: expensive (qimmat) <-> cheap (arzon)."
+    },
+    {
+      "id": "g_hw5_88",
+      "topicId": 15,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "Peter and Sarah are my host parents. ___ house is in North London.",
+      "options": [
+        "They",
+        "Them",
+        "Their",
+        "Our"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "Ularning uyi -> 'Their house'."
+    },
+    {
+      "id": "g_hw5_89",
+      "topicId": 15,
+      "book": 2,
+      "type": "multipleChoice",
+      "question": "Headway Elem U1 Everyday English: 'See you tomorrow!' — '___'",
+      "options": [
+        "Yes, see you!",
+        "I'm fine.",
+        "Nice to meet you.",
+        "Excuse me."
+      ],
+      "correctIndex": 0,
+      "explanationUz": "Xayrlashuvga tabiiy javob: 'Yes, see you!'."
+    },
+    {
+      "id": "g_hw5_90",
+      "topicId": 15,
+      "book": 2,
+      "type": "spotTheError",
+      "question": "Xatoni toping: 'My fathers car is very fast and modern.'",
+      "options": [
+        "My",
+        "fathers",
+        "car",
+        "is very fast"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Birlikdagi egalik uchun apostrof kerak: 'My father's car'."
+    },
+    {
+      "id": "g_hw5_91",
+      "topicId": 16,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "An architect ___ buildings and bridges.",
+      "options": [
+        "design",
+        "designs",
+        "is design",
+        "designing"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "He/She/It (an architect) bilan Present Simple: 'designs'."
+    },
+    {
+      "id": "g_hw5_92",
+      "topicId": 16,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "Amish farmers ___ drive cars or watch television.",
+      "options": [
+        "doesn't",
+        "don't",
+        "aren't",
+        "not"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Ko'plikdagi ega ('Amish farmers') uchun inkor: 'don't + V1'."
+    },
+    {
+      "id": "g_hw5_93",
+      "topicId": 16,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "What ___ a dentist do? — A dentist looks after people's teeth.",
+      "options": [
+        "do",
+        "is",
+        "does",
+        "are"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "Birlikdagi kasb ('a dentist') haqida savol: 'What does ... do?'."
+    },
+    {
+      "id": "g_hw5_94",
+      "topicId": 16,
+      "book": 2,
+      "type": "multipleChoice",
+      "question": "Soat 7:45 qanday aytiladi?",
+      "options": [
+        "quarter past seven",
+        "quarter to eight",
+        "half past seven",
+        "quarter to seven"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Keyingi soatga 15 daqiqa qolganda 'quarter to eight' deyiladi."
+    },
+    {
+      "id": "g_hw5_95",
+      "topicId": 16,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "What's the opposite of 'early'? — ___.",
+      "options": [
+        "fast",
+        "late",
+        "slow",
+        "short"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Headway Elem U2 Opposites: early (erta) <-> late (kech)."
+    },
+    {
+      "id": "g_hw5_96",
+      "topicId": 16,
+      "book": 2,
+      "type": "spotTheError",
+      "question": "Xatoni toping: 'She don't work on Saturdays.'",
+      "options": [
+        "She",
+        "don't",
+        "work",
+        "on Saturdays"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "She bilan 'don't' emas, 'doesn't' ishlatiladi."
+    },
+    {
+      "id": "g_hw5_97",
+      "topicId": 17,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "Do you live to work, or ___ you work to live?",
+      "options": [
+        "are",
+        "does",
+        "do",
+        "is"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "You bilan Present Simple so'roq yordamchisi — 'do'."
+    },
+    {
+      "id": "g_hw5_98",
+      "topicId": 17,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "In Uzbekistan, July and August are the hottest months of ___.",
+      "options": [
+        "winter",
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "Iyul va avgust yoz ('summer') faslining oylaridir."
+    },
+    {
+      "id": "g_hw5_99",
+      "topicId": 17,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "Alexandra turns off her phone ___ Mondays to relax.",
+      "options": [
+        "in",
+        "at",
+        "on",
+        "to"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "Hafta kunlari oldidan har doim 'on' predlogi qo'yiladi."
+    },
+    {
+      "id": "g_hw5_100",
+      "topicId": 17,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "How often ___ you go cycling in the park?",
+      "options": [
+        "does",
+        "are",
+        "do",
+        "is"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "'How often do you + V1?' — qanchalik tez-tez."
+    },
+    {
+      "id": "g_hw5_101",
+      "topicId": 17,
+      "book": 2,
+      "type": "multipleChoice",
+      "question": "Headway Elem U3 Social expressions: 'I'm sorry I'm late!' — '___'",
+      "options": [
+        "Never mind. Come and sit down.",
+        "Yes, please.",
+        "Same to you!",
+        "Congratulations!"
+      ],
+      "correctIndex": 0,
+      "explanationUz": "Kechikish uzriga muloyim javob: 'Never mind.' (Hechqisi yo'q)."
+    },
+    {
+      "id": "g_hw5_102",
+      "topicId": 17,
+      "book": 2,
+      "type": "spotTheError",
+      "question": "Xatoni toping: 'We go always to the mountains in spring.'",
+      "options": [
+        "We",
+        "go always",
+        "to the mountains",
+        "in spring"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "'Always' chastota ravishi asosiy fe'ldan oldin keladi: 'We always go'."
+    },
+    {
+      "id": "g_hw5_103",
+      "topicId": 18,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "There are ___ rooms inside the Houses of Parliament — over 1,100!",
+      "options": [
+        "any",
+        "a lot of",
+        "much",
+        "a"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Darak gapda ko'p sonli narsalar uchun 'a lot of' ishlatiladi."
+    },
+    {
+      "id": "g_hw5_104",
+      "topicId": 18,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "Are ___ shoes over there yours?",
+      "options": [
+        "this",
+        "that",
+        "these",
+        "those"
+      ],
+      "correctIndex": 3,
+      "explanationUz": "Uzoqdagi ('over there') ko'plik buyumlar uchun 'those' ishlatiladi."
+    },
+    {
+      "id": "g_hw5_105",
+      "topicId": 18,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "The post office is ___ the bank, across the street.",
+      "options": [
+        "under",
+        "opposite",
+        "in",
+        "on"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Ko'chaning narigi tomonida -> 'opposite' (ro'parasida)."
+    },
+    {
+      "id": "g_hw5_106",
+      "topicId": 18,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "I love my flat ___ it is small, it has a great view.",
+      "options": [
+        "because",
+        "so",
+        "although",
+        "and"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "Qarama-qarshi ma'no uchun 'although' (garchi... bo'lsa-da) ishlatiladi."
+    },
+    {
+      "id": "g_hw5_107",
+      "topicId": 18,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "The library is closed today, ___ I'm studying at home.",
+      "options": [
+        "but",
+        "because",
+        "so",
+        "or"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "Natijani bog'lash uchun 'so' (shuning uchun) qo'llaniladi."
+    },
+    {
+      "id": "g_hw5_108",
+      "topicId": 18,
+      "book": 2,
+      "type": "spotTheError",
+      "question": "Xatoni toping: 'How much are this sunglasses?'",
+      "options": [
+        "How much",
+        "are",
+        "this",
+        "sunglasses"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "'Sunglasses' ko'plik bo'lgani uchun 'this' emas, 'these' ishlatiladi."
+    },
+    {
+      "id": "g_hw5_109",
+      "topicId": 19,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "Sheku ___ play the cello brilliantly when he was only nine.",
+      "options": [
+        "can",
+        "could",
+        "was",
+        "did"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "O'tmishdagi qobiliyat ('when he was nine') uchun 'could' ishlatiladi."
+    },
+    {
+      "id": "g_hw5_110",
+      "topicId": 19,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "His parents ___ play professionally, but they loved classical music.",
+      "options": [
+        "can't",
+        "couldn't",
+        "weren't",
+        "didn't"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "O'tmishda qila olmaslik -> 'couldn't + V1'."
+    },
+    {
+      "id": "g_hw5_111",
+      "topicId": 19,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "Where ___ you born, and where ___ your parents yesterday?",
+      "options": [
+        "were / were",
+        "was / were",
+        "were / was",
+        "did / were"
+      ],
+      "correctIndex": 0,
+      "explanationUz": "Ikkala holatda ham ('you' va 'your parents') 'were' ishlatiladi."
+    },
+    {
+      "id": "g_hw5_112",
+      "topicId": 19,
+      "book": 2,
+      "type": "multipleChoice",
+      "question": "Headway Elem U5 Polite requests: '___ you possibly open the window, please?'",
+      "options": [
+        "Could",
+        "Are",
+        "Do",
+        "Must"
+      ],
+      "correctIndex": 0,
+      "explanationUz": "'Could you...?' eng muloyim iltimos shaklidir."
+    },
+    {
+      "id": "g_hw5_113",
+      "topicId": 19,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "Which preposition completes: 'She is brilliant ___ playing the violin.'",
+      "options": [
+        "in",
+        "on",
+        "at",
+        "for"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "'good at / brilliant at + V-ing' barqaror birikmasi."
+    },
+    {
+      "id": "g_hw5_114",
+      "topicId": 19,
+      "book": 2,
+      "type": "spotTheError",
+      "question": "Xatoni toping: 'Could you to help me carry this box?'",
+      "options": [
+        "Could",
+        "you",
+        "to help",
+        "this box"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "'Could' modal fe'lidan keyin 'to' ishlatilmaydi: 'Could you help...?'"
+    },
+    {
+      "id": "g_hw5_115",
+      "topicId": 20,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "The businessman ___ down to the harbour and met a fisherman.",
+      "options": [
+        "walk",
+        "walked",
+        "walks",
+        "was walk"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "O'tmishdagi ketma-ket harakat: 'walked ... and met'."
+    },
+    {
+      "id": "g_hw5_116",
+      "topicId": 20,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "The lecture was really ___, so all the students felt ___.",
+      "options": [
+        "boring / bored",
+        "bored / boring",
+        "bore / boring",
+        "boring / boring"
+      ],
+      "correctIndex": 0,
+      "explanationUz": "Narsa/hodisa sifatini -ing ('boring'), odamning tuyg'usini -ed ('bored') bildiradi."
+    },
+    {
+      "id": "g_hw5_117",
+      "topicId": 20,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "Sheku ___ the BBC Young Musician award in 2016.",
+      "options": [
+        "win",
+        "winned",
+        "won",
+        "wins"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "'Win' noto'g'ri fe'l: Past Simple shakli 'won'."
+    },
+    {
+      "id": "g_hw5_118",
+      "topicId": 20,
+      "book": 2,
+      "type": "multipleChoice",
+      "question": "20-iyul sanasi ingliz tilida qanday o'qiladi?",
+      "options": [
+        "twenty July",
+        "the twentieth of July",
+        "the twenty of July",
+        "July twentyth"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Sanalarda tartib son ishlatiladi: 'the twentieth of July'."
+    },
+    {
+      "id": "g_hw5_119",
+      "topicId": 20,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "How long did it ___ you to catch these fish?",
+      "options": [
+        "took",
+        "takes",
+        "take",
+        "taking"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "'Did' dan keyin asosiy fe'l V1 shaklida keladi: 'did it take'."
+    },
+    {
+      "id": "g_hw5_120",
+      "topicId": 20,
+      "book": 2,
+      "type": "spotTheError",
+      "question": "Xatoni toping: 'I am very interesting in learning English history.'",
+      "options": [
+        "I am",
+        "very",
+        "interesting",
+        "in learning"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "Odamning qiziqishi uchun -ed ishlatiladi: 'I am very interested in...'."
+    },
+    {
+      "id": "g_hw5_121",
+      "topicId": 21,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "Neil Armstrong stepped onto the Moon ___ 20 July 1969.",
+      "options": [
+        "in",
+        "at",
+        "on",
+        "by"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "Aniq sana (kun + oy) oldidan har doim 'on' ishlatiladi."
+    },
+    {
+      "id": "g_hw5_122",
+      "topicId": 21,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "Tim Berners-Lee invented the World Wide Web ___ 1989.",
+      "options": [
+        "on",
+        "at",
+        "in",
+        "to"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "Yil va oylar oldidan 'in' predlogi qo'yiladi ('in 1989', 'in March')."
+    },
+    {
+      "id": "g_hw5_123",
+      "topicId": 21,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "He ___ ask for money — he gave the Web to the world for free.",
+      "options": [
+        "wasn't",
+        "didn't",
+        "don't",
+        "not"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Past Simple inkori: 'didn't + V1' ('didn't ask')."
+    },
+    {
+      "id": "g_hw5_124",
+      "topicId": 21,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "Please drive ___! The road is wet and icy.",
+      "options": [
+        "careful",
+        "carefully",
+        "care",
+        "careless"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Fe'lni ('drive') tasvirlash uchun ravish (-ly) ishlatiladi: 'carefully'."
+    },
+    {
+      "id": "g_hw5_125",
+      "topicId": 21,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "The concert starts ___ 7.30 p.m. ___ Saturday night.",
+      "options": [
+        "at / on",
+        "in / on",
+        "on / at",
+        "at / in"
+      ],
+      "correctIndex": 0,
+      "explanationUz": "Aniq soat oldidan 'at', hafta kuni oldidan 'on' ishlatiladi."
+    },
+    {
+      "id": "g_hw5_126",
+      "topicId": 21,
+      "book": 2,
+      "type": "spotTheError",
+      "question": "Xatoni toping: 'When did Tim Berners-Lee invented the Web?'",
+      "options": [
+        "When",
+        "did",
+        "invented",
+        "the Web"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "'Did' ishtirok etgan so'roq gapda fe'l V1 ('invent') bo'lishi shart."
+    },
+    {
+      "id": "g_hw5_127",
+      "topicId": 22,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "How ___ money do you need for street food in Bangkok?",
+      "options": [
+        "many",
+        "much",
+        "a lot",
+        "few"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "'Money' sanalmaydigan ot, shuning uchun 'How much' ishlatiladi."
+    },
+    {
+      "id": "g_hw5_128",
+      "topicId": 22,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "How ___ tomatoes do we need for the salad?",
+      "options": [
+        "much",
+        "many",
+        "any",
+        "little"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "'Tomatoes' sanaladigan ko'plik ot -> 'How many'."
+    },
+    {
+      "id": "g_hw5_129",
+      "topicId": 22,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "We don't have ___ milk left in the fridge.",
+      "options": [
+        "some",
+        "many",
+        "any",
+        "a"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "Sanalmaydigan ot bilan inkor gapda 'any' ishlatiladi."
+    },
+    {
+      "id": "g_hw5_130",
+      "topicId": 22,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "___ you like spicy food in general? — Yes, I love it!",
+      "options": [
+        "Would",
+        "Do",
+        "Are",
+        "Have"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Umumiy yoqtirish haqida so'raganda 'Do you like...?' ishlatiladi."
+    },
+    {
+      "id": "g_hw5_131",
+      "topicId": 22,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "Can I have ___ advice about learning English, please?",
+      "options": [
+        "an",
+        "a",
+        "some",
+        "many"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "'Advice' ingliz tilida sanalmaydigan ot: 'some advice' (an advice EMAS!)."
+    },
+    {
+      "id": "g_hw5_132",
+      "topicId": 22,
+      "book": 2,
+      "type": "spotTheError",
+      "question": "Xatoni toping: 'There isn't many sugar in my green tea.'",
+      "options": [
+        "There isn't",
+        "many",
+        "sugar",
+        "in my green tea"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "'Sugar' sanalmaydigan ot: 'many' emas, 'much' ishlatiladi."
+    },
+    {
+      "id": "g_hw5_133",
+      "topicId": 23,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "Big cities are much ___ and more exciting than small villages.",
+      "options": [
+        "busy",
+        "busier",
+        "busiest",
+        "more busy"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "-y bilan tugagan qisqa sifat qiyosiy darajada -ier oladi: busy -> busier."
+    },
+    {
+      "id": "g_hw5_134",
+      "topicId": 23,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "City life is ___ than country life.",
+      "options": [
+        "expensiver",
+        "more expensive",
+        "most expensive",
+        "expensive"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Ko'p bo'g'inli sifat qiyosiy darajada 'more + sifat' oladi."
+    },
+    {
+      "id": "g_hw5_135",
+      "topicId": 23,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "Registan Square is one of ___ famous landmarks in Asia.",
+      "options": [
+        "more",
+        "the most",
+        "most",
+        "the more"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Orttirma darajada har doim 'the most + sifat' ishlatiladi."
+    },
+    {
+      "id": "g_hw5_136",
+      "topicId": 23,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "Public transport in Tokyo is ___ than in many other cities.",
+      "options": [
+        "gooder",
+        "more good",
+        "better",
+        "best"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "'Good' noto'g'ri sifat: qiyosiy darajasi 'better', orttirmasi 'the best'."
+    },
+    {
+      "id": "g_hw5_137",
+      "topicId": 23,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "Walk ___ the bridge and turn left at the museum.",
+      "options": [
+        "under",
+        "over",
+        "between",
+        "at"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Ko'prik ustidan yurib o'tish: 'walk over/across the bridge'."
+    },
+    {
+      "id": "g_hw5_138",
+      "topicId": 23,
+      "book": 2,
+      "type": "spotTheError",
+      "question": "Xatoni toping: 'This hotel is more cheaper than the one near the beach.'",
+      "options": [
+        "This hotel",
+        "more cheaper",
+        "than",
+        "near the beach"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Ikki marta qiyosiy daraja ishlatilmaydi: faqat 'cheaper' to'g'ri."
+    },
+    {
+      "id": "g_hw5_139",
+      "topicId": 24,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "___ backpack is this? — It's Maria's.",
+      "options": [
+        "Who's",
+        "Whose",
+        "Who",
+        "Which is"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Egalikni so'rash uchun 'Whose' (kimning) ishlatiladi; 'Who's' = Who is."
+    },
+    {
+      "id": "g_hw5_140",
+      "topicId": 24,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "___ playing the violin outside the station right now?",
+      "options": [
+        "Whose",
+        "Who's",
+        "Whom",
+        "Which"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "'Who is playing...?' qisqartmasi — 'Who's'."
+    },
+    {
+      "id": "g_hw5_141",
+      "topicId": 24,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "Usually he wears jeans, but today he ___ a smart grey suit.",
+      "options": [
+        "wears",
+        "is wearing",
+        "wore",
+        "wear"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Bugungi odatdan tashqari harakat -> Present Continuous 'is wearing'."
+    },
+    {
+      "id": "g_hw5_142",
+      "topicId": 24,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "Be quiet! The students ___ an important listening test.",
+      "options": [
+        "do",
+        "are doing",
+        "does",
+        "did"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "'Be quiet!' ayni damni ko'rsatadi -> 'are doing'."
+    },
+    {
+      "id": "g_hw5_143",
+      "topicId": 24,
+      "book": 2,
+      "type": "multipleChoice",
+      "question": "Qaysi fe'l odatda Present Continuous (-ing) da ISHLATILMAYDI?",
+      "options": [
+        "wear",
+        "study",
+        "know",
+        "run"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "'Know' holat fe'li (stative verb) bo'lgani uchun 'I am knowing' deyilmaydi."
+    },
+    {
+      "id": "g_hw5_144",
+      "topicId": 24,
+      "book": 2,
+      "type": "spotTheError",
+      "question": "Xatoni toping: 'Who's glasses are on the desk?'",
+      "options": [
+        "Who's",
+        "glasses",
+        "are",
+        "on the desk"
+      ],
+      "correctIndex": 0,
+      "explanationUz": "Kimning ko'zoynagi? -> 'Whose glasses' ('Who's' = Who is)."
+    },
+    {
+      "id": "g_hw5_145",
+      "topicId": 25,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "Samira is saving money ___ good hiking boots.",
+      "options": [
+        "buy",
+        "buying",
+        "to buy",
+        "for buy"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "Maqsad infinitivi (Infinitive of purpose): 'to + V1' ('to buy')."
+    },
+    {
+      "id": "g_hw5_146",
+      "topicId": 25,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "Look at those dark black clouds! It ___ rain soon.",
+      "options": [
+        "is going to",
+        "goes to",
+        "rained",
+        "is rain"
+      ],
+      "correctIndex": 0,
+      "explanationUz": "Aniq tashqi dalilga asoslangan bashorat uchun 'be going to' ishlatiladi."
+    },
+    {
+      "id": "g_hw5_147",
+      "topicId": 25,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "I went to the library ___ borrow a Headway workbook.",
+      "options": [
+        "for",
+        "to",
+        "that",
+        "because"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Nima maqsadda? -> 'to borrow' (maqsad infinitivi)."
+    },
+    {
+      "id": "g_hw5_148",
+      "topicId": 25,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "What's the weather ___ in the mountains today? — It's windy.",
+      "options": [
+        "look",
+        "is",
+        "like",
+        "do"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "Ob-havo so'rash iborasi: 'What's the weather like?'."
+    },
+    {
+      "id": "g_hw5_149",
+      "topicId": 25,
+      "book": 2,
+      "type": "multipleChoice",
+      "question": "Taklif bildirish (Headway Elem U11): 'It's sunny! ___ go to the park!'",
+      "options": [
+        "Let's",
+        "Shall we to",
+        "Why not to",
+        "How about to"
+      ],
+      "correctIndex": 0,
+      "explanationUz": "'Let's + V1' — 'Kelinglar, ... qilamiz!'."
+    },
+    {
+      "id": "g_hw5_150",
+      "topicId": 25,
+      "book": 2,
+      "type": "spotTheError",
+      "question": "Xatoni toping: 'She went to London for to study English.'",
+      "options": [
+        "She went",
+        "to London",
+        "for to study",
+        "English"
+      ],
+      "correctIndex": 2,
+      "explanationUz": "Maqsad uchun 'for to' emas, faqat 'to study' ishlatiladi."
+    },
+    {
+      "id": "g_hw5_151",
+      "topicId": 26,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "___ you ever slept under the stars in a desert?",
+      "options": [
+        "Did",
+        "Have",
+        "Has",
+        "Were"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Hayotiy tajriba ('ever') uchun Present Perfect: 'Have you ever + V3?'."
+    },
+    {
+      "id": "g_hw5_152",
+      "topicId": 26,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "Daniel has visited 22 countries, but he hasn't climbed Mount Fuji ___.",
+      "options": [
+        "just",
+        "already",
+        "ever",
+        "yet"
+      ],
+      "correctIndex": 3,
+      "explanationUz": "Inkor gap oxirida 'hali ... yo'q' ma'nosida 'yet' ishlatiladi."
+    },
+    {
+      "id": "g_hw5_153",
+      "topicId": 26,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "Laylo has ___ been to South America, so she wants to go there.",
+      "options": [
+        "ever",
+        "never",
+        "yet",
+        "already"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Darak shaklida 'hech qachon bo'lmagan' ma'nosi uchun 'never' ishlatiladi."
+    },
+    {
+      "id": "g_hw5_154",
+      "topicId": 26,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "Last week Laylo ___ her IELTS exam with a high score!",
+      "options": [
+        "has passed",
+        "passed",
+        "pass",
+        "have passed"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Aniq o'tgan vaqt ('Last week') bilan Present Perfect emas, Past Simple ('passed') keladi!"
+    },
+    {
+      "id": "g_hw5_155",
+      "topicId": 26,
+      "book": 2,
+      "type": "fillInBlank",
+      "question": "We ___ thousands of photos in Samarkand and Bukhara.",
+      "options": [
+        "made",
+        "took",
+        "did",
+        "had"
+      ],
+      "correctIndex": 1,
+      "explanationUz": "Headway Elem U12 collocation: 'take photos' (rasmga tushirmoq)."
+    },
+    {
+      "id": "g_hw5_156",
+      "topicId": 26,
+      "book": 2,
+      "type": "spotTheError",
+      "question": "Xatoni toping: 'Have you ever went to Japan?'",
+      "options": [
+        "Have",
+        "you",
+        "ever",
+        "went"
+      ],
+      "correctIndex": 3,
+      "explanationUz": "Present Perfect da V3 ishlatiladi: 'Have you ever been to Japan?'."
     }
   ]
 }

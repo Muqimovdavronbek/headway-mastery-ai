@@ -184,6 +184,8 @@ interface AppContextValue {
   }) => void;
   toggleTopicCompleted: (topicId: number) => void;
   saveTopicNote: (topicId: number, note: string) => void;
+  markReadingCompleted: (readingId: string, topicId: number) => void;
+  ratePortfolioItem: (itemId: string, rating: number) => void;
   setFreeExploreMode: (enabled: boolean) => void;
   setDarkMode: (dark: boolean) => void;
   setGeminiApiKey: (key: string) => void;
@@ -257,9 +259,26 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
   });
 
   const [vocab, setVocab] = useState<VocabCard[]>(() => {
-    const saved = storageService.loadVocab();
-    if (saved && saved.length > 0) return saved;
     const seeded = buildInitialVocabDeck();
+    const saved = storageService.loadVocab();
+    if (saved && saved.length > 0) {
+      // Auto-merge newly added Headway 5e seed cards without losing SM-2 progress
+      const existingIds = new Set(saved.map((c) => c.id));
+      const existingWordKeys = new Set(
+        saved.map((c) => `${c.word.toLowerCase()}__${c.book}`),
+      );
+      const additions = seeded.filter(
+        (c) =>
+          !existingIds.has(c.id) &&
+          !existingWordKeys.has(`${c.word.toLowerCase()}__${c.book}`),
+      );
+      if (additions.length > 0) {
+        const merged = [...saved, ...additions];
+        storageService.saveVocab(merged);
+        return merged;
+      }
+      return saved;
+    }
     storageService.saveVocab(seeded);
     return seeded;
   });
@@ -507,6 +526,45 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
             ...prev.topicProgress,
             [topicId]: { ...current, notes: note },
           },
+        };
+      });
+    },
+    [updateProgress],
+  );
+
+  const markReadingCompleted = useCallback(
+    (readingId: string, topicId: number) => {
+      updateProgress((prev) => {
+        const existing = prev.completedReadingIds ?? [];
+        const alreadyDone = existing.includes(readingId);
+        const completedReadingIds = alreadyDone
+          ? existing
+          : [...existing, readingId];
+        const currentTp = getTopicProgress(prev, topicId);
+        return {
+          ...prev,
+          totalXp: alreadyDone ? prev.totalXp : prev.totalXp + 30,
+          completedReadingIds,
+          topicProgress: {
+            ...prev.topicProgress,
+            [topicId]: { ...currentTp, vocabCleared: true },
+          },
+        };
+      }, true);
+    },
+    [updateProgress],
+  );
+
+  const ratePortfolioItem = useCallback(
+    (itemId: string, rating: number) => {
+      const clamped = Math.max(1, Math.min(4, rating));
+      updateProgress((prev) => {
+        const ratings = prev.portfolioRatings ?? {};
+        const isFirst = ratings[itemId] === undefined;
+        return {
+          ...prev,
+          totalXp: isFirst ? prev.totalXp + 5 : prev.totalXp,
+          portfolioRatings: { ...ratings, [itemId]: clamped },
         };
       });
     },
@@ -870,6 +928,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
     markPracticeCleared,
     toggleTopicCompleted,
     saveTopicNote,
+    markReadingCompleted,
+    ratePortfolioItem,
     setFreeExploreMode,
     setDarkMode,
     setGeminiApiKey,

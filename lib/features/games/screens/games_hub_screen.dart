@@ -3,6 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/book_playlists_modal.dart';
+import '../../../data/exercises_seed.dart';
+import '../../../data/reading_seed.dart';
 import '../../../providers/app_providers.dart';
 
 /// Games Hub tab ("O'yinlar") housing Sentence Builder, Grammar Drills,
@@ -155,7 +158,7 @@ class _GamesHubScreenState extends ConsumerState<GamesHubScreen> {
           _GameCard(
             title: "Gap Tuzish O'yini",
             subtitle:
-                'O‘zbekcha gapdan aralashtirilgan inglizcha so‘zlarni to‘g‘ri tartibda yig‘ing + TTS',
+                '${ExercisesSeed.allSentences.length}+ mashq: O‘zbekcha gapdan inglizcha so‘zlarni to‘g‘ri tartibda yig‘ing + TTS',
             badge: 'Sentence Builder',
             icon: Icons.extension_rounded,
             color: AppTheme.indigo,
@@ -165,11 +168,31 @@ class _GamesHubScreenState extends ConsumerState<GamesHubScreen> {
           _GameCard(
             title: 'Grammatika Mashqlari',
             subtitle:
-                'Bo‘sh joyni to‘ldirish, test va xatoni topish (74 mavzu qoidalari asosida)',
-            badge: 'Grammar Drills',
+                '${ExercisesSeed.allGrammarDrills.length}+ rasmiy Headway 5e Student\'s Book & Workbook testlari va xatoni topish',
+            badge: 'Grammar & Workbook',
             icon: Icons.fact_check_rounded,
             color: AppTheme.amber,
             onTap: () => context.push('/games/grammar-drills${_query()}'),
+          ),
+          const SizedBox(height: 10),
+          _GameCard(
+            title: 'O‘qish va Tushunish (${ReadingSeed.all.length} matn)',
+            subtitle:
+                'Beginner (21) va Elementary (12) rasmiy matnlari, Dyslexic qulay shrift, audio va 99 ta test',
+            badge: 'Headway 5e Reading',
+            icon: Icons.menu_book_rounded,
+            color: AppTheme.emerald,
+            onTap: () => context.push('/games/reading${_query()}'),
+          ),
+          const SizedBox(height: 10),
+          _GameCard(
+            title: 'Headway 5e Kutubxona va Portfel',
+            subtitle:
+                'PDF darsliklar, Workbook with Key, Audio CD, 28 Video, 950 Wordlist va CEFR Can-Do portfel',
+            badge: 'PDF • Audio • Portfolio',
+            icon: Icons.local_library_rounded,
+            color: AppTheme.sky,
+            onTap: () => showBookPlaylistsModal(context),
           ),
 
           const SizedBox(height: 20),

@@ -33,6 +33,8 @@ export const DEFAULT_USER_PROGRESS: UserProgressState = {
   },
   lastProactiveDate: '',
   celebratedMissionDay: 0,
+  completedReadingIds: [],
+  portfolioRatings: {},
 };
 
 function safeRead<T>(key: string, fallback: T): T {
@@ -65,6 +67,8 @@ export const storageService = {
       },
       topicProgress: loaded.topicProgress ?? {},
       activeDates: loaded.activeDates ?? [],
+      completedReadingIds: loaded.completedReadingIds ?? [],
+      portfolioRatings: loaded.portfolioRatings ?? {},
     };
   },
   saveProgress(state: UserProgressState): void {

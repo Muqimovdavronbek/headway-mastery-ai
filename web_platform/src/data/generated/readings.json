@@ -1,0 +1,2175 @@
+[
+  {
+    "id": "r_b1_u2_1",
+    "book": 1,
+    "unit": 2,
+    "topicId": 2,
+    "pageRef": "Beginner SB p.20",
+    "titleEn": "A holiday in New York",
+    "titleUz": "Nyu-Yorkdagi ta'til",
+    "categoryUz": "O'qish matni",
+    "textEn": "This is a photo of Claude and Holly Duval from Montreal in Canada. They are on holiday in New York City. Holly is from Canada and Claude is from France. They are married. Holly is an architect. Her office is in the centre of Montreal. Claude is a doctor. His hospital is in the centre of Montreal, too.\n\nClaude: Oh no! Look at the weather!\nHolly: Ugh! It's awful.\n\nHolly: Mmm. Look at my hamburger! It looks great!\nClaude: My pizza is really good, too!\n\nClaude: Wow! This building is fantastic!\nHolly: Yes, you're right. It's amazing. The Freedom Tower is my favourite building in New York now.\n\nClaude: Wow! Look at the view!\nHolly: It's beautiful.",
+    "summaryUz": "Kanadalik Holli (me'mor) va fransiyalik Klod (shifokor) Monrealda yashaydilar va hozir Nyu-York shahrida ta'tilda dam olishmoqda.",
+    "keyWords": [
+      {
+        "en": "on holiday",
+        "uz": "ta'tilda"
+      },
+      {
+        "en": "architect",
+        "uz": "me'mor"
+      },
+      {
+        "en": "married",
+        "uz": "oilali / turmush qurgan"
+      },
+      {
+        "en": "awful",
+        "uz": "juda yomon, dahshatli"
+      },
+      {
+        "en": "view",
+        "uz": "manzara"
+      }
+    ],
+    "questions": [
+      {
+        "question": "Where is Claude from?",
+        "options": [
+          "Canada",
+          "France",
+          "The USA",
+          "England"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "Matnda 'Holly is from Canada and Claude is from France' deyilgan."
+      },
+      {
+        "question": "What is Holly's job?",
+        "options": [
+          "A doctor",
+          "A teacher",
+          "An architect",
+          "A nurse"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "Matnda 'Holly is an architect' deb yozilgan."
+      },
+      {
+        "question": "Where are Claude and Holly on holiday?",
+        "options": [
+          "In Montreal",
+          "In Paris",
+          "In New York City",
+          "In London"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "Ular Monrealdan, lekin hozir Nyu-York shahrida ta'tilda ('They are on holiday in New York City')."
+      }
+    ]
+  },
+  {
+    "id": "r_b1_u3_1",
+    "book": 1,
+    "unit": 3,
+    "topicId": 3,
+    "pageRef": "Beginner SB p.26",
+    "titleEn": "An interview with Scottish Rovers",
+    "titleUz": "Scottish Rovers jamoasi bilan intervyu",
+    "categoryUz": "Suhbat / Intervyu",
+    "textEn": "Interviewer: Good afternoon. Is this your five-a-side football team?\nGillian: Yes, it is.\nInterviewer: So, are you the Scottish Rovers?\nAll: Yes, we are!\nInterviewer: Nice to meet you all. And are you the captain, Shona Robertson?\nGillian: No, I'm not. I'm Gillian Robertson. This is Shona. She's my sister.\nInterviewer: Ahh, sorry. Hi, Shona. So you're the captain?\nShona: Yes, I am. Hi!\nInterviewer: And you're a nurse, right?\nShona: No. I'm not a nurse, I'm a teacher.\nInterviewer: Oh, OK. Sorry. And where are you and your sister from?\nShona & Gillian: We're from Glasgow.\nInterviewer: I see. Are you both teachers?\nShona: No, we aren't. Gillian's a student doctor.\nGillian: That's right.\nInterviewer: And the other girls? Are they all students?\nGillian: No, they aren't. Fiona and Kate are students, but Emma is a receptionist.\nInterviewer: I see. Interesting. OK, Shona, you're the captain so, are you the best footballer in the team?\nShona: No, I'm not. We're all really good footballers.\nInterviewer: I'm sure you are. Well, lovely to meet you all. Good luck in the final in Paris.",
+    "summaryUz": "Jurnalist Shotlandiyaning Glazgo shahridan kelgan Scottish Rovers mini-futbol jamoasi sardori Shona va uning singlisi Gillian bilan suhbatlashadi.",
+    "keyWords": [
+      {
+        "en": "captain",
+        "uz": "sardor, kapitan"
+      },
+      {
+        "en": "team",
+        "uz": "jamoa"
+      },
+      {
+        "en": "receptionist",
+        "uz": "qabulxona xodimi"
+      },
+      {
+        "en": "Good luck!",
+        "uz": "Omad!"
+      },
+      {
+        "en": "both",
+        "uz": "ikkalasi ham"
+      }
+    ],
+    "questions": [
+      {
+        "question": "Who is the captain of Scottish Rovers?",
+        "options": [
+          "Gillian",
+          "Shona",
+          "Fiona",
+          "Emma"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "Suhbatda Shona: 'So you're the captain?' — 'Yes, I am.' deb tasdiqlaydi."
+      },
+      {
+        "question": "What is Shona's job?",
+        "options": [
+          "A nurse",
+          "A student doctor",
+          "A teacher",
+          "A receptionist"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "Shona: 'No. I'm not a nurse, I'm a teacher' deb javob beradi."
+      },
+      {
+        "question": "Are all the other girls students?",
+        "options": [
+          "Yes, they are",
+          "No, Emma is a receptionist",
+          "No, they are nurses",
+          "No, they are teachers"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "Fiona va Kate talaba, ammo Emma qabulxona xodimi ('Emma is a receptionist')."
+      }
+    ]
+  },
+  {
+    "id": "r_b1_u3_2",
+    "book": 1,
+    "unit": 3,
+    "topicId": 3,
+    "pageRef": "Beginner SB p.28",
+    "titleEn": "Scottish Rovers in Paris",
+    "titleUz": "Scottish Rovers Parijda",
+    "categoryUz": "Yangilik maqolasi",
+    "textEn": "Scottish team in football final\n\nThe five-a-side football team, Scottish Rovers, are in the final in Paris. The team from Scotland are in the European final!\n\nThey are all from Glasgow. Two of the girls, Shona and Gillian Robertson, are sisters. Shona is the captain of the team.\n\n'We are so happy we're in Paris,' says Shona. 'Paris is beautiful and the Eiffel Tower is amazing!'\n\nThe final is tomorrow and the girls are very excited.\n'We're all fine,' says Gillian. 'We aren't nervous at all! It's great to be in the final and it's fantastic to be in Paris.'\n\nToday it's coffee time in a French cafe. Tomorrow they play Atletico Bilbao from Spain in the final!",
+    "summaryUz": "Scottish Rovers futbol jamoasi Yevropa finali uchun Parijga yetib keldi. Ertaga ular Ispaniyaning Atletico Bilbao jamoasiga qarshi maydonga tushishadi.",
+    "keyWords": [
+      {
+        "en": "final",
+        "uz": "final o'yini"
+      },
+      {
+        "en": "excited",
+        "uz": "hayajonlangan, quvongan"
+      },
+      {
+        "en": "nervous",
+        "uz": "asabiy, xavotirlangan"
+      },
+      {
+        "en": "amazing",
+        "uz": "hayratlanarli"
+      }
+    ],
+    "questions": [
+      {
+        "question": "Where is the European final?",
+        "options": [
+          "In Glasgow",
+          "In Bilbao",
+          "In Paris",
+          "In London"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "Matnda 'The five-a-side football team, Scottish Rovers, are in the final in Paris' deyilgan."
+      },
+      {
+        "question": "Are the girls nervous about the final?",
+        "options": [
+          "Yes, very nervous",
+          "No, they aren't nervous at all",
+          "Only Shona is nervous",
+          "Only Gillian is nervous"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "Gillian 'We aren't nervous at all!' deydi."
+      },
+      {
+        "question": "Which team do they play tomorrow?",
+        "options": [
+          "Paris FC",
+          "Glasgow Rangers",
+          "Atletico Bilbao from Spain",
+          "Real Madrid"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "Oxirgi gapda 'Tomorrow they play Atletico Bilbao from Spain in the final!' deb yozilgan."
+      }
+    ]
+  },
+  {
+    "id": "r_b1_u4_1",
+    "book": 1,
+    "unit": 4,
+    "topicId": 4,
+    "pageRef": "Beginner SB p.32",
+    "titleEn": "Ian McCaul and his family",
+    "titleUz": "Ian MakKol va uning oilasi",
+    "categoryUz": "O'qish matni",
+    "textEn": "This is Ian McCaul. He's married and this is his family. Their house is in Belfast, in Northern Ireland. He's a head teacher. Ian's school is in the centre of town.\n\nJenny is Ian's wife. She's a nurse. Her hospital is in the centre of town, too.\n\nOur children are Michael and Becky. Michael is 18, he's at university in Belfast. Becky is 14 - she's at St Dominic's High School. We're all very happy in Belfast.",
+    "summaryUz": "Shimoliy Irlandiyaning Belfast shahrida yashovchi maktab direktori Ian, hamshira rafiqasi Jenni hamda farzandlari Maykl va Beki haqida hikoya.",
+    "keyWords": [
+      {
+        "en": "head teacher",
+        "uz": "maktab direktori"
+      },
+      {
+        "en": "wife",
+        "uz": "xotin, rafiqa"
+      },
+      {
+        "en": "children",
+        "uz": "bolalar, farzandlar"
+      },
+      {
+        "en": "centre of town",
+        "uz": "shahar markazi"
+      }
+    ],
+    "questions": [
+      {
+        "question": "Where is Ian's family house?",
+        "options": [
+          "In Dublin",
+          "In Belfast",
+          "In London",
+          "In Glasgow"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "Matnda 'Their house is in Belfast, in Northern Ireland' deyilgan."
+      },
+      {
+        "question": "What is Jenny's job?",
+        "options": [
+          "Head teacher",
+          "Doctor",
+          "Nurse",
+          "Student"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "Matnda 'Jenny is Ian's wife. She's a nurse' deb berilgan."
+      },
+      {
+        "question": "How old is Michael?",
+        "options": [
+          "14",
+          "16",
+          "18",
+          "20"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "'Michael is 18, he's at university in Belfast.'"
+      }
+    ]
+  },
+  {
+    "id": "r_b1_u4_2",
+    "book": 1,
+    "unit": 4,
+    "topicId": 4,
+    "pageRef": "Beginner SB p.35",
+    "titleEn": "Football star, David Beckham, and his family",
+    "titleUz": "Futbol yulduzi Devid Bekxem va uning oilasi",
+    "categoryUz": "O'qish matni",
+    "textEn": "The Beckhams are a very famous family. David Beckham is a world famous footballer and his wife, Victoria, has a fashion business. They have four children: three sons - Brooklyn, Romeo and Cruz, and a daughter, Harper.\n\nBoth football and fashion are important for the family - all the children love football, even little Harper. Victoria's sister, Louise, has a fashion boutique and Brooklyn works there on Saturdays. Romeo is a fashion model for Burberry.\n\nThey're a rich family - they have four houses: in London, California, Dubai and the South of France, but they are a 'normal' family, too - they like family time at home. The parents work hard - they have a charity for young people, The Victoria and David Beckham Charitable Trust, and David works for UNICEF.",
+    "summaryUz": "Mashhur futbolchi Devid Bekxem va uning dizayner rafiqasi Viktoriya, ularning 4 farzandi, moda biznesi hamda xayriya faoliyati haqida.",
+    "keyWords": [
+      {
+        "en": "fashion business",
+        "uz": "moda biznesi"
+      },
+      {
+        "en": "daughter",
+        "uz": "qiz farzand"
+      },
+      {
+        "en": "charity",
+        "uz": "xayriya tashkiloti"
+      },
+      {
+        "en": "boutique",
+        "uz": "butik, moda do'koni"
+      }
+    ],
+    "questions": [
+      {
+        "question": "How many children do David and Victoria have?",
+        "options": [
+          "Two",
+          "Three",
+          "Four",
+          "Five"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "Ularning 4 nafar farzandi bor: uch o'g'il (Brooklyn, Romeo, Cruz) va bir qiz (Harper)."
+      },
+      {
+        "question": "Where does Brooklyn work on Saturdays?",
+        "options": [
+          "At UNICEF",
+          "In Victoria's sister's fashion boutique",
+          "At a football club",
+          "For Burberry"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "Matnda 'Victoria's sister, Louise, has a fashion boutique and Brooklyn works there on Saturdays' deyilgan."
+      },
+      {
+        "question": "Which international organization does David work for?",
+        "options": [
+          "UNESCO",
+          "WHO",
+          "UNICEF",
+          "FIFA"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "Oxirgi jumlada 'David works for UNICEF' deb ko'rsatilgan."
+      }
+    ]
+  },
+  {
+    "id": "r_b1_u4_3",
+    "book": 1,
+    "unit": 4,
+    "topicId": 4,
+    "pageRef": "Beginner SB p.37",
+    "titleEn": "My e-pal Melisa",
+    "titleUz": "Mening internetdagi do'stim Melisa",
+    "categoryUz": "O'qish va yozish",
+    "textEn": "My e-pal's name is Melisa - Lisa for short, and she's from Turkey. She's very funny and I like her emails; they're always very interesting. Lisa is 22 and she's a receptionist at the Hotel Amira in Istanbul. She loves her job. She likes meeting interesting people from around the world.\n\nShe has a great boyfriend from Cyprus. He has a job at the hotel, too. His name is Mehmet and he's a waiter in the hotel bar.\n\nLisa is from Adana in the south of Turkey. Her parents have a house near the city centre. Her father is Turkish and he works at one of Adana's airports. Her mother is English and is a businesswoman.\n\nShe has two brothers. Their names are Arif and Basir. Arif is 17 and Basir is 14. They're both still at school.\n\nLisa has a lot of interests, but her favourite hobby is dancing. She loves traditional Turkish dancing and dances in a lot of competitions. She also likes tennis. She and her brother, Arif, are big fans of Marsel Ilhan.\n\nI learn a lot about Turkey from Lisa and it's really interesting. We have fun emailing and texting.",
+    "summaryUz": "Turkiyalik 22 yoshli Melisa (Lisa) Istanbuldagi mehmonxonada ishlaydi, uning oilasi Adanada yashaydi va uning eng sevimli mashg'uloti — raqs.",
+    "keyWords": [
+      {
+        "en": "e-pal",
+        "uz": "internetdagi do'st"
+      },
+      {
+        "en": "waiter",
+        "uz": "ofitsiant"
+      },
+      {
+        "en": "businesswoman",
+        "uz": "tadbirkor ayol"
+      },
+      {
+        "en": "competition",
+        "uz": "musobaqa"
+      }
+    ],
+    "questions": [
+      {
+        "question": "Where does Lisa work?",
+        "options": [
+          "At Adana airport",
+          "At the Hotel Amira in Istanbul",
+          "In Cyprus",
+          "At a school"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "Matnda 'she's a receptionist at the Hotel Amira in Istanbul' deyilgan."
+      },
+      {
+        "question": "What nationality is Lisa's mother?",
+        "options": [
+          "Turkish",
+          "Cypriot",
+          "English",
+          "French"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "'Her father is Turkish ... Her mother is English and is a businesswoman.'"
+      },
+      {
+        "question": "What is Lisa's favourite hobby?",
+        "options": [
+          "Tennis",
+          "Emailing",
+          "Dancing",
+          "Swimming"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "Matnda 'her favourite hobby is dancing' deb aniq yozilgan."
+      }
+    ]
+  },
+  {
+    "id": "r_b1_u5_1",
+    "book": 1,
+    "unit": 5,
+    "topicId": 5,
+    "pageRef": "Beginner SB p.44",
+    "titleEn": "Alek Brosko from Warsaw",
+    "titleUz": "Varshavalik Alek Brosko",
+    "categoryUz": "O'qish matni",
+    "textEn": "Hi! My name's Alek Brosko. I come from Warsaw in Poland, but now I live and work in Bristol. I live with my wife, Bella and my six-year-old son, Danek. We have an apartment near the centre. I have my own car wash business, but I'm also a ballroom dancer - my wife is, too. We both love ballroom dancing!\n\nI'm Polish and my wife is Italian, so in our home we speak three languages: Polish, Italian and English. We usually speak English because I don't speak Italian very well! We eat a lot of Italian food and I like French wine and... I love an English cup of tea. I don't like beer, but all my English friends love it!\n\nI don't like sports very much, but I love football - Danek and I are big Bristol Rovers fans. I want to be a famous dancer one day, with my wife, of course!",
+    "summaryUz": "Polshalik Alek oilasi bilan Angliyaning Bristol shahrida yashaydi. Ular uyda uch tilda gaplashishadi va bal raqsini juda yaxshi ko'rishadi.",
+    "keyWords": [
+      {
+        "en": "apartment",
+        "uz": "kvartira"
+      },
+      {
+        "en": "ballroom dancer",
+        "uz": "bal raqqosi"
+      },
+      {
+        "en": "languages",
+        "uz": "tillar"
+      },
+      {
+        "en": "famous",
+        "uz": "mashhur"
+      }
+    ],
+    "questions": [
+      {
+        "question": "Where does Alek live and work now?",
+        "options": [
+          "In Warsaw",
+          "In Rome",
+          "In Bristol",
+          "In London"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "'I come from Warsaw in Poland, but now I live and work in Bristol.'"
+      },
+      {
+        "question": "Which language do they usually speak at home?",
+        "options": [
+          "Polish",
+          "Italian",
+          "English",
+          "French"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "Ular odatda inglizcha gaplashishadi, chunki Alek italyanchada yaxshi gapira olmaydi."
+      },
+      {
+        "question": "What does Alek want to be one day?",
+        "options": [
+          "A football player",
+          "A famous dancer",
+          "A chef",
+          "A teacher"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "Oxirgi jumlada 'I want to be a famous dancer one day, with my wife' deyilgan."
+      }
+    ]
+  },
+  {
+    "id": "r_b1_u6_1",
+    "book": 1,
+    "unit": 6,
+    "topicId": 6,
+    "pageRef": "Beginner SB p.56",
+    "titleEn": "Toby McMann - The London dog walker",
+    "titleUz": "Tobi MakMann — Londondagi it sayr qildiruvchi",
+    "categoryUz": "O'qish matni",
+    "textEn": "The London dog walker fills his day with lots of walks, fresh air and fun!\n\nToby McMann is 31 and he's a dog walker and a student of music. He shares a small flat in the centre of London with his sister, Anna.\n\nHe usually gets up at ten thirty in the morning. He has a big breakfast - tea, sausages, eggs and lots of toast - then he goes to work. He walks lots of dogs in the parks in London. He loves his job, it is fun!\n\nToby is a part-time student at the London College of Music. He starts classes at two fifteen in the afternoon.\n\nHe gets home at six o'clock in the evening and has a big dinner. He sometimes shares a Chinese takeaway with Anna when she gets home. He is always hungry in the evening because he never eats lunch.\n\nHe always plays his cello after dinner, but sometimes he meets his friends. He usually goes to bed very late, at one o'clock in the morning.",
+    "summaryUz": "31 yoshli Tobi Londonda itlarni sayr qildirib pul topadi va musiqa kollejida o'qiydi. Matnda uning kun tartibi Present Simple (he/she) orqali tasvirlanadi.",
+    "keyWords": [
+      {
+        "en": "share a flat",
+        "uz": "kvartirani bo'lishib yashamoq"
+      },
+      {
+        "en": "part-time student",
+        "uz": "sirtqi / yarim kunlik talaba"
+      },
+      {
+        "en": "takeaway",
+        "uz": "olib ketish uchun tayyor taom"
+      },
+      {
+        "en": "cello",
+        "uz": "violonchel (musiqa asbobi)"
+      }
+    ],
+    "questions": [
+      {
+        "question": "What time does Toby usually get up?",
+        "options": [
+          "At 6.00",
+          "At 8.30",
+          "At 10.30",
+          "At 2.15"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "'He usually gets up at ten thirty in the morning.'"
+      },
+      {
+        "question": "Why is Toby always hungry in the evening?",
+        "options": [
+          "Because he doesn't eat breakfast",
+          "Because he never eats lunch",
+          "Because he works at night",
+          "Because he doesn't like dinner"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'He is always hungry in the evening because he never eats lunch.'"
+      },
+      {
+        "question": "What musical instrument does Toby always play after dinner?",
+        "options": [
+          "The guitar",
+          "The piano",
+          "The violin",
+          "The cello"
+        ],
+        "correctIndex": 3,
+        "explanationUz": "'He always plays his cello after dinner.'"
+      }
+    ]
+  },
+  {
+    "id": "r_b1_u7_1",
+    "book": 1,
+    "unit": 7,
+    "topicId": 7,
+    "pageRef": "Beginner SB pp.62-63",
+    "titleEn": "The Chef's forum - Alfio Arcardi",
+    "titleUz": "Bosh oshpaz forumi — Alfio Arkardi",
+    "categoryUz": "Savol-javob forumi",
+    "textEn": "Alfio Arcardi, top chef and owner of the Michelin star restaurant, Buon Cibo in Rome, answers your questions.\n\n1. Khris from Stockholm: Your restaurant, Buon Cibo, is in the centre of Rome, but where do you live?\nAlfio: I live in Tivoli near Rome with my wife and son, Enzo. He's six. Tivoli is beautiful and quiet. I love it there. We have a house in the hills, it's our country home.\n\n2. Jane from Manchester: I know your wife works in the restaurant, too. What does she do there?\nAlfio: Maria is a pastry chef. She's my best chef and my best friend. I love her very much and I think she loves me! We're very happy.\n\n3. Sarah from Dublin: What olive oil do you use in your dishes?\nAlfio: Bramasole is my favourite olive oil. It's from Tuscany and it's perfect for cooking! Our friend, Pedro, delivers this amazing olive oil to us every month.\n\n4. Turan from Istanbul: Who are your favourite chefs?\nAlfio: Massimo Bottura, Locatelli, Giada De Laurentiis! I adore them all. But my favourite is Bottura. I really like him and his food.\n\n5. George from Bucharest: Why do you like cooking?\nAlfio: I like cooking because I love fresh food and we grow a lot of our food for the restaurant. My brother has a farm near us and we get a lot of fresh vegetables from him.\n\n6. Helen from Sydney: How many restaurants do you have?\nAlfio: I have two. One in Rome and one in London. My favourite city is New York. I want to open a Buon Cibo there one day.\n\n7. Ewan from Glasgow: When do you relax? What do you do in your free time?\nAlfio: Sunday is always our free day. It's our favourite day. We relax at our home in Tivoli. We walk our dogs and sometimes we visit my brother and his wife on their farm.",
+    "summaryUz": "Rimda Mishelen yulduzli restoran egasi bosh oshpaz Alfio Arkardi butun dunyodan kelgan Wh- savollarga (where, what, who, why, how many, when) javob beradi.",
+    "keyWords": [
+      {
+        "en": "owner",
+        "uz": "egasi"
+      },
+      {
+        "en": "pastry chef",
+        "uz": "qandolatchi oshpaz"
+      },
+      {
+        "en": "olive oil",
+        "uz": "zaytun moyi"
+      },
+      {
+        "en": "deliver",
+        "uz": "yetkazib bermoq"
+      },
+      {
+        "en": "fresh vegetables",
+        "uz": "yangi sabzavotlar"
+      }
+    ],
+    "questions": [
+      {
+        "question": "What does Alfio's wife Maria do in the restaurant?",
+        "options": [
+          "She is a waitress",
+          "She is a pastry chef",
+          "She is a manager",
+          "She is a farmer"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'Maria is a pastry chef. She's my best chef and my best friend.'"
+      },
+      {
+        "question": "How many restaurants does Alfio have right now?",
+        "options": [
+          "One",
+          "Two (in Rome and London)",
+          "Three",
+          "Four"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'I have two. One in Rome and one in London.'"
+      },
+      {
+        "question": "When is Alfio's free day?",
+        "options": [
+          "Monday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "correctIndex": 3,
+        "explanationUz": "'Sunday is always our free day. It's our favourite day.'"
+      }
+    ]
+  },
+  {
+    "id": "r_b1_u7_2",
+    "book": 1,
+    "unit": 7,
+    "topicId": 7,
+    "pageRef": "Beginner SB p.67",
+    "titleEn": "An email from Dubai",
+    "titleUz": "Dubaydan elektron xat",
+    "categoryUz": "Email / Xat",
+    "textEn": "Hi Dom,\n\nI'm on holiday in Dubai this month. Our hotel is fantastic - really new and comfortable, and really near the Burj Al Arab. I'm here with my best friend, Helen. She's really nice and funny.\n\nThe food is international and delicious. I like all the restaurants at the hotel, but the Indian restaurant is my favourite. It's wonderful!\n\nDubai is an interesting place - very modern. It's really hot - too hot to walk - we always travel by car. All the buildings are so big and tall. The Burj Khalifa has 163 floors! The view is amazing - you can see all the way to the sand of the desert. The shops are great, but very expensive.\n\nThere are no green parks, but there are lovely golden beaches, and we love swimming here.\n\nThis is a super holiday. It's great in Dubai!\nSee you soon.\n\nLove,\nLouise",
+    "summaryUz": "Luiza dugonasi Xelen bilan Dubaydagi ta'tilidan do'sti Domga email yozadi — Burj Xalifa, issiq ob-havo, taomlar va oltin plyajlar haqida.",
+    "keyWords": [
+      {
+        "en": "delicious",
+        "uz": "mazali"
+      },
+      {
+        "en": "modern",
+        "uz": "zamonaviy"
+      },
+      {
+        "en": "desert",
+        "uz": "sahro, cho'l"
+      },
+      {
+        "en": "expensive",
+        "uz": "qimmat"
+      },
+      {
+        "en": "golden beaches",
+        "uz": "oltin plyajlar"
+      }
+    ],
+    "questions": [
+      {
+        "question": "Which restaurant at the hotel is Louise's favourite?",
+        "options": [
+          "The Italian restaurant",
+          "The Indian restaurant",
+          "The Chinese restaurant",
+          "The Arabic restaurant"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'the Indian restaurant is my favourite. It's wonderful!'"
+      },
+      {
+        "question": "Why do they always travel by car in Dubai?",
+        "options": [
+          "Because cars are cheap",
+          "Because it's too hot to walk",
+          "Because there are no buses",
+          "Because the hotel is far"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'It's really hot - too hot to walk - we always travel by car.'"
+      },
+      {
+        "question": "How many floors does the Burj Khalifa have?",
+        "options": [
+          "63",
+          "103",
+          "163",
+          "263"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "Matnda 'The Burj Khalifa has 163 floors!' deb yozilgan."
+      }
+    ]
+  },
+  {
+    "id": "r_b1_u8_1",
+    "book": 1,
+    "unit": 8,
+    "topicId": 8,
+    "pageRef": "Beginner SB p.73",
+    "titleEn": "Two student flats",
+    "titleUz": "Ikki talabaning kvartirasi",
+    "categoryUz": "Ta'rif / O'qish",
+    "textEn": "A - Sophie's flat:\n'My flat isn't very big, but because my kitchen and living room are one room, it feels big. I love it! There's a blue sofa, and there are two old armchairs. There's a small kitchen table. I always have a bowl of fruit on it. There are four chairs round the table. I'm an artist, so there are a lot of my pictures on the walls. There are also lots of art books and magazines on the table and the floor! It's not very tidy, but I think it's great. It's my home.'\n\nB - Jack's flat:\n'I have a really cool flat. There's a great view of the park. My living room is big and comfortable. There are two new large black sofas and my favourite old armchair. There's a coffee table with a PlayStation on it, and there's a huge TV on the wall and there are a lot of posters of David Bowie - he's my hero! There's also a desk with a lamp on it - my living room is my study, too.'",
+    "summaryUz": "Sofi va Jek o'z kvartiralarini There is / There are va o'rin predloglari (on, round) yordamida tasvirlab berishadi.",
+    "keyWords": [
+      {
+        "en": "armchair",
+        "uz": "kreslo"
+      },
+      {
+        "en": "tidy",
+        "uz": "tartibli, ozoda"
+      },
+      {
+        "en": "huge",
+        "uz": "ulkan, juda katta"
+      },
+      {
+        "en": "study",
+        "uz": "ish/o'qish xonasi"
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why are there a lot of pictures on the walls in Sophie's flat?",
+        "options": [
+          "Because she collects posters",
+          "Because she is an artist",
+          "Because her friends gave them",
+          "Because it's a gallery"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'I'm an artist, so there are a lot of my pictures on the walls.'"
+      },
+      {
+        "question": "What is on Jack's coffee table?",
+        "options": [
+          "A bowl of fruit",
+          "Art books",
+          "A PlayStation",
+          "A lamp"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "'There's a coffee table with a PlayStation on it.'"
+      },
+      {
+        "question": "How many black sofas are there in Jack's living room?",
+        "options": [
+          "One",
+          "Two",
+          "Three",
+          "Four"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'There are two new large black sofas and my favourite old armchair.'"
+      }
+    ]
+  },
+  {
+    "id": "r_b1_u8_2",
+    "book": 1,
+    "unit": 8,
+    "topicId": 8,
+    "pageRef": "Beginner SB p.77",
+    "titleEn": "Cape Town, South Africa",
+    "titleUz": "Keyptaun, Janubiy Afrika",
+    "categoryUz": "Sayohat qo'llanmasi",
+    "textEn": "'Best place to visit in the world!' - The New York Times\n\nWhy? Wonderful views, fabulous beaches, friendly people and a cosmopolitan culture. It is the number one place to visit!\n\nWhere is it?\nCape Town is on the south-west coast of South Africa, below the famous and spectacular Table Mountain, named one of the Seven Wonders of Nature.\n\nWhen to go\nIt is always a good time to visit Cape Town. The weather is warm and sunny most of the year. The best time for a beach holiday is at Christmas!\n\nThings to do\nWalk up the amazing Table Mountain, sunbathe on the fabulous, sandy beaches and swim with the friendly penguins. Visit the excellent vineyards and drink some of the best wine in the world. Go shopping at the Victoria and Albert Waterfront - it's fantastic! For exciting nightlife, the city also has bars, clubs, cinemas and theatres. Cape Town is a lot of fun!\n\nFood and drink\nCape Town is a cosmopolitan city. There are Italian, Turkish, Japanese, Indian and French restaurants, and many more! It is by the sea, so there is a lot of delicious fresh seafood. Also, because of the lovely weather, there is a lot of fresh fruit and vegetables too.\n\nWhere to stay\nThere are cheap hotels near the airport, but for a really cheap holiday, stay at one of Cape Town's excellent campsites. For a five-star holiday, stay at one of the expensive but very comfortable hotels on the coast.",
+    "summaryUz": "Janubiy Afrikaning eng go'zal shahri — Keyptaun, Stol tog'i (Table Mountain), plyajlar, dengiz taomlari va turar joylar haqida sayohat maqolasi.",
+    "keyWords": [
+      {
+        "en": "coast",
+        "uz": "sohil, qirg'oq"
+      },
+      {
+        "en": "spectacular",
+        "uz": "hayratomuz, ko'rkam"
+      },
+      {
+        "en": "sunbathe",
+        "uz": "quyoshda toblanmoq"
+      },
+      {
+        "en": "seafood",
+        "uz": "dengiz mahsulotlari"
+      },
+      {
+        "en": "campsite",
+        "uz": "kemping, chodir maydoni"
+      }
+    ],
+    "questions": [
+      {
+        "question": "Which famous mountain is above Cape Town?",
+        "options": [
+          "Mount Everest",
+          "Table Mountain",
+          "Kilimanjaro",
+          "Alps"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'below the famous and spectacular Table Mountain, named one of the Seven Wonders of Nature.'"
+      },
+      {
+        "question": "When is the best time for a beach holiday in Cape Town?",
+        "options": [
+          "In July",
+          "At Christmas",
+          "In autumn",
+          "In May"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "Janubiy yarimsharda dekabr yoz bo'lgani uchun: 'The best time for a beach holiday is at Christmas!'"
+      },
+      {
+        "question": "Where can you stay for a really cheap holiday?",
+        "options": [
+          "In five-star hotels on the coast",
+          "At one of Cape Town's campsites",
+          "On Table Mountain",
+          "At the Waterfront"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'for a really cheap holiday, stay at one of Cape Town's excellent campsites.'"
+      }
+    ]
+  },
+  {
+    "id": "r_b1_u9_1",
+    "book": 1,
+    "unit": 9,
+    "topicId": 9,
+    "pageRef": "Beginner SB p.87",
+    "titleEn": "The Lottery Ticket",
+    "titleUz": "Lotereya chiptasi",
+    "categoryUz": "Hikoya (Past Simple)",
+    "textEn": "Oh no! What bad luck!!\n\nLast Saturday, Tina Green, a 56-year-old grandmother from Cambridge in England, went to her local newsagent's and bought a lottery ticket for £2. She was very excited because this week the jackpot was £35 million! Every Saturday Tina plays the same numbers, and she always puts her ticket in her bag. But this Saturday she had her small grandson, Billy, with her. 'He was a little monkey!', said Tina. 'He ran round the shop and made a lot of noise.' She was so busy with him that she put the ticket in the back pocket of her jeans.\n\nThe lottery is on TV every Saturday evening, and Tina loves watching it. 'It's really exciting. I love listening for my numbers - they're my lucky numbers, well... they were my lucky numbers!'\n\nLast Saturday, Tina made a cup of tea and sat on the sofa to watch the lottery. One by one, she saw her numbers on the TV. She was amazed - all the numbers were on her ticket. She was very excited, and she went to find the ticket in her bag, but the ticket wasn't there. It was in her jeans' pocket, and her jeans were in the washing machine. Her jeans were clean and so was the ticket! There were no numbers on it. No numbers - no £35 million!",
+    "summaryUz": "Kembrijlik 56 yoshli Tina 35 million funt yutgan lotereya chiptasini jinsi shimining cho'ntagida unutib, kir yuvish mashinasida yuvib yuboradi.",
+    "keyWords": [
+      {
+        "en": "bad luck",
+        "uz": "omadsizlik"
+      },
+      {
+        "en": "grandson",
+        "uz": "o'g'il nabira"
+      },
+      {
+        "en": "pocket",
+        "uz": "cho'ntak"
+      },
+      {
+        "en": "amazed",
+        "uz": "hayratda qolgan"
+      },
+      {
+        "en": "washing machine",
+        "uz": "kir yuvish mashinasi"
+      }
+    ],
+    "questions": [
+      {
+        "question": "How much was the lottery jackpot?",
+        "options": [
+          "£2 million",
+          "£56 million",
+          "£35 million",
+          "£15 million"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "'She was very excited because this week the jackpot was £35 million!'"
+      },
+      {
+        "question": "Where did Tina put the ticket this Saturday?",
+        "options": [
+          "In her bag",
+          "In the back pocket of her jeans",
+          "On the sofa",
+          "In Billy's pocket"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "Nabirasi bilan band bo'lib, chiptani jinsining orqa cho'ntagiga solgan edi."
+      },
+      {
+        "question": "Why didn't Tina get the £35 million?",
+        "options": [
+          "She lost the ticket in the shop",
+          "Her jeans were washed and the numbers disappeared",
+          "She forgot to buy it",
+          "She chose the wrong numbers"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "Chipta kir yuvish mashinasida yuvilib ketib, raqamlari o'chib ketdi."
+      }
+    ]
+  },
+  {
+    "id": "r_b1_u10_1",
+    "book": 1,
+    "unit": 10,
+    "topicId": 10,
+    "pageRef": "Beginner SB p.93",
+    "titleEn": "Monday morning",
+    "titleUz": "Dushanba tongi",
+    "categoryUz": "Suhbat (Past Simple)",
+    "textEn": "It is Monday morning. Kristin and Dave are at work.\n\nKristin: Morning, Dave. Did you have a good weekend?\nDave: Yes, I did, thanks.\nKristin: So, what did you do yesterday?\nDave: Well, I got up really early, and I played golf with some friends.\nKristin: You got up early on Sunday! Are you crazy!\nDave: Yes, I know, but it was such a lovely day - I didn't want to stay in bed - and I love playing golf.\nKristin: Mmm, I love my bed, not golf! Where did you play?\nDave: At my local golf club. After we finished our game, we had lunch in the clubhouse. The food is really good there.\nKristin: Great! Did you go out in the evening?\nDave: No, I didn't go out - I was too tired. My sister visited me, and she cooked dinner for me. She's a great cook.\nKristin: Lucky you! What did you have?\nDave: Lasagne. It was delicious. What about you, Kristin? Did you have a good weekend?",
+    "summaryUz": "Dushanba kuni ishxonada Kristin va Deyv dam olish kunlarini qanday o'tkazgani haqida Past Simple savol-javoblarida suhbatlashadi.",
+    "keyWords": [
+      {
+        "en": "got up early",
+        "uz": "erta uyg'ondi"
+      },
+      {
+        "en": "local",
+        "uz": "mahalliy"
+      },
+      {
+        "en": "too tired",
+        "uz": "juda charchagan"
+      },
+      {
+        "en": "Lucky you!",
+        "uz": "Omadingiz bor ekan!"
+      }
+    ],
+    "questions": [
+      {
+        "question": "What did Dave do on Sunday morning?",
+        "options": [
+          "He stayed in bed",
+          "He played golf with friends",
+          "He cooked lasagne",
+          "He visited his sister"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'Well, I got up really early, and I played golf with some friends.'"
+      },
+      {
+        "question": "Did Dave go out on Sunday evening?",
+        "options": [
+          "Yes, he went to a club",
+          "Yes, he went to a restaurant",
+          "No, he didn't - he was too tired",
+          "No, it was raining"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "'No, I didn't go out - I was too tired.'"
+      },
+      {
+        "question": "Who cooked dinner for Dave?",
+        "options": [
+          "Dave himself",
+          "Kristin",
+          "His sister",
+          "His friends"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "'My sister visited me, and she cooked dinner for me.'"
+      }
+    ]
+  },
+  {
+    "id": "r_b1_u11_1",
+    "book": 1,
+    "unit": 11,
+    "topicId": 11,
+    "pageRef": "Beginner SB p.103",
+    "titleEn": "Of course I can!",
+    "titleUz": "Albatta qila olaman!",
+    "categoryUz": "Suhbat (can / can't)",
+    "textEn": "James: Lucy, you're really good at using the computer. I can't do that. Can you do lots of things on it?\nLucy: Of course I can, Grandad! I can play lots of games on it. My favourite game is Minecraft - you can build your own house. It's great!\nJames: Wow! Can you build a house for me?\nLucy: Of course I can. I can make a really big one for you with six bedrooms.\nJames: Six bedrooms - amazing! What other things can you do on your computer?\nLucy: Lots and lots. I can do my maths homework and write stories. Sometimes I send my stories to my friends, and I can chat to my friends, too.\nJames: Wow! That is clever. Now, your mum says you can speak a little French?\nLucy: Don't tell Mum, but I'm terrible at French. I can't speak it at all. But my friend Helen can speak French really well because her mum's French. They speak French at home all the time.\nJames: Well, you can learn from Helen. Can you speak any other languages?\nLucy: No, I can't. Can you speak French, Grandad?\nJames: No, I can't, but I can speak German. What other things can you do?\nLucy: I can cook! I can make delicious cakes! Dad makes great cakes, and sometimes I help him. Yesterday we made a really big chocolate cake!\nJames: Mmm! Can I have some?\nLucy: Of course you can.",
+    "summaryUz": "Bobosi Jeyms nabirasi Lyusi bilan kompyuter, Minecraft, chet tillari va pishiriqlar haqida can/can't yordamida suhbatlashadi.",
+    "keyWords": [
+      {
+        "en": "Of course I can",
+        "uz": "Albatta qila olaman"
+      },
+      {
+        "en": "build",
+        "uz": "qurmoq"
+      },
+      {
+        "en": "terrible at",
+        "uz": "biror narsada juda yomon bo'lmoq"
+      },
+      {
+        "en": "clever",
+        "uz": "aqlli, ziyrak"
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is Lucy's favourite computer game?",
+        "options": [
+          "Chess",
+          "Minecraft",
+          "PlayStation",
+          "Football"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'My favourite game is Minecraft - you can build your own house.'"
+      },
+      {
+        "question": "Can Lucy speak French well?",
+        "options": [
+          "Yes, fluently",
+          "Yes, a little",
+          "No, she can't speak it at all",
+          "Only with Helen"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "Lyusi: 'I'm terrible at French. I can't speak it at all.' deydi."
+      },
+      {
+        "question": "Which foreign language can Grandad James speak?",
+        "options": [
+          "French",
+          "Spanish",
+          "German",
+          "Italian"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "Jeyms: 'No, I can't, but I can speak German.' deb javob beradi."
+      }
+    ]
+  },
+  {
+    "id": "r_b1_u11_2",
+    "book": 1,
+    "unit": 11,
+    "topicId": 11,
+    "pageRef": "Beginner SB pp.106-107",
+    "titleEn": "What can't you do on your smartphone?",
+    "titleUz": "Smartfoningizda nimalarni qila olmaysiz?",
+    "categoryUz": "Texnologiya maqolasi",
+    "textEn": "What can't you do on your smartphone? Not much!\n\nThe history\nWas there ever a world with no smartphones? Well, yes, there was! IBM made the first smartphone in 1993. It was big and heavy. It also cost an amazing $899! The first Blackberry went on sale in 2002. Tens of millions of people used the Blackberry. It sent emails and 'surfed' the net. In 2007, Apple's first iPhone arrived in the shops and it was very popular. Today Samsung sells the most smartphones worldwide.\n\nNow more people in the world have mobile phones than have toilets, and we use our smartphones more than 110 times a day!\n\nHundreds of uses\nOf course, you can text friends, send emails and take photos and videos with your phone, but we use our phones for so much more. Our phones can open and lock our front doors, and a satnav app can give us directions when we're lost! There's an app that tells us how healthy we are and there's even an app that tells us how well we sleep. We can ask our phone what song is on the radio, we can play chess with a friend thousands of miles away and we can Skype our family when we're not at home. The smartphone is a really important part of our lives.",
+    "summaryUz": "Smartfonlar tarixi (1993 IBM, 2002 Blackberry, 2007 iPhone) hamda bugungi kunda smartfon yordamida bajarish mumkin bo'lgan yuzlab imkoniyatlar haqida.",
+    "keyWords": [
+      {
+        "en": "heavy",
+        "uz": "og'ir"
+      },
+      {
+        "en": "worldwide",
+        "uz": "butun dunyo bo'ylab"
+      },
+      {
+        "en": "satnav",
+        "uz": "sun'iy yo'ldosh navigatori"
+      },
+      {
+        "en": "directions",
+        "uz": "yo'nalishlar"
+      }
+    ],
+    "questions": [
+      {
+        "question": "Which company made the first smartphone in 1993?",
+        "options": [
+          "Apple",
+          "Samsung",
+          "IBM",
+          "Blackberry"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "'IBM made the first smartphone in 1993. It was big and heavy.'"
+      },
+      {
+        "question": "When did Apple's first iPhone arrive in shops?",
+        "options": [
+          "1993",
+          "2002",
+          "2007",
+          "2010"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "'In 2007, Apple's first iPhone arrived in the shops and it was very popular.'"
+      },
+      {
+        "question": "How many times a day do people use their smartphones?",
+        "options": [
+          "About 20 times",
+          "More than 110 times",
+          "50 times",
+          "10 times"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'we use our smartphones more than 110 times a day!'"
+      }
+    ]
+  },
+  {
+    "id": "r_b1_u12_1",
+    "book": 1,
+    "unit": 12,
+    "topicId": 12,
+    "pageRef": "Beginner SB pp.116-117",
+    "titleEn": "Food we like",
+    "titleUz": "Biz yoqtiradigan taomlar",
+    "categoryUz": "Madaniyat va o'qish",
+    "textEn": "Three people from different parts of the world describe what they eat every day.\n\n1. Scott Morgan (35, Bondi Beach, Australia - works at the University of Sydney):\nAustralians usually eat a big breakfast. We like sausages, bacon and eggs, and lots of Vegemite on toast! At 12.00 I have lunch. I usually just have a sandwich because I'm so busy. I'd like to eat in the university canteen more often. In the evening and at the weekend we have BBQs. My children love hamburgers and kebabs, and I do, too! My wife doesn't like red meat but she loves chicken and fish. Then we go for a walk on the beach. Perfect!\n\n2. Min-Jun Gang (26, Seoul, South Korea - works at Samsung Electronics):\nI get up early, at 6 o'clock, so I usually just drink a cup of tisane (herbal tea). I take the subway to work and eat an apple on the train. I always have an early lunch, usually around 11.30. I like kimbap - this is egg, ham or fish, and vegetables in rice and seaweed. Samsung has an excellent gym and I like going there after work. In the evening I visit my mother. She makes jjigae and kimchi - stew and cabbage with rice.\n\n3. Hanna Varga (42, Budapest, Hungary - receptionist in a hotel):\nFor Hungarian people, breakfast is a big meal. My family has bread, sausage, cheese and peppers or tomatoes. I like riding my bike to work. I don't have time for lunch. I have a snack at about 2.00, usually a cheese and salami sandwich and a strong cup of coffee. In the evening we have dinner at 8.00 - goulash or chicken paprikash and potatoes are our favourites.",
+    "summaryUz": "Avstraliya, Janubiy Koreya va Vengriyadan bo'lgan uch kishi o'zlarining kundalik nonushta, tushlik va kechki ovqat odatlari haqida so'zlab berishadi.",
+    "keyWords": [
+      {
+        "en": "canteen",
+        "uz": "oshxona (muassasa oshxonasi)"
+      },
+      {
+        "en": "herbal tea",
+        "uz": "o'tli choy"
+      },
+      {
+        "en": "seaweed",
+        "uz": "dengiz o'ti"
+      },
+      {
+        "en": "snack",
+        "uz": "yengil tamaddi"
+      }
+    ],
+    "questions": [
+      {
+        "question": "What does Scott's wife prefer instead of red meat?",
+        "options": [
+          "Hamburgers",
+          "Chicken and fish",
+          "Sausages",
+          "Sandwiches"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'My wife doesn't like red meat but she loves chicken and fish.'"
+      },
+      {
+        "question": "What is kimbap?",
+        "options": [
+          "Hungarian soup",
+          "Australian toast",
+          "Egg, ham or fish and vegetables in rice and seaweed",
+          "Herbal tea"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "Min-Jun kimbapni guruch va dengiz o'tiga o'ralgan tuxum, baliq va sabzavotlar deb ta'riflaydi."
+      },
+      {
+        "question": "Why does Hanna only have a snack at 2.00?",
+        "options": [
+          "She doesn't like lunch",
+          "She doesn't have time for lunch",
+          "She is on a diet",
+          "She eats at home"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'I don't have time for lunch. I have a snack at about 2.00.'"
+      }
+    ]
+  },
+  {
+    "id": "r_b1_u13_1",
+    "book": 1,
+    "unit": 13,
+    "topicId": 13,
+    "pageRef": "Beginner SB p.125",
+    "titleEn": "Carl on holiday",
+    "titleUz": "Karl ta'tilda",
+    "categoryUz": "Telefon suhbati (Present Continuous)",
+    "textEn": "Carl: Hello.\nBrian: Carl, it's Brian, sorry to call you about work.\nCarl: Oh, hi, Brian! That's OK.\nBrian: First things first, are you having a good time?\nCarl: Yes, we are. We're having a great time.\nBrian: Are you staying in a hotel?\nCarl: No, we're not. We're staying in a villa with a swimming pool near the beach.\nBrian: Wonderful. And your family? Are they enjoying it?\nCarl: Oh, yes. The kids are swimming in the pool right now. Can you hear them?\nBrian: I can. And are you and your wife relaxing?\nCarl: We are. We're sitting by the pool. Diane's sunbathing and I'm reading a lot - books and magazines, not reports! And it's great that I'm not wearing a suit and tie, just a T-shirt and shorts!\nBrian: You're lucky. It's raining again here. Now, I'm calling about work...\nCarl: OK, Brian, what's the problem?\nBrian: Well...",
+    "summaryUz": "Brayan ta'tilda dam olayotgan hamkasbi Karlga qo'ng'iroq qiladi. Suhbat davomida ayni paytdagi harakatlar (Present Continuous) qo'llaniladi.",
+    "keyWords": [
+      {
+        "en": "First things first",
+        "uz": "Avvalambor, eng muhimi"
+      },
+      {
+        "en": "villa",
+        "uz": "villa, dala hovli"
+      },
+      {
+        "en": "sunbathing",
+        "uz": "quyoshda toblanmoqda"
+      },
+      {
+        "en": "suit and tie",
+        "uz": "kostyum va galstuk"
+      }
+    ],
+    "questions": [
+      {
+        "question": "Where are Carl and his family staying?",
+        "options": [
+          "In a five-star hotel",
+          "In a villa with a swimming pool",
+          "At a campsite",
+          "At Brian's house"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'No, we're not. We're staying in a villa with a swimming pool near the beach.'"
+      },
+      {
+        "question": "What is Carl wearing right now?",
+        "options": [
+          "A suit and tie",
+          "A coat and boots",
+          "A T-shirt and shorts",
+          "A jacket"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "'I'm not wearing a suit and tie, just a T-shirt and shorts!'"
+      },
+      {
+        "question": "What is the weather like where Brian is?",
+        "options": [
+          "Sunny and hot",
+          "Snowing",
+          "Raining",
+          "Windy"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "Brayan: 'You're lucky. It's raining again here.' deydi."
+      }
+    ]
+  },
+  {
+    "id": "r_b1_u13_2",
+    "book": 1,
+    "unit": 13,
+    "topicId": 13,
+    "pageRef": "Beginner SB p.127",
+    "titleEn": "Today's different!",
+    "titleUz": "Bugun boshqacha!",
+    "categoryUz": "Present Simple vs Continuous",
+    "textEn": "Mark:\nOn Christmas Day we usually all go to my parents' house. We open our presents, then have a big lunch at about 2.00 in the afternoon. But this Christmas is different! Mark and his wife are in Australia. They're visiting friends. This morning they went to the beach, and now they're having a Christmas barbecue next to the swimming pool. It's hot and they're wearing T-shirts and shorts.\n\nIsabel:\nOn Saturday mornings I usually get up late and do the housework. Then I meet some friends in town for lunch, and go shopping in the afternoon. But this Saturday is different! This morning Isabel got up early because today is her wedding day. She's with all her family and friends in church and she's getting married. She's wearing a white dress, and her new husband is standing next to her.\n\nJia:\nI work in a busy office in the centre of Beijing. I usually hate Sunday evenings because that's when I get ready for my week at work. But this Sunday evening is different! Jia's getting ready to go on a business trip to London tomorrow. Now she is packing her bags. She's trying on a new suit. She's enjoying this Sunday evening because she's so excited about her trip.\n\nLeo:\nOn my birthday I sometimes go out with friends, or I go out to a restaurant with my family. My Mum usually makes me a birthday cake. But this birthday is different! It's Leo's eighteenth birthday, so now he's an adult. This morning he got a lot of presents. Now he's having a big party with all his friends. Leo's wearing a white T-shirt.",
+    "summaryUz": "To'rt kishi odatdagi hayoti (Present Simple) va bugungi o'zgacha kuni (Present Continuous) o'rtasidagi farqni so'zlab beradi.",
+    "keyWords": [
+      {
+        "en": "wedding day",
+        "uz": "to'y kuni"
+      },
+      {
+        "en": "business trip",
+        "uz": "ish safari"
+      },
+      {
+        "en": "packing bags",
+        "uz": "chamadon yig'moqda"
+      },
+      {
+        "en": "trying on",
+        "uz": "kiyib ko'rmoqda"
+      },
+      {
+        "en": "adult",
+        "uz": "voyaga yetgan kishi"
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why did Isabel get up early this Saturday?",
+        "options": [
+          "To do housework",
+          "To go shopping",
+          "Because it's her wedding day",
+          "To go to Australia"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "'This morning Isabel got up early because today is her wedding day.'"
+      },
+      {
+        "question": "Where is Jia going tomorrow?",
+        "options": [
+          "To Beijing",
+          "To London on a business trip",
+          "To Australia",
+          "To Paris"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'Jia's getting ready to go on a business trip to London tomorrow.'"
+      },
+      {
+        "question": "How old is Leo today?",
+        "options": [
+          "16",
+          "18",
+          "21",
+          "25"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'It's Leo's eighteenth birthday, so now he's an adult.'"
+      }
+    ]
+  },
+  {
+    "id": "r_b1_u14_1",
+    "book": 1,
+    "unit": 14,
+    "topicId": 14,
+    "pageRef": "Beginner SB pp.132-133",
+    "titleEn": "Seven countries in seven days",
+    "titleUz": "Yetti kunda yetti mamlakat",
+    "categoryUz": "Sayohat rejasi (going to)",
+    "textEn": "Day 1 - Saturday: Plymouth, England to Santander, Spain.\nOvernight ferry to Santander.\n\nDay 2 - Sunday: Santander to Madrid.\nTrain to Madrid. Check in to hotel. Bus tour of Madrid, visit to Royal Palace, Prado National Museum. Have tapas in the evening.\n\nDay 3 - Monday: Madrid to Lisbon, Portugal.\nEarly morning start. Train through Spain and into Portugal to Lisbon. Afternoon sightseeing. Evening boat cruise on River Tagus. Overnight in Lisbon.\n\nDay 4 - Tuesday: Lisbon to Faro.\nBy coach to Faro. Afternoon on the beach.\n\nDay 5 - Wednesday: Faro to Casablanca, Morocco.\nEarly morning start. Fly to Casablanca. Drive through the old town and stop at Hassan II Mosque. Have dinner in the Quartier Habous.\n\nDay 6 - Thursday: Casablanca to Algiers, Algeria.\nHave breakfast at one of Casablanca's famous cafes then fly to Algiers. Visit Notre Dame d'Afrique and walk through the Garden of Essai du Hamma.\n\nDay 7 - Friday: Algiers to Marseille, France.\nLate morning ferry across the Mediterranean Sea to Marseille, France.\n\nDay 8 - Saturday: Marseille to London to Auckland, New Zealand.\nWalk round the spice market and old port. Overnight Eurostar from Marseille to London. Flight back to New Zealand from London Heathrow.",
+    "summaryUz": "Angliya, Ispaniya, Portugaliya, Marokash, Jazoir, Fransiya va Yangi Zelandiyani qamrab olgan 7 kunlik ajoyib sayohat marshruti.",
+    "keyWords": [
+      {
+        "en": "overnight ferry",
+        "uz": "tungi parom"
+      },
+      {
+        "en": "sightseeing",
+        "uz": "diqqatga sazovor joylarni tomosha qilish"
+      },
+      {
+        "en": "coach",
+        "uz": "shaharlararo avtobus"
+      },
+      {
+        "en": "cruise",
+        "uz": "kema sayri"
+      }
+    ],
+    "questions": [
+      {
+        "question": "How do they travel from Plymouth to Santander?",
+        "options": [
+          "By plane",
+          "By overnight ferry",
+          "By train",
+          "By coach"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "1-kun: 'Overnight ferry to Santander.'"
+      },
+      {
+        "question": "Which famous mosque do they visit in Casablanca?",
+        "options": [
+          "Blue Mosque",
+          "Hassan II Mosque",
+          "Al-Aqsa",
+          "Grand Mosque"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "5-kun: 'Drive through the old town and stop at Hassan II Mosque.'"
+      },
+      {
+        "question": "How do they travel from Marseille to London?",
+        "options": [
+          "By ferry",
+          "By coach",
+          "By overnight Eurostar train",
+          "By car"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "'Overnight Eurostar from Marseille to London. Arrive at St Pancras Station.'"
+      }
+    ]
+  },
+  {
+    "id": "r_b1_u14_2",
+    "book": 1,
+    "unit": 14,
+    "topicId": 14,
+    "pageRef": "Beginner SB pp.136-137",
+    "titleEn": "My past, present and future",
+    "titleUz": "Mening o'tmishim, bugunim va kelajagim",
+    "categoryUz": "O'qish matni (Zamonlar takrori)",
+    "textEn": "Three people talk about their family, education, work and ambitions.\n\n1. Milena Dusek (Czech, 18, Prague):\nMilena lives in Prague with her mother and two sisters. She goes to an international school and is studying English, psychology and economics. Her father is a journalist and her mother works as a chef. Milena wants to work in banking. Next summer she's going to London for two months to study at a language school. She's going to stay with an English family and learn English for five hours a day.\n\n2. Georg Reinhardt (German architect, Berlin):\nGeorg was born in Frankfurt and studied architecture at the University of Munich, where he met his wife Karlotta. They moved to Berlin in 1995 and have three children. Next year he is moving to America to teach at the University of California in Berkeley for three years. His family is going with him. They're going to live on the university campus and his wife is going to teach German.\n\n3. Archie McCrae (Scottish doctor, Edinburgh):\nArchie was born in Glasgow. At school he met Fiona, and they studied medicine together at the University of Edinburgh. Archie and Fiona want to work in developing countries. Next week they're going to Zambia in Southern Africa for a year to work in St Francis' Hospital. They're going to train doctors and nurses in villages near the hospital. 'We're very excited, but a bit nervous. I hope we can help them.'",
+    "summaryUz": "Chexiyalik Milena, germaniyalik Georg va shotlandiyalik Archi o'z o'tmishi (Past Simple), buguni (Present) va kelajak rejalari (going to) haqida so'zlab berishadi.",
+    "keyWords": [
+      {
+        "en": "ambition",
+        "uz": "katta maqsad, orzu"
+      },
+      {
+        "en": "campus",
+        "uz": "universitet shaharchasi"
+      },
+      {
+        "en": "developing countries",
+        "uz": "rivojlanayotgan mamlakatlar"
+      },
+      {
+        "en": "train",
+        "uz": "o'qitmoq, tayyorlamoq"
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why is Milena going to London next summer?",
+        "options": [
+          "To work in a bank",
+          "To study at a language school for two months",
+          "To visit her father",
+          "To teach Czech"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'Next summer she's going to London for two months to study at a language school.'"
+      },
+      {
+        "question": "What is Georg's wife Karlotta going to do in California?",
+        "options": [
+          "Study architecture",
+          "Teach German",
+          "Work as a chef",
+          "Work in a hospital"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'His wife is going to teach German.'"
+      },
+      {
+        "question": "What are Archie and Fiona going to do in Zambia?",
+        "options": [
+          "Build schools",
+          "Train doctors and nurses in villages near St Francis' Hospital",
+          "Open a restaurant",
+          "Study medicine"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'They're going to train doctors and nurses in villages near the hospital.'"
+      }
+    ]
+  },
+  {
+    "id": "r_b2_u1_1",
+    "book": 2,
+    "unit": 1,
+    "topicId": 15,
+    "pageRef": "Elementary SB p.14",
+    "titleEn": "A student's blog - Maria in London",
+    "titleUz": "Talaba blogi — Mariya Londonda",
+    "categoryUz": "Elementary O'qish",
+    "textEn": "Hello everyone! My name is Maria and I'm an Italian student from Milan. Right now I'm in London for three months to improve my English. I live with a very kind English host family in North London. The parents, Peter and Sarah, have two children, James and Emily. Their house isn't very big, but it's warm and comfortable, and my bedroom has a lovely window overlooking the garden.\n\nMy English school is in the centre of London, near Oxford Street. The teachers are very friendly and my classmates come from all over the world: Japan, Brazil, Spain, Turkey, and Uzbekistan! In the afternoons we often visit famous museums or have coffee in small cafes. London is expensive and the weather is sometimes cold and rainy, but I really love living here!",
+    "summaryUz": "Milanlik talaba Mariya Londondagi ingliz tili kursi, mezbon oilasi va turli mamlakatlardan kelgan sinfdoshlari haqida blog yozadi.",
+    "keyWords": [
+      {
+        "en": "improve",
+        "uz": "yaxshilamoq"
+      },
+      {
+        "en": "host family",
+        "uz": "mezbon oila"
+      },
+      {
+        "en": "classmates",
+        "uz": "sinfdoshlar"
+      },
+      {
+        "en": "overlooking",
+        "uz": "qarab turgan (deraza)"
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why is Maria in London for three months?",
+        "options": [
+          "For a holiday",
+          "To improve her English",
+          "To work in a museum",
+          "To visit relatives"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "Matnda 'I'm in London for three months to improve my English' deyilgan."
+      },
+      {
+        "question": "Where is Maria's English school?",
+        "options": [
+          "In Milan",
+          "In North London",
+          "Near Oxford Street in the centre",
+          "In a garden"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "'My English school is in the centre of London, near Oxford Street.'"
+      },
+      {
+        "question": "How does Maria feel about living in London?",
+        "options": [
+          "She hates it",
+          "She loves it even though it's expensive",
+          "She wants to go home",
+          "She thinks it's boring"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'London is expensive and the weather is sometimes cold and rainy, but I really love living here!'"
+      }
+    ]
+  },
+  {
+    "id": "r_b2_u2_1",
+    "book": 2,
+    "unit": 2,
+    "topicId": 16,
+    "pageRef": "Elementary SB p.24",
+    "titleEn": "Worlds apart - Two different lifestyles",
+    "titleUz": "Ikki xil dunyo — Ikki xil hayot tarzi",
+    "categoryUz": "Elementary O'qish",
+    "textEn": "People around the world live in completely different ways. Consider the Yanomami people of the Amazon rainforest in Brazil and the Amish farmers of Pennsylvania in the USA.\n\nThe Yanomami live deep in the rainforest. They don't use electricity, cars, or smartphones. Every morning, men hunt or fish in the river while women grow bananas and cassava. The whole community lives together in a large circular house called a 'shabono' and shares everything.\n\nAmish farmers in the USA also choose a simple, traditional life. They travel by horse and buggy instead of driving cars, and they don't watch TV or use the internet at home. They wake up very early at 5.00 a.m., work hard on their farms, and spend their evenings talking with family and reading. Both communities value family, nature, and peace.",
+    "summaryUz": "Braziliyadagi Yanomami qabilasi va AQShdagi Amish fermerlarining oddiy, tabiatga yaqin hayot tarzi haqida taqqoslama matn.",
+    "keyWords": [
+      {
+        "en": "rainforest",
+        "uz": "tropik o'rmon"
+      },
+      {
+        "en": "community",
+        "uz": "jamoa, mahalla"
+      },
+      {
+        "en": "traditional",
+        "uz": "an'anaviy"
+      },
+      {
+        "en": "value",
+        "uz": "qadrlamoq"
+      }
+    ],
+    "questions": [
+      {
+        "question": "Where do the Yanomami people live?",
+        "options": [
+          "In Pennsylvania",
+          "In the Amazon rainforest in Brazil",
+          "In London",
+          "In South Africa"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'The Yanomami people of the Amazon rainforest in Brazil.'"
+      },
+      {
+        "question": "How do Amish farmers travel?",
+        "options": [
+          "By modern cars",
+          "By train",
+          "By horse and buggy",
+          "By bicycle"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "'They travel by horse and buggy instead of driving cars.'"
+      },
+      {
+        "question": "What do both communities value?",
+        "options": [
+          "Smartphones and TV",
+          "Big cities",
+          "Family, nature, and peace",
+          "Fast travel"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "Oxirgi jumlada 'Both communities value family, nature, and peace' deyilgan."
+      }
+    ]
+  },
+  {
+    "id": "r_b2_u3_1",
+    "book": 2,
+    "unit": 3,
+    "topicId": 17,
+    "pageRef": "Elementary SB p.34",
+    "titleEn": "Busy weekends - Work-life balance",
+    "titleUz": "Band dam olish kunlari — Ish va dam olish muvozanati",
+    "categoryUz": "Elementary O'qish",
+    "textEn": "Do you live to work, or do you work to live? Many successful professionals have very busy weekends, too!\n\nFrankie, a champion horse-racing jockey, often races on Saturdays in spring and summer. 'My weekends aren't relaxing at all during the racing season,' he explains. 'I get up at six, check my weight, and travel to racecourses across the country. On Sunday evenings I finally relax with my wife and children, and we cook Italian pasta together.'\n\nAlexandra, a pop singer and songwriter, also works on Friday and Saturday nights performing concerts. 'When everyone else is relaxing, I'm on stage! So my weekend is actually Monday and Tuesday. I sleep late, go cycling in the park, and turn off my phone so I can recharge my batteries.'",
+    "summaryUz": "Mashhur chavandoz Frenki va xonanda Aleksandra dam olish kunlarida qanday ishlashlari va bo'sh vaqtlarini qanday o'tkazishlari haqida.",
+    "keyWords": [
+      {
+        "en": "work-life balance",
+        "uz": "ish va shaxsiy hayot muvozanati"
+      },
+      {
+        "en": "perform",
+        "uz": "sahnada ijro etmoq"
+      },
+      {
+        "en": "recharge batteries",
+        "uz": "kuch-quvvatni tiklamoq"
+      },
+      {
+        "en": "cycling",
+        "uz": "velosiped uchish"
+      }
+    ],
+    "questions": [
+      {
+        "question": "When does Frankie usually relax with his family?",
+        "options": [
+          "Saturday mornings",
+          "Sunday evenings",
+          "Monday mornings",
+          "Friday nights"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'On Sunday evenings I finally relax with my wife and children.'"
+      },
+      {
+        "question": "Which days are Alexandra's 'weekend'?",
+        "options": [
+          "Saturday and Sunday",
+          "Friday and Saturday",
+          "Monday and Tuesday",
+          "Wednesday and Thursday"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "'So my weekend is actually Monday and Tuesday.'"
+      },
+      {
+        "question": "What does Alexandra do to recharge her batteries?",
+        "options": [
+          "Works more concerts",
+          "Sleeps late, goes cycling, and turns off her phone",
+          "Goes horse racing",
+          "Watches news"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "U kech uyg'onadi, bog'da velosiped haydaydi va telefonini o'chirib qo'yadi."
+      }
+    ]
+  },
+  {
+    "id": "r_b2_u4_1",
+    "book": 2,
+    "unit": 4,
+    "topicId": 18,
+    "pageRef": "Elementary SB p.44",
+    "titleEn": "Inside the Houses of Parliament",
+    "titleUz": "Britaniya Parlamenti binosi ichida",
+    "categoryUz": "Elementary O'qish",
+    "textEn": "The Palace of Westminster - known worldwide as the Houses of Parliament - is one of the most famous buildings in London, standing right beside the River Thames. At the north end of the building rises Elizabeth Tower, which holds the famous bell called Big Ben.\n\nInside this historic palace, there are more than 1,100 rooms, 100 staircases, and nearly five kilometres of corridors! There are two main chambers: the House of Commons, with its iconic green leather benches, and the House of Lords, which has red seats. There are also libraries, restaurants, a post office, and even a gym for the people who work there. Every year, over a million visitors come to admire the architecture and listen to debates.",
+    "summaryUz": "Londondagi Vestminster saroyi (Parlament binosi), Big Ben qo'ng'irog'i va uning 1100 dan ortiq xonalari haqida qiziqarli faktlar.",
+    "keyWords": [
+      {
+        "en": "staircase",
+        "uz": "zina"
+      },
+      {
+        "en": "corridor",
+        "uz": "yo'lak, koridor"
+      },
+      {
+        "en": "chamber",
+        "uz": "palata, katta zal"
+      },
+      {
+        "en": "debate",
+        "uz": "munozara, bahs"
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the official name of the tower that holds Big Ben?",
+        "options": [
+          "London Tower",
+          "Elizabeth Tower",
+          "Thames Tower",
+          "Westminster Bell"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'rises Elizabeth Tower, which holds the famous bell called Big Ben.'"
+      },
+      {
+        "question": "How many rooms are there inside the Houses of Parliament?",
+        "options": [
+          "About 100",
+          "More than 1,100",
+          "Exactly 500",
+          "Less than 200"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'there are more than 1,100 rooms, 100 staircases...'"
+      },
+      {
+        "question": "What colour are the benches in the House of Commons?",
+        "options": [
+          "Red",
+          "Blue",
+          "Green",
+          "Black"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "'the House of Commons, with its iconic green leather benches.'"
+      }
+    ]
+  },
+  {
+    "id": "r_b2_u5_1",
+    "book": 2,
+    "unit": 5,
+    "topicId": 19,
+    "pageRef": "Elementary SB p.54",
+    "titleEn": "A talented family - The Kanneh-Masons",
+    "titleUz": "Iqtidorli oila — Kanne-Meysonlar",
+    "categoryUz": "Elementary O'qish (can / could)",
+    "textEn": "Can you play a musical instrument? In Nottingham, England, the Kanneh-Mason family has seven children - and ALL seven of them are brilliant classical musicians! Their parents, Stuart and Kadiatu, couldn't play professionally, but they loved classical music and always encouraged their children to practise.\n\nSheku Kanneh-Mason could play the cello remarkably well when he was just nine years old. In 2016, at age 17, he won the BBC Young Musician of the Year award, and in 2018 he played at the Royal Wedding in front of millions of viewers worldwide! His brothers and sisters play the piano, violin, and cello. Every morning in their house starts with the sound of music, and they often perform concerts together as a family orchestra.",
+    "summaryUz": "Angliyaning Nottingem shahridagi yetti farzandi ham mohir klassik musiqachi bo'lgan mashhur Kanne-Meyson oilasi haqida.",
+    "keyWords": [
+      {
+        "en": "talented",
+        "uz": "iqtidorli"
+      },
+      {
+        "en": "encourage",
+        "uz": "ruhlantirmoq, qo'llab-quvvatlamoq"
+      },
+      {
+        "en": "award",
+        "uz": "mukofot"
+      },
+      {
+        "en": "orchestra",
+        "uz": "orkestr"
+      }
+    ],
+    "questions": [
+      {
+        "question": "How many children in the Kanneh-Mason family play classical music?",
+        "options": [
+          "Two",
+          "Five",
+          "All seven",
+          "Only Sheku"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "'the Kanneh-Mason family has seven children - and ALL seven of them are brilliant classical musicians!'"
+      },
+      {
+        "question": "What instrument could Sheku play well at age nine?",
+        "options": [
+          "The piano",
+          "The violin",
+          "The cello",
+          "The guitar"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "'Sheku Kanneh-Mason could play the cello remarkably well when he was just nine years old.'"
+      },
+      {
+        "question": "What major award did Sheku win in 2016?",
+        "options": [
+          "Grammy Award",
+          "BBC Young Musician of the Year",
+          "Nobel Prize",
+          "Oscar"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'In 2016, at age 17, he won the BBC Young Musician of the Year award.'"
+      }
+    ]
+  },
+  {
+    "id": "r_b2_u6_1",
+    "book": 2,
+    "unit": 6,
+    "topicId": 20,
+    "pageRef": "Elementary SB p.64",
+    "titleEn": "The meaning of life? The businessman and the fisherman",
+    "titleUz": "Hayot mazmuni: Tadbirkor va baliqchi",
+    "categoryUz": "Elementary O'qish (Past Simple)",
+    "textEn": "An American businessman was on holiday in a small fishing village in Mexico. One morning he walked down to the harbour and met a Mexican fisherman with a small boat full of fresh tuna. 'How long did it take you to catch these fish?' asked the businessman.\n'Only a couple of hours,' smiled the fisherman.\n'Why didn't you stay out longer and catch more?' the businessman asked.\n'I have enough for my family. In the afternoon I sleep, play with my children, and play guitar with my friends in the evening.'\n\nThe businessman offered advice: 'Work longer! Buy a bigger boat, then a whole fleet of boats, open your own factory, move to New York, and become a millionaire in twenty years!'\n'And what happens after that?' asked the fisherman.\n'Then you can retire to a quiet village, sleep late, play with your children, and play guitar with your friends every evening!'\nThe fisherman smiled warmly. 'Isn't that what I'm already doing right now?'",
+    "summaryUz": "Meksikalik baliqchi va amerikalik tadbirkor o'rtasidagi hayot mazmuni, baxt va vaqt qadri haqidagi mashhur hikmatli hikoya.",
+    "keyWords": [
+      {
+        "en": "harbour",
+        "uz": "bandargoh"
+      },
+      {
+        "en": "catch fish",
+        "uz": "baliq tutmoq"
+      },
+      {
+        "en": "fleet",
+        "uz": "kemalar floti"
+      },
+      {
+        "en": "retire",
+        "uz": "nafaqaga chiqmoq"
+      }
+    ],
+    "questions": [
+      {
+        "question": "How long did it take the fisherman to catch the tuna?",
+        "options": [
+          "All day",
+          "Only a couple of hours",
+          "Ten hours",
+          "Three days"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "Baliqchi: 'Only a couple of hours' deb javob berdi."
+      },
+      {
+        "question": "What did the businessman advise the fisherman to do?",
+        "options": [
+          "Work less",
+          "Work longer, buy bigger boats, and build a company",
+          "Move to London",
+          "Stop fishing"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "Tadbirkor ko'proq ishlab, katta kemalar va zavod ochib millioner bo'lishni maslahat berdi."
+      },
+      {
+        "question": "What is the main message of the story?",
+        "options": [
+          "Fishing is hard work",
+          "You don't need millions to enjoy a peaceful life with family",
+          "Everyone should move to New York",
+          "Boats are expensive"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "Baliqchi tadbirkor 20 yildan keyin orzu qilayotgan tinch hayotni hozirdanoq yashayotganini aytadi."
+      }
+    ]
+  },
+  {
+    "id": "r_b2_u7_1",
+    "book": 2,
+    "unit": 7,
+    "topicId": 21,
+    "pageRef": "Elementary SB p.74",
+    "titleEn": "Remember when... Moments that changed history",
+    "titleUz": "Esingizdami... Tarixni o'zgartirgan lahzalar",
+    "categoryUz": "Elementary O'qish (Past Simple)",
+    "textEn": "Many inventions that we use every single day started with one brave moment in history. On 20 July 1969, over 600 million people watched on television as Neil Armstrong stepped onto the Moon and said, 'That's one small step for a man, one giant leap for mankind.'\n\nTwenty years later, in March 1989, a British computer scientist named Tim Berners-Lee wrote a proposal at CERN in Switzerland. He invented the World Wide Web so scientists could share documents easily across the world. He didn't ask for money for his invention - he gave it to the world for free! Without that decision in 1989, we wouldn't have online classrooms, video calls, or instant access to knowledge today.",
+    "summaryUz": "1969-yilda Oyga ilk qadam qo'yilishi va 1989-yilda Tim Berners-Li tomonidan World Wide Web (Internet) ixtiro qilinishi haqida.",
+    "keyWords": [
+      {
+        "en": "giant leap",
+        "uz": "ulkan sakrash"
+      },
+      {
+        "en": "proposal",
+        "uz": "taklif, loyiha"
+      },
+      {
+        "en": "for free",
+        "uz": "bepul"
+      },
+      {
+        "en": "instant access",
+        "uz": "tezkor kirish imkoniyati"
+      }
+    ],
+    "questions": [
+      {
+        "question": "When did Neil Armstrong step onto the Moon?",
+        "options": [
+          "March 1989",
+          "20 July 1969",
+          "1 January 2000",
+          "20 June 1979"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'On 20 July 1969, over 600 million people watched... as Neil Armstrong stepped onto the Moon.'"
+      },
+      {
+        "question": "Who invented the World Wide Web in 1989?",
+        "options": [
+          "Neil Armstrong",
+          "Tim Berners-Lee",
+          "Steve Jobs",
+          "Bill Gates"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'a British computer scientist named Tim Berners-Lee... invented the World Wide Web.'"
+      },
+      {
+        "question": "Did Tim Berners-Lee sell the World Wide Web for millions?",
+        "options": [
+          "Yes, he did",
+          "No, he gave it to the world for free",
+          "Only to universities",
+          "Only in Britain"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'He didn't ask for money for his invention - he gave it to the world for free!'"
+      }
+    ]
+  },
+  {
+    "id": "r_b2_u8_1",
+    "book": 2,
+    "unit": 8,
+    "topicId": 22,
+    "pageRef": "Elementary SB p.84",
+    "titleEn": "Love it or hate it! Street food around the world",
+    "titleUz": "Yoqtirasizmi yoki yo'q? Dunyo ko'cha taomlari",
+    "categoryUz": "Elementary O'qish (Count/Uncount)",
+    "textEn": "Street food is one of the best and cheapest ways to discover a country's culture. In every corner of the world, you can find delicious snacks cooked right in front of you.\n\nIn Uzbekistan, the smell of fresh samsa baked in a clay tandoor oven fills the morning air, alongside hot bread (non) and fragrant plov served with fresh tomato and onion salad. In Mexico City, stalls sell freshly made tacos with a little lime juice, some coriander, and spicy salsa. In Bangkok, Thailand, visitors love pad thai noodles cooked with eggs, peanuts, and a lot of fresh herbs. How much money do you need for a fantastic street meal? Usually not much - just a few dollars for unforgettable flavours!",
+    "summaryUz": "O'zbekiston, Meksika va Tailand ko'cha taomlari haqida sanaladigan va sanalmaydigan otlar (some, a little, a lot of, how much) ishtirokidagi matn.",
+    "keyWords": [
+      {
+        "en": "fragrant",
+        "uz": "xushbo'y"
+      },
+      {
+        "en": "stall",
+        "uz": "ko'cha rastasi"
+      },
+      {
+        "en": "spicy",
+        "uz": "achchiq, ziravorli"
+      },
+      {
+        "en": "flavour",
+        "uz": "ta'm, maza"
+      }
+    ],
+    "questions": [
+      {
+        "question": "How is Uzbek samsa traditionally baked?",
+        "options": [
+          "In a microwave",
+          "In a clay tandoor oven",
+          "On a BBQ",
+          "In a frying pan"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'fresh samsa baked in a clay tandoor oven.'"
+      },
+      {
+        "question": "What are pad thai noodles cooked with in Bangkok?",
+        "options": [
+          "Cheese and butter",
+          "Eggs, peanuts, and fresh herbs",
+          "Potatoes and jam",
+          "Tomatoes and bread"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'pad thai noodles cooked with eggs, peanuts, and a lot of fresh herbs.'"
+      },
+      {
+        "question": "Is street food usually expensive?",
+        "options": [
+          "Yes, very expensive",
+          "No, usually just a few dollars",
+          "Only in Mexico",
+          "Only in Thailand"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'Usually not much - just a few dollars for unforgettable flavours!'"
+      }
+    ]
+  },
+  {
+    "id": "r_b2_u9_1",
+    "book": 2,
+    "unit": 9,
+    "topicId": 23,
+    "pageRef": "Elementary SB p.94",
+    "titleEn": "Life in the city vs Life in the country",
+    "titleUz": "Shahar hayoti va qishloq hayoti",
+    "categoryUz": "Elementary O'qish (Comparatives/Superlatives)",
+    "textEn": "Which is better: living in a bustling megacity or in a peaceful countryside village? Both have clear advantages.\n\nBig cities like Tokyo, London, and Tashkent are much busier and more exciting than small villages. They have better public transport, more job opportunities, modern universities, and the biggest museums and theatres. However, city life is also noisier, more polluted, and more expensive than country life.\n\nOn the other hand, the countryside is quieter, cleaner, and friendlier. Houses are usually bigger and cheaper, and you have fresh mountain air right outside your door. The biggest challenge in rural areas is transport - shops and hospitals are often further away. Today, thanks to remote work, many people choose the best of both worlds!",
+    "summaryUz": "Katta shahar va tinch qishloq hayotining afzalliklari va kamchiliklarini qiyosiy hamda orttirma darajadagi sifatlar (busier, more expensive, the biggest) orqali taqqoslash.",
+    "keyWords": [
+      {
+        "en": "bustling",
+        "uz": "gavjum, jo'shqin"
+      },
+      {
+        "en": "advantage",
+        "uz": "afzallik"
+      },
+      {
+        "en": "polluted",
+        "uz": "ifloslangan"
+      },
+      {
+        "en": "rural area",
+        "uz": "qishloq hududi"
+      }
+    ],
+    "questions": [
+      {
+        "question": "According to the text, what are two disadvantages of city life?",
+        "options": [
+          "No museums and no jobs",
+          "Noisier and more expensive",
+          "Too quiet and too cheap",
+          "No universities"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'city life is also noisier, more polluted, and more expensive than country life.'"
+      },
+      {
+        "question": "What is the biggest challenge in rural areas?",
+        "options": [
+          "Fresh air",
+          "Transport - shops and hospitals are further away",
+          "Expensive houses",
+          "Too much noise"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'The biggest challenge in rural areas is transport - shops and hospitals are often further away.'"
+      },
+      {
+        "question": "What allows many people today to enjoy both city jobs and country life?",
+        "options": [
+          "Bigger buses",
+          "Remote work",
+          "Cheaper flights",
+          "New theatres"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'Today, thanks to remote work, many people choose the best of both worlds!'"
+      }
+    ]
+  },
+  {
+    "id": "r_b2_u10_1",
+    "book": 2,
+    "unit": 10,
+    "topicId": 24,
+    "pageRef": "Elementary SB p.104",
+    "titleEn": "What are you up to? Living in the moment",
+    "titleUz": "Nimalar bilan bandsiz? Ayni lahzada yashash",
+    "categoryUz": "Elementary O'qish (Present Continuous)",
+    "textEn": "Look around a busy railway station at 8.30 in the morning. Everyone is doing something different, yet nobody is standing still!\n\nOver by Platform 3, a young woman wearing a dark blue coat and glasses is holding a hot coffee while reading notes on her tablet. She is preparing for an important job interview in the city centre. Near the ticket machine, two tourists with large backpacks are looking at a map and asking a guard for directions. At the newsagent's, a tall man in a smart grey suit is buying a newspaper. Meanwhile, a street musician is playing an upbeat tune on his violin, making commuters smile as they rush past. Every ordinary morning is full of extraordinary stories happening right now.",
+    "summaryUz": "Ertalabki gavjum vokzalda odamlarning kiyimlari, tashqi ko'rinishi va ayni damda qilayotgan ishlari Present Continuous zamonida tasvirlangan.",
+    "keyWords": [
+      {
+        "en": "commuter",
+        "uz": "ishga qatnovchi yo'lovchi"
+      },
+      {
+        "en": "backpack",
+        "uz": "ryukzak"
+      },
+      {
+        "en": "upbeat tune",
+        "uz": "quvnoq kuy"
+      },
+      {
+        "en": "rush past",
+        "uz": "shoshilib o'tib ketmoq"
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why is the young woman at Platform 3 reading notes on her tablet?",
+        "options": [
+          "She is reading a novel",
+          "She is preparing for a job interview",
+          "She is buying a ticket",
+          "She is texting a friend"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'She is preparing for an important job interview in the city centre.'"
+      },
+      {
+        "question": "What are the two tourists doing near the ticket machine?",
+        "options": [
+          "Drinking coffee",
+          "Playing the violin",
+          "Looking at a map and asking for directions",
+          "Buying a newspaper"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "'two tourists with large backpacks are looking at a map and asking a guard for directions.'"
+      },
+      {
+        "question": "What is the street musician playing?",
+        "options": [
+          "A guitar",
+          "A cello",
+          "A violin",
+          "A piano"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "'a street musician is playing an upbeat tune on his violin.'"
+      }
+    ]
+  },
+  {
+    "id": "r_b2_u11_1",
+    "book": 2,
+    "unit": 11,
+    "topicId": 25,
+    "pageRef": "Elementary SB p.114",
+    "titleEn": "Going for it! Planning a dream adventure",
+    "titleUz": "Olg'a! Orzudagi sarguzashtni rejalashtirish",
+    "categoryUz": "Elementary O'qish (going to / purpose)",
+    "textEn": "Next month, 24-year-old Samira from Samarkand is going to do something she has dreamed about for years: she is going to hike across the mountains of Kyrgyzstan and volunteer at an eco-camp!\n\n'I'm saving money to buy good hiking boots and a warm sleeping bag,' Samira says. 'First, I'm going to fly to Bishkek to meet the other volunteers from Europe and Asia. Then we're going to travel to Lake Issyk-Kul to help clean the trails and plant young trees.'\n\nWhat about the weather? 'In the mountains it can be sunny in the morning and rainy or windy in the afternoon, so I'm going to pack light layers and a waterproof jacket. I know it won't be easy, but I'm going to learn new skills, practise my English every day, and make friends for life!'",
+    "summaryUz": "Samarqandlik Samira kelasi oy tog' sayohati va eko-lagerda volontyorlik qilish rejalarini 'be going to' va maqsad infinitivi (to buy, to meet) orqali so'zlab beradi.",
+    "keyWords": [
+      {
+        "en": "hike",
+        "uz": "tog'da piyoda sayr qilmoq"
+      },
+      {
+        "en": "volunteer",
+        "uz": "ko'ngilli bo'lib ishlamoq"
+      },
+      {
+        "en": "trail",
+        "uz": "tog' so'qmog'i"
+      },
+      {
+        "en": "waterproof",
+        "uz": "suv o'tkazmaydigan"
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why is Samira saving money right now?",
+        "options": [
+          "To buy a car",
+          "To buy hiking boots and a warm sleeping bag",
+          "To open a hotel",
+          "To move to London"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'I'm saving money to buy good hiking boots and a warm sleeping bag.'"
+      },
+      {
+        "question": "What are the volunteers going to do near Lake Issyk-Kul?",
+        "options": [
+          "Build a hotel",
+          "Clean the trails and plant young trees",
+          "Teach maths",
+          "Go skiing"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'to help clean the trails and plant young trees.'"
+      },
+      {
+        "question": "Why is she going to pack a waterproof jacket?",
+        "options": [
+          "Because it is always snowing",
+          "Because mountain weather can become rainy or windy in the afternoon",
+          "Because it's fashionable",
+          "Because the camp requires it"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "Tog'da ertalab quyoshli bo'lib, tushdan keyin yomg'ir yoki shamol bo'lishi mumkin."
+      }
+    ]
+  },
+  {
+    "id": "r_b2_u12_1",
+    "book": 2,
+    "unit": 12,
+    "topicId": 26,
+    "pageRef": "Elementary SB p.124",
+    "titleEn": "Have you ever...? Unforgettable life experiences",
+    "titleUz": "Siz hech... qilganmisiz? Unutilmas hayotiy tajribalar",
+    "categoryUz": "Elementary O'qish (Present Perfect)",
+    "textEn": "Have you ever slept under the stars in a desert, or flown in a hot-air balloon at sunrise? We asked three travellers about the most memorable experiences they have ever had.\n\nDaniel, 29: 'I've visited twenty-two countries so far, and I've just returned from Japan! I've ridden the Shinkansen bullet train and eaten authentic ramen in Kyoto, but I haven't climbed Mount Fuji yet - that's on my list for next year.'\n\nLaylo, 23: 'I've never been to South America, so I'd love to see Machu Picchu one day. However, I've already travelled across all of Uzbekistan and taken thousands of photos in Khiva, Bukhara, and Samarkand. Last week I passed my IELTS exam - it's the proudest moment I've had this year!'",
+    "summaryUz": "Sayohat ishqibozlari Daniel va Laylo o'z hayotiy tajribalarini Present Perfect (ever, never, just, already, yet) zamoni orqali baham ko'rishadi.",
+    "keyWords": [
+      {
+        "en": "hot-air balloon",
+        "uz": "havo shari"
+      },
+      {
+        "en": "memorable",
+        "uz": "esda qolarli"
+      },
+      {
+        "en": "so far",
+        "uz": "hozirgacha"
+      },
+      {
+        "en": "proudest moment",
+        "uz": "eng faxrlanarli lahza"
+      }
+    ],
+    "questions": [
+      {
+        "question": "Has Daniel climbed Mount Fuji yet?",
+        "options": [
+          "Yes, last year",
+          "Yes, twice",
+          "No, he hasn't climbed it yet",
+          "He doesn't want to"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "'but I haven't climbed Mount Fuji yet - that's on my list for next year.'"
+      },
+      {
+        "question": "Which place has Laylo never been to?",
+        "options": [
+          "Khiva",
+          "Bukhara",
+          "South America",
+          "Samarkand"
+        ],
+        "correctIndex": 2,
+        "explanationUz": "'I've never been to South America, so I'd love to see Machu Picchu one day.'"
+      },
+      {
+        "question": "What proud achievement did Laylo have last week?",
+        "options": [
+          "She flew in a balloon",
+          "She passed her IELTS exam",
+          "She visited Japan",
+          "She bought a camera"
+        ],
+        "correctIndex": 1,
+        "explanationUz": "'Last week I passed my IELTS exam - it's the proudest moment I've had this year!'"
+      }
+    ]
+  }
+]

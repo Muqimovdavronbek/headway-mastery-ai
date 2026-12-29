@@ -3,19 +3,23 @@ import { useNavigate } from 'react-router-dom';
 import {
   AlertTriangle,
   ArrowRight,
+  BookOpen,
   CheckSquare,
   Grid2x2,
   Layers,
+  Library,
   Puzzle,
   SpellCheck,
   Zap,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { BOOKS_META } from '../data/curriculum';
+import { ALL_GRAMMAR_DRILLS, ALL_SENTENCES } from '../data/exercises';
+import { READINGS } from '../data/headway5e';
 
 export const GamesHubPage: React.FC = () => {
   const navigate = useNavigate();
-  const { progress, mistakes } = useApp();
+  const { progress, mistakes, setPlaylistsOpen } = useApp();
   const [selectedBook, setSelectedBook] = useState<number>(0);
 
   const query = selectedBook > 0 ? `?book=${selectedBook}` : '';
@@ -115,8 +119,7 @@ export const GamesHubPage: React.FC = () => {
                   Gap Tuzish O‘yini
                 </h3>
                 <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-                  O‘zbekcha gapdan aralashtirilgan inglizcha so‘zlarni to‘g‘ri
-                  tartibda yig‘ing + TTS talaffuz
+                  {ALL_SENTENCES.length}+ mashq: O‘zbekcha gapdan inglizcha so‘zlarni to‘g‘ri tartibda yig‘ing + TTS talaffuz
                 </p>
               </div>
             </div>
@@ -134,18 +137,65 @@ export const GamesHubPage: React.FC = () => {
               </div>
               <div>
                 <span className="rounded-lg bg-amber-500/15 px-2 py-0.5 text-[11px] font-extrabold text-amber-500">
-                  Grammar Drills
+                  Grammar & Workbook
                 </span>
                 <h3 className="mt-1.5 text-base font-extrabold">
                   Grammatika Mashqlari
                 </h3>
                 <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-                  Bo‘sh joyni to‘ldirish, test va xatoni topish (74 mavzu
-                  qoidalari asosida)
+                  {ALL_GRAMMAR_DRILLS.length}+ rasmiy Headway 5e Student&apos;s Book & Workbook testlari va xatoni topish
                 </p>
               </div>
             </div>
             <ArrowRight className="h-5 w-5 shrink-0 text-slate-400 transition group-hover:translate-x-1 group-hover:text-amber-500" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => navigate(`/games/reading${query}`)}
+            className="group flex items-center justify-between gap-4 rounded-3xl border border-slate-200 bg-white p-5 text-left transition hover:-translate-y-0.5 hover:border-emerald-500/50 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900"
+          >
+            <div className="flex items-start gap-4">
+              <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-500">
+                <BookOpen className="h-7 w-7" />
+              </div>
+              <div>
+                <span className="rounded-lg bg-emerald-500/15 px-2 py-0.5 text-[11px] font-extrabold text-emerald-500">
+                  Headway 5e Reading
+                </span>
+                <h3 className="mt-1.5 text-base font-extrabold">
+                  O‘qish va Tushunish ({READINGS.length} matn)
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                  Beginner (21) va Elementary (12) rasmiy matnlari, Dyslexic qulay shrift, audio va 99 ta test
+                </p>
+              </div>
+            </div>
+            <ArrowRight className="h-5 w-5 shrink-0 text-slate-400 transition group-hover:translate-x-1 group-hover:text-emerald-500" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setPlaylistsOpen(true)}
+            className="group flex items-center justify-between gap-4 rounded-3xl border border-slate-200 bg-white p-5 text-left transition hover:-translate-y-0.5 hover:border-sky-500/50 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900"
+          >
+            <div className="flex items-start gap-4">
+              <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-sky-500/15 text-sky-500">
+                <Library className="h-7 w-7" />
+              </div>
+              <div>
+                <span className="rounded-lg bg-sky-500/15 px-2 py-0.5 text-[11px] font-extrabold text-sky-500">
+                  PDF • Audio • Portfolio
+                </span>
+                <h3 className="mt-1.5 text-base font-extrabold">
+                  Headway 5e Kutubxona va Portfel
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                  PDF darsliklar, Workbook with Key, Audio CD, 28 Video, 950 Wordlist va CEFR Can-Do portfel
+                </p>
+              </div>
+            </div>
+            <ArrowRight className="h-5 w-5 shrink-0 text-slate-400 transition group-hover:translate-x-1 group-hover:text-sky-500" />
           </button>
         </div>
       </section>

@@ -1,0 +1,3112 @@
+[
+  {
+    "id": "pf_b1_u1_1",
+    "book": 1,
+    "unit": 1,
+    "topicId": 1,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand greetings and introductions.",
+    "statementUz": "Tushuna olaman: greetings and introductions"
+  },
+  {
+    "id": "pf_b1_u1_2",
+    "book": 1,
+    "unit": 1,
+    "topicId": 1,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand people's names.",
+    "statementUz": "Tushuna olaman: people's names"
+  },
+  {
+    "id": "pf_b1_u1_3",
+    "book": 1,
+    "unit": 1,
+    "topicId": 1,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand someone asking how another person is.",
+    "statementUz": "Tushuna olaman: someone asking how another person is"
+  },
+  {
+    "id": "pf_b1_u1_4",
+    "book": 1,
+    "unit": 1,
+    "topicId": 1,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand short everyday questions and answers.",
+    "statementUz": "Tushuna olaman: short everyday questions and answers"
+  },
+  {
+    "id": "pf_b1_u1_5",
+    "book": 1,
+    "unit": 1,
+    "topicId": 1,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand everyday words and numbers.",
+    "statementUz": "Tushuna olaman: everyday words and numbers"
+  },
+  {
+    "id": "pf_b1_u1_6",
+    "book": 1,
+    "unit": 1,
+    "topicId": 1,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can greet someone and introduce people.",
+    "statementUz": "Salomlasha olaman: someone and introduce people"
+  },
+  {
+    "id": "pf_b1_u1_7",
+    "book": 1,
+    "unit": 1,
+    "topicId": 1,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can ask how someone is and answer about myself.",
+    "statementUz": "So'ray olaman: someone is and answer about myself"
+  },
+  {
+    "id": "pf_b1_u1_8",
+    "book": 1,
+    "unit": 1,
+    "topicId": 1,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can use social expressions for different times of day.",
+    "statementUz": "Qo'llay olaman: social expressions for different times of day"
+  },
+  {
+    "id": "pf_b1_u1_9",
+    "book": 1,
+    "unit": 1,
+    "topicId": 1,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask and answer questions about everyday things and numbers.",
+    "statementUz": "Savol-javob qila olaman: everyday things and numbers"
+  },
+  {
+    "id": "pf_b1_u1_10",
+    "book": 1,
+    "unit": 1,
+    "topicId": 1,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can say my name and other people’s names.",
+    "statementUz": "Ayta olaman: my name and other people’s names"
+  },
+  {
+    "id": "pf_b1_u1_11",
+    "book": 1,
+    "unit": 1,
+    "topicId": 1,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can say everyday words in singular and plural.",
+    "statementUz": "Ayta olaman: everyday words in singular and plural"
+  },
+  {
+    "id": "pf_b1_u1_12",
+    "book": 1,
+    "unit": 1,
+    "topicId": 1,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can say numbers.",
+    "statementUz": "Ayta olaman: numbers"
+  },
+  {
+    "id": "pf_b1_u1_13",
+    "book": 1,
+    "unit": 1,
+    "topicId": 1,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can use contractions to make my English sound more natural.",
+    "statementUz": "Qo'llay olaman: contractions to make my English sound more natural"
+  },
+  {
+    "id": "pf_b1_u1_14",
+    "book": 1,
+    "unit": 1,
+    "topicId": 1,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask and answer questions about how to say a word in English.",
+    "statementUz": "Savol-javob qila olaman: how to say a word in English"
+  },
+  {
+    "id": "pf_b1_u1_15",
+    "book": 1,
+    "unit": 1,
+    "topicId": 1,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can make short everyday expressions.",
+    "statementUz": "Tuza olaman: short everyday expressions"
+  },
+  {
+    "id": "pf_b1_u1_16",
+    "book": 1,
+    "unit": 1,
+    "topicId": 1,
+    "cefr": "A1",
+    "skillUz": "Yozish",
+    "statementEn": "I can spell everyday words.",
+    "statementUz": "Harflab yoza olaman: everyday words"
+  },
+  {
+    "id": "pf_b1_u1_17",
+    "book": 1,
+    "unit": 1,
+    "topicId": 1,
+    "cefr": "A1",
+    "skillUz": "Yozish",
+    "statementEn": "I can write numbers in words.",
+    "statementUz": "Yoza olaman: numbers in words"
+  },
+  {
+    "id": "pf_b1_u2_1",
+    "book": 1,
+    "unit": 2,
+    "topicId": 2,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand people talking about where they are from.",
+    "statementUz": "Tushuna olaman: people talking about where they are from"
+  },
+  {
+    "id": "pf_b1_u2_2",
+    "book": 1,
+    "unit": 2,
+    "topicId": 2,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand greetings and introductions.",
+    "statementUz": "Tushuna olaman: greetings and introductions"
+  },
+  {
+    "id": "pf_b1_u2_3",
+    "book": 1,
+    "unit": 2,
+    "topicId": 2,
+    "cefr": "A1",
+    "skillUz": "O'qish",
+    "statementEn": "I can understand information about people and where they are from.",
+    "statementUz": "Tushuna olaman: information about people and where they are from"
+  },
+  {
+    "id": "pf_b1_u2_4",
+    "book": 1,
+    "unit": 2,
+    "topicId": 2,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand numbers.",
+    "statementUz": "Tushuna olaman: numbers"
+  },
+  {
+    "id": "pf_b1_u2_5",
+    "book": 1,
+    "unit": 2,
+    "topicId": 2,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand people talking about where they are from.",
+    "statementUz": "Tushuna olaman: people talking about where they are from"
+  },
+  {
+    "id": "pf_b1_u2_6",
+    "book": 1,
+    "unit": 2,
+    "topicId": 2,
+    "cefr": "A1",
+    "skillUz": "O'qish",
+    "statementEn": "I can understand short texts about people and places.",
+    "statementUz": "Tushuna olaman: short texts about people and places"
+  },
+  {
+    "id": "pf_b1_u2_7",
+    "book": 1,
+    "unit": 2,
+    "topicId": 2,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask and answer questions about where you are from.",
+    "statementUz": "Savol-javob qila olaman: where you are from"
+  },
+  {
+    "id": "pf_b1_u2_8",
+    "book": 1,
+    "unit": 2,
+    "topicId": 2,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can act out short conversations.",
+    "statementUz": "Rol o'ynay olaman: short conversations"
+  },
+  {
+    "id": "pf_b1_u2_9",
+    "book": 1,
+    "unit": 2,
+    "topicId": 2,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask for and give personal information about other people.",
+    "statementUz": "So'ray va bera olaman: personal information about other people"
+  },
+  {
+    "id": "pf_b1_u2_10",
+    "book": 1,
+    "unit": 2,
+    "topicId": 2,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can give my reaction.",
+    "statementUz": "Bera olaman: my reaction"
+  },
+  {
+    "id": "pf_b1_u2_11",
+    "book": 1,
+    "unit": 2,
+    "topicId": 2,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can give my opinion.",
+    "statementUz": "Bera olaman: my opinion"
+  },
+  {
+    "id": "pf_b1_u2_12",
+    "book": 1,
+    "unit": 2,
+    "topicId": 2,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can say cities and countries.",
+    "statementUz": "Ayta olaman: cities and countries"
+  },
+  {
+    "id": "pf_b1_u2_13",
+    "book": 1,
+    "unit": 2,
+    "topicId": 2,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can say where I am from.",
+    "statementUz": "Ayta olaman: where I am from"
+  },
+  {
+    "id": "pf_b1_u2_14",
+    "book": 1,
+    "unit": 2,
+    "topicId": 2,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can say numbers.",
+    "statementUz": "Ayta olaman: numbers"
+  },
+  {
+    "id": "pf_b1_u2_15",
+    "book": 1,
+    "unit": 2,
+    "topicId": 2,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can use contractions to make my English sound more natural.",
+    "statementUz": "Qo'llay olaman: contractions to make my English sound more natural"
+  },
+  {
+    "id": "pf_b1_u2_16",
+    "book": 1,
+    "unit": 2,
+    "topicId": 2,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can say what I think.",
+    "statementUz": "Ayta olaman: what I think"
+  },
+  {
+    "id": "pf_b1_u2_17",
+    "book": 1,
+    "unit": 2,
+    "topicId": 2,
+    "cefr": "A1",
+    "skillUz": "Yozish",
+    "statementEn": "I can complete sentences giving personal information about people.",
+    "statementUz": "To'ldira olaman: sentences giving personal information about people"
+  },
+  {
+    "id": "pf_b1_u2_18",
+    "book": 1,
+    "unit": 2,
+    "topicId": 2,
+    "cefr": "A1",
+    "skillUz": "Yozish",
+    "statementEn": "I can spell cities and countries.",
+    "statementUz": "Harflab yoza olaman: cities and countries"
+  },
+  {
+    "id": "pf_b1_u2_19",
+    "book": 1,
+    "unit": 2,
+    "topicId": 2,
+    "cefr": "A1",
+    "skillUz": "Yozish",
+    "statementEn": "I can complete conversations.",
+    "statementUz": "To'ldira olaman: conversations"
+  },
+  {
+    "id": "pf_b1_u3_1",
+    "book": 1,
+    "unit": 3,
+    "topicId": 3,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand job titles.",
+    "statementUz": "Tushuna olaman: job titles"
+  },
+  {
+    "id": "pf_b1_u3_2",
+    "book": 1,
+    "unit": 3,
+    "topicId": 3,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand short questions and answers about people.",
+    "statementUz": "Tushuna olaman: short questions and answers about people"
+  },
+  {
+    "id": "pf_b1_u3_3",
+    "book": 1,
+    "unit": 3,
+    "topicId": 3,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand a short interview.",
+    "statementUz": "Tushuna olaman: a short interview"
+  },
+  {
+    "id": "pf_b1_u3_4",
+    "book": 1,
+    "unit": 3,
+    "topicId": 3,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand short everyday conversations.",
+    "statementUz": "Tushuna olaman: short everyday conversations"
+  },
+  {
+    "id": "pf_b1_u3_5",
+    "book": 1,
+    "unit": 3,
+    "topicId": 3,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand a personal profile.",
+    "statementUz": "Tushuna olaman: a personal profile"
+  },
+  {
+    "id": "pf_b1_u3_6",
+    "book": 1,
+    "unit": 3,
+    "topicId": 3,
+    "cefr": "A1",
+    "skillUz": "O'qish",
+    "statementEn": "I can understand a short newspaper article.",
+    "statementUz": "Tushuna olaman: a short newspaper article"
+  },
+  {
+    "id": "pf_b1_u3_7",
+    "book": 1,
+    "unit": 3,
+    "topicId": 3,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask and answer questions about jobs.",
+    "statementUz": "Savol-javob qila olaman: jobs"
+  },
+  {
+    "id": "pf_b1_u3_8",
+    "book": 1,
+    "unit": 3,
+    "topicId": 3,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can act out short everyday conversations.",
+    "statementUz": "Rol o'ynay olaman: short everyday conversations"
+  },
+  {
+    "id": "pf_b1_u3_9",
+    "book": 1,
+    "unit": 3,
+    "topicId": 3,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can reply in different social situations.",
+    "statementUz": "Qila olaman: reply in different social situations"
+  },
+  {
+    "id": "pf_b1_u3_10",
+    "book": 1,
+    "unit": 3,
+    "topicId": 3,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can say and talk about jobs.",
+    "statementUz": "Ayta olaman: and talk about jobs"
+  },
+  {
+    "id": "pf_b1_u3_11",
+    "book": 1,
+    "unit": 3,
+    "topicId": 3,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can talk about myself and others.",
+    "statementUz": "Gapira olaman: myself and others"
+  },
+  {
+    "id": "pf_b1_u3_12",
+    "book": 1,
+    "unit": 3,
+    "topicId": 3,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can talk about pictures.",
+    "statementUz": "Gapira olaman: pictures"
+  },
+  {
+    "id": "pf_b1_u3_13",
+    "book": 1,
+    "unit": 3,
+    "topicId": 3,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can talk about a sports team.",
+    "statementUz": "Gapira olaman: a sports team"
+  },
+  {
+    "id": "pf_b1_u3_14",
+    "book": 1,
+    "unit": 3,
+    "topicId": 3,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can use social expressions.",
+    "statementUz": "Qo'llay olaman: social expressions"
+  },
+  {
+    "id": "pf_b1_u3_15",
+    "book": 1,
+    "unit": 3,
+    "topicId": 3,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can use contractions to make my English sound more natural.",
+    "statementUz": "Qo'llay olaman: contractions to make my English sound more natural"
+  },
+  {
+    "id": "pf_b1_u3_16",
+    "book": 1,
+    "unit": 3,
+    "topicId": 3,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can work well in a group.",
+    "statementUz": "Qila olaman: work well in a group"
+  },
+  {
+    "id": "pf_b1_u3_17",
+    "book": 1,
+    "unit": 3,
+    "topicId": 3,
+    "cefr": "A1",
+    "skillUz": "Yozish",
+    "statementEn": "I can write positive and negative sentences about jobs.",
+    "statementUz": "Yoza olaman: positive and negative sentences about jobs"
+  },
+  {
+    "id": "pf_b1_u3_18",
+    "book": 1,
+    "unit": 3,
+    "topicId": 3,
+    "cefr": "A1",
+    "skillUz": "Yozish",
+    "statementEn": "I can complete sentences asking for and giving personal information.",
+    "statementUz": "To'ldira olaman: sentences asking for and giving personal information"
+  },
+  {
+    "id": "pf_b1_u3_19",
+    "book": 1,
+    "unit": 3,
+    "topicId": 3,
+    "cefr": "A1",
+    "skillUz": "Yozish",
+    "statementEn": "I can write about other people.",
+    "statementUz": "Yoza olaman: about other people"
+  },
+  {
+    "id": "pf_b1_u4_1",
+    "book": 1,
+    "unit": 4,
+    "topicId": 4,
+    "cefr": "A1",
+    "skillUz": "O'qish",
+    "statementEn": "I can understand short descriptions and questions and answers about people and family.",
+    "statementUz": "Tushuna olaman: short descriptions and questions and answers about people and family"
+  },
+  {
+    "id": "pf_b1_u4_2",
+    "book": 1,
+    "unit": 4,
+    "topicId": 4,
+    "cefr": "A1",
+    "skillUz": "O'qish",
+    "statementEn": "I can understand conversations where people exchange contact information.",
+    "statementUz": "Tushuna olaman: conversations where people exchange contact information"
+  },
+  {
+    "id": "pf_b1_u4_3",
+    "book": 1,
+    "unit": 4,
+    "topicId": 4,
+    "cefr": "A1",
+    "skillUz": "O'qish",
+    "statementEn": "I can understand the letters of the alphabet, email addresses and words made from the ﬁrst letters of a name e.g. WWW for World Wide Web.",
+    "statementUz": "Tushuna olaman: the letters of the alphabet, email addresses and words made from the ﬁrst letters of a name e.g. WWW for World Wide Web"
+  },
+  {
+    "id": "pf_b1_u4_4",
+    "book": 1,
+    "unit": 4,
+    "topicId": 4,
+    "cefr": "A1",
+    "skillUz": "O'qish",
+    "statementEn": "I can understand short texts, and questions and answers about people and family.",
+    "statementUz": "Tushuna olaman: short texts, and questions and answers about people and family"
+  },
+  {
+    "id": "pf_b1_u4_5",
+    "book": 1,
+    "unit": 4,
+    "topicId": 4,
+    "cefr": "A1",
+    "skillUz": "O'qish",
+    "statementEn": "I can understand a description of a family tree.",
+    "statementUz": "Tushuna olaman: a description of a family tree"
+  },
+  {
+    "id": "pf_b1_u4_6",
+    "book": 1,
+    "unit": 4,
+    "topicId": 4,
+    "cefr": "A1",
+    "skillUz": "O'qish",
+    "statementEn": "I can understand the letters of the alphabet, email addresses and words made from the ﬁrst letters of a name. e.g. WWW for World Wide Web.",
+    "statementUz": "Tushuna olaman: the letters of the alphabet, email addresses and words made from the ﬁrst letters of a name. e.g. WWW for World Wide Web"
+  },
+  {
+    "id": "pf_b1_u4_7",
+    "book": 1,
+    "unit": 4,
+    "topicId": 4,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask and answer questions about people and family.",
+    "statementUz": "Savol-javob qila olaman: people and family"
+  },
+  {
+    "id": "pf_b1_u4_8",
+    "book": 1,
+    "unit": 4,
+    "topicId": 4,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can talk about a person.",
+    "statementUz": "Gapira olaman: a person"
+  },
+  {
+    "id": "pf_b1_u4_9",
+    "book": 1,
+    "unit": 4,
+    "topicId": 4,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can act out a short conversation in order to exchange contact information.",
+    "statementUz": "Rol o'ynay olaman: a short conversation in order to exchange contact information"
+  },
+  {
+    "id": "pf_b1_u4_10",
+    "book": 1,
+    "unit": 4,
+    "topicId": 4,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can talk about family.",
+    "statementUz": "Gapira olaman: family"
+  },
+  {
+    "id": "pf_b1_u4_11",
+    "book": 1,
+    "unit": 4,
+    "topicId": 4,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can talk about pictures.",
+    "statementUz": "Gapira olaman: pictures"
+  },
+  {
+    "id": "pf_b1_u4_12",
+    "book": 1,
+    "unit": 4,
+    "topicId": 4,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can talk about my school/college.",
+    "statementUz": "Gapira olaman: my school/college"
+  },
+  {
+    "id": "pf_b1_u4_13",
+    "book": 1,
+    "unit": 4,
+    "topicId": 4,
+    "cefr": "A1",
+    "skillUz": "Yozish",
+    "statementEn": "I can say the letters of the alphabet, and spell my name and email address.",
+    "statementUz": "Ayta olaman: the letters of the alphabet, and spell my name and email address"
+  },
+  {
+    "id": "pf_b1_u4_14",
+    "book": 1,
+    "unit": 4,
+    "topicId": 4,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can speak to the class to improve my confidence.",
+    "statementUz": "Qila olaman: speak to the class to improve my confidence"
+  },
+  {
+    "id": "pf_b1_u4_15",
+    "book": 1,
+    "unit": 4,
+    "topicId": 4,
+    "cefr": "A1",
+    "skillUz": "O'qish",
+    "statementEn": "I can use pictures to help me understand a text.",
+    "statementUz": "Qo'llay olaman: pictures to help me understand a text"
+  },
+  {
+    "id": "pf_b1_u4_16",
+    "book": 1,
+    "unit": 4,
+    "topicId": 4,
+    "cefr": "A1",
+    "skillUz": "Yozish",
+    "statementEn": "I can ask and answer questions about how to spell a word in English.",
+    "statementUz": "Savol-javob qila olaman: how to spell a word in English"
+  },
+  {
+    "id": "pf_b1_u4_17",
+    "book": 1,
+    "unit": 4,
+    "topicId": 4,
+    "cefr": "A1",
+    "skillUz": "Yozish",
+    "statementEn": "I can spell family relations, names and email addresses.",
+    "statementUz": "Harflab yoza olaman: family relations, names and email addresses"
+  },
+  {
+    "id": "pf_b1_u4_18",
+    "book": 1,
+    "unit": 4,
+    "topicId": 4,
+    "cefr": "A1",
+    "skillUz": "Yozish",
+    "statementEn": "I can write about friends.",
+    "statementUz": "Yoza olaman: about friends"
+  },
+  {
+    "id": "pf_b1_u5_1",
+    "book": 1,
+    "unit": 5,
+    "topicId": 5,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand sport, food and drink words, nationalities and languages.",
+    "statementUz": "Tushuna olaman: sport, food and drink words, nationalities and languages"
+  },
+  {
+    "id": "pf_b1_u5_2",
+    "book": 1,
+    "unit": 5,
+    "topicId": 5,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand people talking about likes and dislikes.",
+    "statementUz": "Tushuna olaman: people talking about likes and dislikes"
+  },
+  {
+    "id": "pf_b1_u5_3",
+    "book": 1,
+    "unit": 5,
+    "topicId": 5,
+    "cefr": "A1",
+    "skillUz": "O'qish",
+    "statementEn": "I can understand descriptions of people.",
+    "statementUz": "Tushuna olaman: descriptions of people"
+  },
+  {
+    "id": "pf_b1_u5_4",
+    "book": 1,
+    "unit": 5,
+    "topicId": 5,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand an interview.",
+    "statementUz": "Tushuna olaman: an interview"
+  },
+  {
+    "id": "pf_b1_u5_5",
+    "book": 1,
+    "unit": 5,
+    "topicId": 5,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand short conversations.",
+    "statementUz": "Tushuna olaman: short conversations"
+  },
+  {
+    "id": "pf_b1_u5_6",
+    "book": 1,
+    "unit": 5,
+    "topicId": 5,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand numbers and prices.",
+    "statementUz": "Tushuna olaman: numbers and prices"
+  },
+  {
+    "id": "pf_b1_u5_7",
+    "book": 1,
+    "unit": 5,
+    "topicId": 5,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand vocabulary for sport, food and drink, and nationalities and languages.",
+    "statementUz": "Tushuna olaman: vocabulary for sport, food and drink, and nationalities and languages"
+  },
+  {
+    "id": "pf_b1_u5_8",
+    "book": 1,
+    "unit": 5,
+    "topicId": 5,
+    "cefr": "A1",
+    "skillUz": "O'qish",
+    "statementEn": "I can understand texts about people.",
+    "statementUz": "Tushuna olaman: texts about people"
+  },
+  {
+    "id": "pf_b1_u5_9",
+    "book": 1,
+    "unit": 5,
+    "topicId": 5,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask and answer questions about likes and dislikes.",
+    "statementUz": "Savol-javob qila olaman: likes and dislikes"
+  },
+  {
+    "id": "pf_b1_u5_10",
+    "book": 1,
+    "unit": 5,
+    "topicId": 5,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask and answer questions about myself and other people.",
+    "statementUz": "Savol-javob qila olaman: myself and other people"
+  },
+  {
+    "id": "pf_b1_u5_11",
+    "book": 1,
+    "unit": 5,
+    "topicId": 5,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask and answer questions about nationalities, languages and prices.",
+    "statementUz": "Savol-javob qila olaman: nationalities, languages and prices"
+  },
+  {
+    "id": "pf_b1_u5_12",
+    "book": 1,
+    "unit": 5,
+    "topicId": 5,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can act out short conversations.",
+    "statementUz": "Rol o'ynay olaman: short conversations"
+  },
+  {
+    "id": "pf_b1_u5_13",
+    "book": 1,
+    "unit": 5,
+    "topicId": 5,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can say vocabulary for sport, food and drink, and nationalities and languages.",
+    "statementUz": "Ayta olaman: vocabulary for sport, food and drink, and nationalities and languages"
+  },
+  {
+    "id": "pf_b1_u5_14",
+    "book": 1,
+    "unit": 5,
+    "topicId": 5,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can say what I like and don’t like.",
+    "statementUz": "Ayta olaman: what I like and don’t like"
+  },
+  {
+    "id": "pf_b1_u5_15",
+    "book": 1,
+    "unit": 5,
+    "topicId": 5,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can talk about pictures.",
+    "statementUz": "Gapira olaman: pictures"
+  },
+  {
+    "id": "pf_b1_u5_16",
+    "book": 1,
+    "unit": 5,
+    "topicId": 5,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can say numbers and prices.",
+    "statementUz": "Ayta olaman: numbers and prices"
+  },
+  {
+    "id": "pf_b1_u5_17",
+    "book": 1,
+    "unit": 5,
+    "topicId": 5,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can say what I think.",
+    "statementUz": "Ayta olaman: what I think"
+  },
+  {
+    "id": "pf_b1_u5_18",
+    "book": 1,
+    "unit": 5,
+    "topicId": 5,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can plan what I want to say.",
+    "statementUz": "Qila olaman: plan what I want to say"
+  },
+  {
+    "id": "pf_b1_u5_19",
+    "book": 1,
+    "unit": 5,
+    "topicId": 5,
+    "cefr": "A1",
+    "skillUz": "Yozish",
+    "statementEn": "I can spell vocabulary for sport, food and drink, and nationalities and languages.",
+    "statementUz": "Harflab yoza olaman: vocabulary for sport, food and drink, and nationalities and languages"
+  },
+  {
+    "id": "pf_b1_u5_20",
+    "book": 1,
+    "unit": 5,
+    "topicId": 5,
+    "cefr": "A1",
+    "skillUz": "Yozish",
+    "statementEn": "I can make notes about myself and my interests.",
+    "statementUz": "Tuza olaman: notes about myself and my interests"
+  },
+  {
+    "id": "pf_b1_u6_1",
+    "book": 1,
+    "unit": 6,
+    "topicId": 6,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand times and short conversations about the time.",
+    "statementUz": "Tushuna olaman: times and short conversations about the time"
+  },
+  {
+    "id": "pf_b1_u6_2",
+    "book": 1,
+    "unit": 6,
+    "topicId": 6,
+    "cefr": "A1",
+    "skillUz": "O'qish",
+    "statementEn": "I can understand short descriptions of someone’s day.",
+    "statementUz": "Tushuna olaman: short descriptions of someone’s day"
+  },
+  {
+    "id": "pf_b1_u6_3",
+    "book": 1,
+    "unit": 6,
+    "topicId": 6,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand questions about lifestyle.",
+    "statementUz": "Tushuna olaman: questions about lifestyle"
+  },
+  {
+    "id": "pf_b1_u6_4",
+    "book": 1,
+    "unit": 6,
+    "topicId": 6,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand days of the week.",
+    "statementUz": "Tushuna olaman: days of the week"
+  },
+  {
+    "id": "pf_b1_u6_5",
+    "book": 1,
+    "unit": 6,
+    "topicId": 6,
+    "cefr": "A1",
+    "skillUz": "O'qish",
+    "statementEn": "I can understand short texts about someone’s day.",
+    "statementUz": "Tushuna olaman: short texts about someone’s day"
+  },
+  {
+    "id": "pf_b1_u6_6",
+    "book": 1,
+    "unit": 6,
+    "topicId": 6,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand a short questionnaire.",
+    "statementUz": "Tushuna olaman: a short questionnaire"
+  },
+  {
+    "id": "pf_b1_u6_7",
+    "book": 1,
+    "unit": 6,
+    "topicId": 6,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand notes on a calendar.",
+    "statementUz": "Tushuna olaman: notes on a calendar"
+  },
+  {
+    "id": "pf_b1_u6_8",
+    "book": 1,
+    "unit": 6,
+    "topicId": 6,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask and answer questions about the time.",
+    "statementUz": "Savol-javob qila olaman: the time"
+  },
+  {
+    "id": "pf_b1_u6_9",
+    "book": 1,
+    "unit": 6,
+    "topicId": 6,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask and answer questions about daily routines.",
+    "statementUz": "Savol-javob qila olaman: daily routines"
+  },
+  {
+    "id": "pf_b1_u6_10",
+    "book": 1,
+    "unit": 6,
+    "topicId": 6,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask and answer questions about a family member, friend and my partner.",
+    "statementUz": "Savol-javob qila olaman: a family member, friend and my partner"
+  },
+  {
+    "id": "pf_b1_u6_11",
+    "book": 1,
+    "unit": 6,
+    "topicId": 6,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask and answer questions about lifestyle.",
+    "statementUz": "Savol-javob qila olaman: lifestyle"
+  },
+  {
+    "id": "pf_b1_u6_12",
+    "book": 1,
+    "unit": 6,
+    "topicId": 6,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask and answer questions about days of the week.",
+    "statementUz": "Savol-javob qila olaman: days of the week"
+  },
+  {
+    "id": "pf_b1_u6_13",
+    "book": 1,
+    "unit": 6,
+    "topicId": 6,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can say the time and when things happen.",
+    "statementUz": "Ayta olaman: the time and when things happen"
+  },
+  {
+    "id": "pf_b1_u6_14",
+    "book": 1,
+    "unit": 6,
+    "topicId": 6,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can talk about daily routines.",
+    "statementUz": "Gapira olaman: daily routines"
+  },
+  {
+    "id": "pf_b1_u6_15",
+    "book": 1,
+    "unit": 6,
+    "topicId": 6,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can talk about pictures.",
+    "statementUz": "Gapira olaman: pictures"
+  },
+  {
+    "id": "pf_b1_u6_16",
+    "book": 1,
+    "unit": 6,
+    "topicId": 6,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can say the days of the week.",
+    "statementUz": "Ayta olaman: the days of the week"
+  },
+  {
+    "id": "pf_b1_u6_17",
+    "book": 1,
+    "unit": 6,
+    "topicId": 6,
+    "cefr": "A1",
+    "skillUz": "Yozish",
+    "statementEn": "I can write the time in words.",
+    "statementUz": "Yoza olaman: the time in words"
+  },
+  {
+    "id": "pf_b1_u6_18",
+    "book": 1,
+    "unit": 6,
+    "topicId": 6,
+    "cefr": "A1",
+    "skillUz": "Yozish",
+    "statementEn": "I can spell the days of the week.",
+    "statementUz": "Harflab yoza olaman: the days of the week"
+  },
+  {
+    "id": "pf_b1_u7_1",
+    "book": 1,
+    "unit": 7,
+    "topicId": 7,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand an interview.",
+    "statementUz": "Tushuna olaman: an interview"
+  },
+  {
+    "id": "pf_b1_u7_2",
+    "book": 1,
+    "unit": 7,
+    "topicId": 7,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand questions and answers about someone’s life.",
+    "statementUz": "Tushuna olaman: questions and answers about someone’s life"
+  },
+  {
+    "id": "pf_b1_u7_3",
+    "book": 1,
+    "unit": 7,
+    "topicId": 7,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand a short personal profile.",
+    "statementUz": "Tushuna olaman: a short personal profile"
+  },
+  {
+    "id": "pf_b1_u7_4",
+    "book": 1,
+    "unit": 7,
+    "topicId": 7,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand short everyday conversations.",
+    "statementUz": "Tushuna olaman: short everyday conversations"
+  },
+  {
+    "id": "pf_b1_u7_5",
+    "book": 1,
+    "unit": 7,
+    "topicId": 7,
+    "cefr": "A1",
+    "skillUz": "O'qish",
+    "statementEn": "I can understand a description of a holiday.",
+    "statementUz": "Tushuna olaman: a description of a holiday"
+  },
+  {
+    "id": "pf_b1_u7_6",
+    "book": 1,
+    "unit": 7,
+    "topicId": 7,
+    "cefr": "A1",
+    "skillUz": "O'qish",
+    "statementEn": "I can understand a holiday email.",
+    "statementUz": "Tushuna olaman: a holiday email"
+  },
+  {
+    "id": "pf_b1_u7_7",
+    "book": 1,
+    "unit": 7,
+    "topicId": 7,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand different places and activities in town.",
+    "statementUz": "Tushuna olaman: different places and activities in town"
+  },
+  {
+    "id": "pf_b1_u7_8",
+    "book": 1,
+    "unit": 7,
+    "topicId": 7,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask and answer questions about likes, dislikes and favourites.",
+    "statementUz": "Savol-javob qila olaman: likes, dislikes and favourites"
+  },
+  {
+    "id": "pf_b1_u7_9",
+    "book": 1,
+    "unit": 7,
+    "topicId": 7,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask and answer questions about someone's life.",
+    "statementUz": "Savol-javob qila olaman: someone's life"
+  },
+  {
+    "id": "pf_b1_u7_10",
+    "book": 1,
+    "unit": 7,
+    "topicId": 7,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can act out short everyday conversations.",
+    "statementUz": "Rol o'ynay olaman: short everyday conversations"
+  },
+  {
+    "id": "pf_b1_u7_11",
+    "book": 1,
+    "unit": 7,
+    "topicId": 7,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask and answer personal questions.",
+    "statementUz": "Qila olaman: ask and answer personal questions"
+  },
+  {
+    "id": "pf_b1_u7_12",
+    "book": 1,
+    "unit": 7,
+    "topicId": 7,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can talk about my favourite things.",
+    "statementUz": "Gapira olaman: my favourite things"
+  },
+  {
+    "id": "pf_b1_u7_13",
+    "book": 1,
+    "unit": 7,
+    "topicId": 7,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can talk about pictures.",
+    "statementUz": "Gapira olaman: pictures"
+  },
+  {
+    "id": "pf_b1_u7_14",
+    "book": 1,
+    "unit": 7,
+    "topicId": 7,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can read a text aloud.",
+    "statementUz": "O'qiy olaman: a text aloud"
+  },
+  {
+    "id": "pf_b1_u7_15",
+    "book": 1,
+    "unit": 7,
+    "topicId": 7,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask and answer questions about how to say a word in English.",
+    "statementUz": "Savol-javob qila olaman: how to say a word in English"
+  },
+  {
+    "id": "pf_b1_u7_16",
+    "book": 1,
+    "unit": 7,
+    "topicId": 7,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can ﬁnd out what I need to know using different question words.",
+    "statementUz": "Qila olaman: ﬁnd out what I need to know using different question words"
+  },
+  {
+    "id": "pf_b1_u7_17",
+    "book": 1,
+    "unit": 7,
+    "topicId": 7,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can describe everyday things.",
+    "statementUz": "Tasvirlay olaman: everyday things"
+  },
+  {
+    "id": "pf_b1_u7_18",
+    "book": 1,
+    "unit": 7,
+    "topicId": 7,
+    "cefr": "A1",
+    "skillUz": "Yozish",
+    "statementEn": "I can use adjectives to write about pictures.",
+    "statementUz": "Qo'llay olaman: adjectives to write about pictures"
+  },
+  {
+    "id": "pf_b1_u7_19",
+    "book": 1,
+    "unit": 7,
+    "topicId": 7,
+    "cefr": "A1",
+    "skillUz": "Yozish",
+    "statementEn": "I can write a holiday email.",
+    "statementUz": "Yoza olaman: a holiday email"
+  },
+  {
+    "id": "pf_b1_u7_20",
+    "book": 1,
+    "unit": 7,
+    "topicId": 7,
+    "cefr": "A1",
+    "skillUz": "Yozish",
+    "statementEn": "I can make notes to complete a table.",
+    "statementUz": "Tuza olaman: notes to complete a table"
+  },
+  {
+    "id": "pf_b1_u8_1",
+    "book": 1,
+    "unit": 8,
+    "topicId": 8,
+    "cefr": "A1",
+    "skillUz": "O'qish",
+    "statementEn": "I can understand a description of a house, a room or a town.",
+    "statementUz": "Tushuna olaman: a description of a house, a room or a town"
+  },
+  {
+    "id": "pf_b1_u8_2",
+    "book": 1,
+    "unit": 8,
+    "topicId": 8,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand a short telephone conversation.",
+    "statementUz": "Tushuna olaman: a short telephone conversation"
+  },
+  {
+    "id": "pf_b1_u8_3",
+    "book": 1,
+    "unit": 8,
+    "topicId": 8,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand travel advice.",
+    "statementUz": "Tushuna olaman: travel advice"
+  },
+  {
+    "id": "pf_b1_u8_4",
+    "book": 1,
+    "unit": 8,
+    "topicId": 8,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand directions.",
+    "statementUz": "Tushuna olaman: directions"
+  },
+  {
+    "id": "pf_b1_u8_5",
+    "book": 1,
+    "unit": 8,
+    "topicId": 8,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand and identify parts of a house and a town.",
+    "statementUz": "Tushuna olaman: and identify parts of a house and a town"
+  },
+  {
+    "id": "pf_b1_u8_6",
+    "book": 1,
+    "unit": 8,
+    "topicId": 8,
+    "cefr": "A1",
+    "skillUz": "O'qish",
+    "statementEn": "I can understand a description of a room.",
+    "statementUz": "Tushuna olaman: a description of a room"
+  },
+  {
+    "id": "pf_b1_u8_7",
+    "book": 1,
+    "unit": 8,
+    "topicId": 8,
+    "cefr": "A1",
+    "skillUz": "O'qish",
+    "statementEn": "I can understand a short travel article.",
+    "statementUz": "Tushuna olaman: a short travel article"
+  },
+  {
+    "id": "pf_b1_u8_8",
+    "book": 1,
+    "unit": 8,
+    "topicId": 8,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand everyday signs and directions.",
+    "statementUz": "Tushuna olaman: everyday signs and directions"
+  },
+  {
+    "id": "pf_b1_u8_9",
+    "book": 1,
+    "unit": 8,
+    "topicId": 8,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask and answer questions about a room or home.",
+    "statementUz": "Savol-javob qila olaman: a room or home"
+  },
+  {
+    "id": "pf_b1_u8_10",
+    "book": 1,
+    "unit": 8,
+    "topicId": 8,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask and answer questions about a travel article.",
+    "statementUz": "Savol-javob qila olaman: a travel article"
+  },
+  {
+    "id": "pf_b1_u8_11",
+    "book": 1,
+    "unit": 8,
+    "topicId": 8,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can act out everyday conversations.",
+    "statementUz": "Rol o'ynay olaman: everyday conversations"
+  },
+  {
+    "id": "pf_b1_u8_12",
+    "book": 1,
+    "unit": 8,
+    "topicId": 8,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask for and give directions.",
+    "statementUz": "So'ray va bera olaman: directions"
+  },
+  {
+    "id": "pf_b1_u8_13",
+    "book": 1,
+    "unit": 8,
+    "topicId": 8,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can talk about pictures.",
+    "statementUz": "Gapira olaman: pictures"
+  },
+  {
+    "id": "pf_b1_u8_14",
+    "book": 1,
+    "unit": 8,
+    "topicId": 8,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can talk about rooms and things in a house.",
+    "statementUz": "Gapira olaman: rooms and things in a house"
+  },
+  {
+    "id": "pf_b1_u8_15",
+    "book": 1,
+    "unit": 8,
+    "topicId": 8,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can describe where I live.",
+    "statementUz": "Tasvirlay olaman: where I live"
+  },
+  {
+    "id": "pf_b1_u8_16",
+    "book": 1,
+    "unit": 8,
+    "topicId": 8,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can find differences between two or more things.",
+    "statementUz": "Qila olaman: find differences between two or more things"
+  },
+  {
+    "id": "pf_b1_u8_17",
+    "book": 1,
+    "unit": 8,
+    "topicId": 8,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask for help if I’m lost.",
+    "statementUz": "So'ray olaman: help if I’m lost"
+  },
+  {
+    "id": "pf_b1_u9_1",
+    "book": 1,
+    "unit": 9,
+    "topicId": 9,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand years months and dates.",
+    "statementUz": "Tushuna olaman: years months and dates"
+  },
+  {
+    "id": "pf_b1_u9_2",
+    "book": 1,
+    "unit": 9,
+    "topicId": 9,
+    "cefr": "A1",
+    "skillUz": "O'qish",
+    "statementEn": "I can understand a short. biographical description.",
+    "statementUz": "Tushuna olaman: a short. biographical description"
+  },
+  {
+    "id": "pf_b1_u9_3",
+    "book": 1,
+    "unit": 9,
+    "topicId": 9,
+    "cefr": "A1",
+    "skillUz": "O'qish",
+    "statementEn": "I can understand a short family description.",
+    "statementUz": "Tushuna olaman: a short family description"
+  },
+  {
+    "id": "pf_b1_u9_4",
+    "book": 1,
+    "unit": 9,
+    "topicId": 9,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand a short song.",
+    "statementUz": "Tushuna olaman: a short song"
+  },
+  {
+    "id": "pf_b1_u9_5",
+    "book": 1,
+    "unit": 9,
+    "topicId": 9,
+    "cefr": "A1",
+    "skillUz": "O'qish",
+    "statementEn": "I can understand a short biographical description.",
+    "statementUz": "Tushuna olaman: a short biographical description"
+  },
+  {
+    "id": "pf_b1_u9_6",
+    "book": 1,
+    "unit": 9,
+    "topicId": 9,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand job titles.",
+    "statementUz": "Tushuna olaman: job titles"
+  },
+  {
+    "id": "pf_b1_u9_7",
+    "book": 1,
+    "unit": 9,
+    "topicId": 9,
+    "cefr": "A1",
+    "skillUz": "O'qish",
+    "statementEn": "I can understand descriptions of past events.",
+    "statementUz": "Tushuna olaman: descriptions of past events"
+  },
+  {
+    "id": "pf_b1_u9_8",
+    "book": 1,
+    "unit": 9,
+    "topicId": 9,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask and answer questions about years months and dates.",
+    "statementUz": "Savol-javob qila olaman: years months and dates"
+  },
+  {
+    "id": "pf_b1_u9_9",
+    "book": 1,
+    "unit": 9,
+    "topicId": 9,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask and answer questions about family.",
+    "statementUz": "Savol-javob qila olaman: family"
+  },
+  {
+    "id": "pf_b1_u9_10",
+    "book": 1,
+    "unit": 9,
+    "topicId": 9,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask for and give short, biographical information.",
+    "statementUz": "So'ray va bera olaman: short, biographical information"
+  },
+  {
+    "id": "pf_b1_u9_11",
+    "book": 1,
+    "unit": 9,
+    "topicId": 9,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask and answer questions about times and dates.",
+    "statementUz": "Savol-javob qila olaman: times and dates"
+  },
+  {
+    "id": "pf_b1_u9_12",
+    "book": 1,
+    "unit": 9,
+    "topicId": 9,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can say years months and dates.",
+    "statementUz": "Ayta olaman: years months and dates"
+  },
+  {
+    "id": "pf_b1_u9_13",
+    "book": 1,
+    "unit": 9,
+    "topicId": 9,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can talk about pictures.",
+    "statementUz": "Gapira olaman: pictures"
+  },
+  {
+    "id": "pf_b1_u9_14",
+    "book": 1,
+    "unit": 9,
+    "topicId": 9,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can talk about a family member.",
+    "statementUz": "Gapira olaman: a family member"
+  },
+  {
+    "id": "pf_b1_u9_15",
+    "book": 1,
+    "unit": 9,
+    "topicId": 9,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can talk about recent events.",
+    "statementUz": "Gapira olaman: recent events"
+  },
+  {
+    "id": "pf_b1_u9_16",
+    "book": 1,
+    "unit": 9,
+    "topicId": 9,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can read a text aloud.",
+    "statementUz": "O'qiy olaman: a text aloud"
+  },
+  {
+    "id": "pf_b1_u9_17",
+    "book": 1,
+    "unit": 9,
+    "topicId": 9,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can sing a song.",
+    "statementUz": "Qila olaman: sing a song"
+  },
+  {
+    "id": "pf_b1_u9_18",
+    "book": 1,
+    "unit": 9,
+    "topicId": 9,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can change verb tenses to show whether I'm talking about the present or the past.",
+    "statementUz": "Qila olaman: change verb tenses to show whether I'm talking about the present or the past"
+  },
+  {
+    "id": "pf_b1_u9_19",
+    "book": 1,
+    "unit": 9,
+    "topicId": 9,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can use pictures to tell a story again.",
+    "statementUz": "Qo'llay olaman: pictures to tell a story again"
+  },
+  {
+    "id": "pf_b1_u10_1",
+    "book": 1,
+    "unit": 10,
+    "topicId": 10,
+    "cefr": "A1",
+    "skillUz": "O'qish",
+    "statementEn": "I can understand a short description of a day in the past.",
+    "statementUz": "Tushuna olaman: a short description of a day in the past"
+  },
+  {
+    "id": "pf_b1_u10_2",
+    "book": 1,
+    "unit": 10,
+    "topicId": 10,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand a short conversation about recent past activities.",
+    "statementUz": "Tushuna olaman: a short conversation about recent past activities"
+  },
+  {
+    "id": "pf_b1_u10_3",
+    "book": 1,
+    "unit": 10,
+    "topicId": 10,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand short conversations about holidays and tourism.",
+    "statementUz": "Tushuna olaman: short conversations about holidays and tourism"
+  },
+  {
+    "id": "pf_b1_u10_4",
+    "book": 1,
+    "unit": 10,
+    "topicId": 10,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand phrases connected with daily routine.",
+    "statementUz": "Tushuna olaman: phrases connected with daily routine"
+  },
+  {
+    "id": "pf_b1_u10_5",
+    "book": 1,
+    "unit": 10,
+    "topicId": 10,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand a short questionnaire.",
+    "statementUz": "Tushuna olaman: a short questionnaire"
+  },
+  {
+    "id": "pf_b1_u10_6",
+    "book": 1,
+    "unit": 10,
+    "topicId": 10,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand different sports months and seasons.",
+    "statementUz": "Tushuna olaman: different sports months and seasons"
+  },
+  {
+    "id": "pf_b1_u10_7",
+    "book": 1,
+    "unit": 10,
+    "topicId": 10,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask and answer questions about recent past activities.",
+    "statementUz": "Savol-javob qila olaman: recent past activities"
+  },
+  {
+    "id": "pf_b1_u10_8",
+    "book": 1,
+    "unit": 10,
+    "topicId": 10,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask and answer questions about sports and holidays.",
+    "statementUz": "Savol-javob qila olaman: sports and holidays"
+  },
+  {
+    "id": "pf_b1_u10_9",
+    "book": 1,
+    "unit": 10,
+    "topicId": 10,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can act out short conversations about holidays and tourism.",
+    "statementUz": "Rol o'ynay olaman: short conversations about holidays and tourism"
+  },
+  {
+    "id": "pf_b1_u10_10",
+    "book": 1,
+    "unit": 10,
+    "topicId": 10,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can say the days of the week, months and seasons.",
+    "statementUz": "Ayta olaman: the days of the week, months and seasons"
+  },
+  {
+    "id": "pf_b1_u10_11",
+    "book": 1,
+    "unit": 10,
+    "topicId": 10,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can describe a day or recent activities in the past.",
+    "statementUz": "Tasvirlay olaman: a day or recent activities in the past"
+  },
+  {
+    "id": "pf_b1_u10_12",
+    "book": 1,
+    "unit": 10,
+    "topicId": 10,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can talk about pictures.",
+    "statementUz": "Gapira olaman: pictures"
+  },
+  {
+    "id": "pf_b1_u10_13",
+    "book": 1,
+    "unit": 10,
+    "topicId": 10,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can describe someone’s sport and leisure interests.",
+    "statementUz": "Tasvirlay olaman: someone’s sport and leisure interests"
+  },
+  {
+    "id": "pf_b1_u10_14",
+    "book": 1,
+    "unit": 10,
+    "topicId": 10,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can talk about holidays and tourism.",
+    "statementUz": "Gapira olaman: holidays and tourism"
+  },
+  {
+    "id": "pf_b1_u10_15",
+    "book": 1,
+    "unit": 10,
+    "topicId": 10,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can show time using the right phrases.",
+    "statementUz": "Qila olaman: show time using the right phrases"
+  },
+  {
+    "id": "pf_b1_u10_16",
+    "book": 1,
+    "unit": 10,
+    "topicId": 10,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can use more questions to make a conversation Ionger.",
+    "statementUz": "Qo'llay olaman: more questions to make a conversation Ionger"
+  },
+  {
+    "id": "pf_b1_u10_17",
+    "book": 1,
+    "unit": 10,
+    "topicId": 10,
+    "cefr": "A1",
+    "skillUz": "Yozish",
+    "statementEn": "I can complete a short questionnaire.",
+    "statementUz": "To'ldira olaman: a short questionnaire"
+  },
+  {
+    "id": "pf_b1_u10_18",
+    "book": 1,
+    "unit": 10,
+    "topicId": 10,
+    "cefr": "A1",
+    "skillUz": "Yozish",
+    "statementEn": "I can write a description of a holiday.",
+    "statementUz": "Yoza olaman: a description of a holiday"
+  },
+  {
+    "id": "pf_b1_u11_1",
+    "book": 1,
+    "unit": 11,
+    "topicId": 11,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand people talking about themselves and what they can do.",
+    "statementUz": "Tushuna olaman: people talking about themselves and what they can do"
+  },
+  {
+    "id": "pf_b1_u11_2",
+    "book": 1,
+    "unit": 11,
+    "topicId": 11,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand short conversations.",
+    "statementUz": "Tushuna olaman: short conversations"
+  },
+  {
+    "id": "pf_b1_u11_3",
+    "book": 1,
+    "unit": 11,
+    "topicId": 11,
+    "cefr": "A1",
+    "skillUz": "O'qish",
+    "statementEn": "I can understand a description of smartphones.",
+    "statementUz": "Tushuna olaman: a description of smartphones"
+  },
+  {
+    "id": "pf_b1_u11_4",
+    "book": 1,
+    "unit": 11,
+    "topicId": 11,
+    "cefr": "A1",
+    "skillUz": "O'qish",
+    "statementEn": "I can understand a text about smartphones.",
+    "statementUz": "Tushuna olaman: a text about smartphones"
+  },
+  {
+    "id": "pf_b1_u11_5",
+    "book": 1,
+    "unit": 11,
+    "topicId": 11,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask and answer questions about ability.",
+    "statementUz": "Savol-javob qila olaman: ability"
+  },
+  {
+    "id": "pf_b1_u11_6",
+    "book": 1,
+    "unit": 11,
+    "topicId": 11,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can make and respond to offers and requests.",
+    "statementUz": "Tuza olaman: and respond to offers and requests"
+  },
+  {
+    "id": "pf_b1_u11_7",
+    "book": 1,
+    "unit": 11,
+    "topicId": 11,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can share ideas and knowledge on a topic.",
+    "statementUz": "Qila olaman: share ideas and knowledge on a topic"
+  },
+  {
+    "id": "pf_b1_u11_8",
+    "book": 1,
+    "unit": 11,
+    "topicId": 11,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can act out conversations.",
+    "statementUz": "Rol o'ynay olaman: conversations"
+  },
+  {
+    "id": "pf_b1_u11_9",
+    "book": 1,
+    "unit": 11,
+    "topicId": 11,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can talk about myself and what I can do.",
+    "statementUz": "Gapira olaman: myself and what I can do"
+  },
+  {
+    "id": "pf_b1_u11_10",
+    "book": 1,
+    "unit": 11,
+    "topicId": 11,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can talk about pictures.",
+    "statementUz": "Gapira olaman: pictures"
+  },
+  {
+    "id": "pf_b1_u11_11",
+    "book": 1,
+    "unit": 11,
+    "topicId": 11,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can talk about smartphones.",
+    "statementUz": "Gapira olaman: smartphones"
+  },
+  {
+    "id": "pf_b1_u11_12",
+    "book": 1,
+    "unit": 11,
+    "topicId": 11,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask for things and offer help.",
+    "statementUz": "So'ray olaman: things and offer help"
+  },
+  {
+    "id": "pf_b1_u11_13",
+    "book": 1,
+    "unit": 11,
+    "topicId": 11,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can think of examples to help me remember vocabulary.",
+    "statementUz": "Qila olaman: think of examples to help me remember vocabulary"
+  },
+  {
+    "id": "pf_b1_u11_14",
+    "book": 1,
+    "unit": 11,
+    "topicId": 11,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can work well in a group.",
+    "statementUz": "Qila olaman: work well in a group"
+  },
+  {
+    "id": "pf_b1_u12_1",
+    "book": 1,
+    "unit": 12,
+    "topicId": 12,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand short, everyday conversations in town and at home.",
+    "statementUz": "Tushuna olaman: short, everyday conversations in town and at home"
+  },
+  {
+    "id": "pf_b1_u12_2",
+    "book": 1,
+    "unit": 12,
+    "topicId": 12,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can write down what I hear.",
+    "statementUz": "Yoza olaman: down what I hear"
+  },
+  {
+    "id": "pf_b1_u12_3",
+    "book": 1,
+    "unit": 12,
+    "topicId": 12,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand people talking about wishes and needs, and Iikes and dislikes.",
+    "statementUz": "Tushuna olaman: people talking about wishes and needs, and Iikes and dislikes"
+  },
+  {
+    "id": "pf_b1_u12_4",
+    "book": 1,
+    "unit": 12,
+    "topicId": 12,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can tell the difference between phrases that sound similar.",
+    "statementUz": "Ayta olaman: the difference between phrases that sound similar"
+  },
+  {
+    "id": "pf_b1_u12_5",
+    "book": 1,
+    "unit": 12,
+    "topicId": 12,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand different shops, services activities and signs in town.",
+    "statementUz": "Tushuna olaman: different shops, services activities and signs in town"
+  },
+  {
+    "id": "pf_b1_u12_6",
+    "book": 1,
+    "unit": 12,
+    "topicId": 12,
+    "cefr": "A1",
+    "skillUz": "O'qish",
+    "statementEn": "I can understand short texts about food.",
+    "statementUz": "Tushuna olaman: short texts about food"
+  },
+  {
+    "id": "pf_b1_u12_7",
+    "book": 1,
+    "unit": 12,
+    "topicId": 12,
+    "cefr": "A1",
+    "skillUz": "O'qish",
+    "statementEn": "I can understand a menu.",
+    "statementUz": "Tushuna olaman: a menu"
+  },
+  {
+    "id": "pf_b1_u12_8",
+    "book": 1,
+    "unit": 12,
+    "topicId": 12,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can act out short, everyday conversations in town and at home.",
+    "statementUz": "Rol o'ynay olaman: short, everyday conversations in town and at home"
+  },
+  {
+    "id": "pf_b1_u12_9",
+    "book": 1,
+    "unit": 12,
+    "topicId": 12,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask and answer questions about wishes and needs, and likes and dislikes.",
+    "statementUz": "Savol-javob qila olaman: wishes and needs, and likes and dislikes"
+  },
+  {
+    "id": "pf_b1_u12_10",
+    "book": 1,
+    "unit": 12,
+    "topicId": 12,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can order food and drink in a restaurant.",
+    "statementUz": "Buyurtma bera olaman: food and drink in a restaurant"
+  },
+  {
+    "id": "pf_b1_u12_11",
+    "book": 1,
+    "unit": 12,
+    "topicId": 12,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can talk about my wishes and needs, likes and dislikes.",
+    "statementUz": "Gapira olaman: my wishes and needs, likes and dislikes"
+  },
+  {
+    "id": "pf_b1_u12_12",
+    "book": 1,
+    "unit": 12,
+    "topicId": 12,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can talk about my free time and arrange to do things with people.",
+    "statementUz": "Gapira olaman: my free time and arrange to do things with people"
+  },
+  {
+    "id": "pf_b1_u12_13",
+    "book": 1,
+    "unit": 12,
+    "topicId": 12,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can describe the main points in a text.",
+    "statementUz": "Tasvirlay olaman: the main points in a text"
+  },
+  {
+    "id": "pf_b1_u12_14",
+    "book": 1,
+    "unit": 12,
+    "topicId": 12,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can summarize what people say.",
+    "statementUz": "Qila olaman: summarize what people say"
+  },
+  {
+    "id": "pf_b1_u12_15",
+    "book": 1,
+    "unit": 12,
+    "topicId": 12,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can swap and compare information with other people.",
+    "statementUz": "Qila olaman: swap and compare information with other people"
+  },
+  {
+    "id": "pf_b1_u12_16",
+    "book": 1,
+    "unit": 12,
+    "topicId": 12,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can say what I think.",
+    "statementUz": "Ayta olaman: what I think"
+  },
+  {
+    "id": "pf_b1_u12_17",
+    "book": 1,
+    "unit": 12,
+    "topicId": 12,
+    "cefr": "A1",
+    "skillUz": "Yozish",
+    "statementEn": "I can make notes to complete a table.",
+    "statementUz": "Tuza olaman: notes to complete a table"
+  },
+  {
+    "id": "pf_b1_u12_18",
+    "book": 1,
+    "unit": 12,
+    "topicId": 12,
+    "cefr": "A1",
+    "skillUz": "Yozish",
+    "statementEn": "I can write an everyday conversation.",
+    "statementUz": "Yoza olaman: an everyday conversation"
+  },
+  {
+    "id": "pf_b1_u13_1",
+    "book": 1,
+    "unit": 13,
+    "topicId": 13,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand clothes vocabulary.",
+    "statementUz": "Tushuna olaman: clothes vocabulary"
+  },
+  {
+    "id": "pf_b1_u13_2",
+    "book": 1,
+    "unit": 13,
+    "topicId": 13,
+    "cefr": "A1",
+    "skillUz": "O'qish",
+    "statementEn": "I can understand descriptions of what people are wearing and doing.",
+    "statementUz": "Tushuna olaman: descriptions of what people are wearing and doing"
+  },
+  {
+    "id": "pf_b1_u13_3",
+    "book": 1,
+    "unit": 13,
+    "topicId": 13,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand short everyday conversations.",
+    "statementUz": "Tushuna olaman: short everyday conversations"
+  },
+  {
+    "id": "pf_b1_u13_4",
+    "book": 1,
+    "unit": 13,
+    "topicId": 13,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand colours and clothes vocabulary.",
+    "statementUz": "Tushuna olaman: colours and clothes vocabulary"
+  },
+  {
+    "id": "pf_b1_u13_5",
+    "book": 1,
+    "unit": 13,
+    "topicId": 13,
+    "cefr": "A1",
+    "skillUz": "O'qish",
+    "statementEn": "I can understand a short text about someone's day.",
+    "statementUz": "Tushuna olaman: a short text about someone's day"
+  },
+  {
+    "id": "pf_b1_u13_6",
+    "book": 1,
+    "unit": 13,
+    "topicId": 13,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask and answer questions about people's clothes.",
+    "statementUz": "Savol-javob qila olaman: people's clothes"
+  },
+  {
+    "id": "pf_b1_u13_7",
+    "book": 1,
+    "unit": 13,
+    "topicId": 13,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask and answer questions about what people are wearing and doing.",
+    "statementUz": "Savol-javob qila olaman: what people are wearing and doing"
+  },
+  {
+    "id": "pf_b1_u13_8",
+    "book": 1,
+    "unit": 13,
+    "topicId": 13,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can share ideas and knowledge on a subject.",
+    "statementUz": "Qila olaman: share ideas and knowledge on a subject"
+  },
+  {
+    "id": "pf_b1_u13_9",
+    "book": 1,
+    "unit": 13,
+    "topicId": 13,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can act out short everyday conversations.",
+    "statementUz": "Rol o'ynay olaman: short everyday conversations"
+  },
+  {
+    "id": "pf_b1_u13_10",
+    "book": 1,
+    "unit": 13,
+    "topicId": 13,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can talk about colours.",
+    "statementUz": "Gapira olaman: colours"
+  },
+  {
+    "id": "pf_b1_u13_11",
+    "book": 1,
+    "unit": 13,
+    "topicId": 13,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can describe what someone is wearing.",
+    "statementUz": "Tasvirlay olaman: what someone is wearing"
+  },
+  {
+    "id": "pf_b1_u13_12",
+    "book": 1,
+    "unit": 13,
+    "topicId": 13,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can describe what someone is doing.",
+    "statementUz": "Tasvirlay olaman: what someone is doing"
+  },
+  {
+    "id": "pf_b1_u13_13",
+    "book": 1,
+    "unit": 13,
+    "topicId": 13,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can respond to problems.",
+    "statementUz": "Qila olaman: respond to problems"
+  },
+  {
+    "id": "pf_b1_u13_14",
+    "book": 1,
+    "unit": 13,
+    "topicId": 13,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can say what I think.",
+    "statementUz": "Ayta olaman: what I think"
+  },
+  {
+    "id": "pf_b1_u13_15",
+    "book": 1,
+    "unit": 13,
+    "topicId": 13,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can suggest solutions to a problem.",
+    "statementUz": "Qila olaman: suggest solutions to a problem"
+  },
+  {
+    "id": "pf_b1_u14_1",
+    "book": 1,
+    "unit": 14,
+    "topicId": 14,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand short everyday conversations.",
+    "statementUz": "Tushuna olaman: short everyday conversations"
+  },
+  {
+    "id": "pf_b1_u14_2",
+    "book": 1,
+    "unit": 14,
+    "topicId": 14,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can see different stress patterns in words.",
+    "statementUz": "Qila olaman: see different stress patterns in words"
+  },
+  {
+    "id": "pf_b1_u14_3",
+    "book": 1,
+    "unit": 14,
+    "topicId": 14,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand people talking about their lives.",
+    "statementUz": "Tushuna olaman: people talking about their lives"
+  },
+  {
+    "id": "pf_b1_u14_4",
+    "book": 1,
+    "unit": 14,
+    "topicId": 14,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can read a map.",
+    "statementUz": "O'qiy olaman: a map"
+  },
+  {
+    "id": "pf_b1_u14_5",
+    "book": 1,
+    "unit": 14,
+    "topicId": 14,
+    "cefr": "A1",
+    "skillUz": "O'qish",
+    "statementEn": "I can understand holiday information.",
+    "statementUz": "Tushuna olaman: holiday information"
+  },
+  {
+    "id": "pf_b1_u14_6",
+    "book": 1,
+    "unit": 14,
+    "topicId": 14,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand a conversation about holiday plans.",
+    "statementUz": "Tushuna olaman: a conversation about holiday plans"
+  },
+  {
+    "id": "pf_b1_u14_7",
+    "book": 1,
+    "unit": 14,
+    "topicId": 14,
+    "cefr": "A1",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand vocabulary for life events.",
+    "statementUz": "Tushuna olaman: vocabulary for life events"
+  },
+  {
+    "id": "pf_b1_u14_8",
+    "book": 1,
+    "unit": 14,
+    "topicId": 14,
+    "cefr": "A1",
+    "skillUz": "O'qish",
+    "statementEn": "I can understand short texts about people's lives.",
+    "statementUz": "Tushuna olaman: short texts about people's lives"
+  },
+  {
+    "id": "pf_b1_u14_9",
+    "book": 1,
+    "unit": 14,
+    "topicId": 14,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask and answer questions about holidays and travel.",
+    "statementUz": "Savol-javob qila olaman: holidays and travel"
+  },
+  {
+    "id": "pf_b1_u14_10",
+    "book": 1,
+    "unit": 14,
+    "topicId": 14,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can act out a conversation about holiday plans.",
+    "statementUz": "Rol o'ynay olaman: a conversation about holiday plans"
+  },
+  {
+    "id": "pf_b1_u14_11",
+    "book": 1,
+    "unit": 14,
+    "topicId": 14,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask and answer questions about future plans.",
+    "statementUz": "Savol-javob qila olaman: future plans"
+  },
+  {
+    "id": "pf_b1_u14_12",
+    "book": 1,
+    "unit": 14,
+    "topicId": 14,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask and answer questions in order to get to know someone.",
+    "statementUz": "Qila olaman: ask and answer questions in order to get to know someone"
+  },
+  {
+    "id": "pf_b1_u14_13",
+    "book": 1,
+    "unit": 14,
+    "topicId": 14,
+    "cefr": "A1",
+    "skillUz": "Suhbat",
+    "statementEn": "I can act out short everyday conversations.",
+    "statementUz": "Rol o'ynay olaman: short everyday conversations"
+  },
+  {
+    "id": "pf_b1_u14_14",
+    "book": 1,
+    "unit": 14,
+    "topicId": 14,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can talk about my travel habits.",
+    "statementUz": "Gapira olaman: my travel habits"
+  },
+  {
+    "id": "pf_b1_u14_15",
+    "book": 1,
+    "unit": 14,
+    "topicId": 14,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can talk about my future plans.",
+    "statementUz": "Gapira olaman: my future plans"
+  },
+  {
+    "id": "pf_b1_u14_16",
+    "book": 1,
+    "unit": 14,
+    "topicId": 14,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can describe the main points in a text.",
+    "statementUz": "Tasvirlay olaman: the main points in a text"
+  },
+  {
+    "id": "pf_b1_u14_17",
+    "book": 1,
+    "unit": 14,
+    "topicId": 14,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can talk about myself and my life.",
+    "statementUz": "Gapira olaman: myself and my life"
+  },
+  {
+    "id": "pf_b1_u14_18",
+    "book": 1,
+    "unit": 14,
+    "topicId": 14,
+    "cefr": "A1",
+    "skillUz": "Gapirish",
+    "statementEn": "I can correct mistakes in written sentences.",
+    "statementUz": "Qila olaman: correct mistakes in written sentences"
+  },
+  {
+    "id": "pf_b1_u14_19",
+    "book": 1,
+    "unit": 14,
+    "topicId": 14,
+    "cefr": "A1",
+    "skillUz": "Yozish",
+    "statementEn": "I can write about my life.",
+    "statementUz": "Yoza olaman: about my life"
+  },
+  {
+    "id": "pf_b2_u1_1",
+    "book": 2,
+    "unit": 1,
+    "topicId": 15,
+    "cefr": "A2",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand everyday introductions and personal details.",
+    "statementUz": "Kundalik tanishuv va shaxsiy ma'lumotlarni tushuna olaman."
+  },
+  {
+    "id": "pf_b2_u1_2",
+    "book": 2,
+    "unit": 1,
+    "topicId": 15,
+    "cefr": "A2",
+    "skillUz": "O'qish",
+    "statementEn": "I can understand a short student blog about living in another country.",
+    "statementUz": "Boshqa davlatda yashash haqidagi qisqa talaba blogini tushuna olaman."
+  },
+  {
+    "id": "pf_b2_u1_3",
+    "book": 2,
+    "unit": 1,
+    "topicId": 15,
+    "cefr": "A2",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask and answer questions about names, family, and hometown.",
+    "statementUz": "Ism, oila va tug'ilgan shahar haqida savol-javob qila olaman."
+  },
+  {
+    "id": "pf_b2_u1_4",
+    "book": 2,
+    "unit": 1,
+    "topicId": 15,
+    "cefr": "A2",
+    "skillUz": "Gapirish",
+    "statementEn": "I can describe my family using possessive 's and adjectives.",
+    "statementUz": "Egalik 's va sifatlar bilan oilamni tasvirlay olaman."
+  },
+  {
+    "id": "pf_b2_u1_5",
+    "book": 2,
+    "unit": 1,
+    "topicId": 15,
+    "cefr": "A2",
+    "skillUz": "Yozish",
+    "statementEn": "I can write a short online blog introducing myself.",
+    "statementUz": "O'zimni tanishtiruvchi qisqa onlayn blog yoza olaman."
+  },
+  {
+    "id": "pf_b2_u2_1",
+    "book": 2,
+    "unit": 2,
+    "topicId": 16,
+    "cefr": "A2",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand descriptions of different jobs and routines.",
+    "statementUz": "Turli kasblar va kun tartibi ta'riflarini tushuna olaman."
+  },
+  {
+    "id": "pf_b2_u2_2",
+    "book": 2,
+    "unit": 2,
+    "topicId": 16,
+    "cefr": "A2",
+    "skillUz": "O'qish",
+    "statementEn": "I can understand a text comparing two very different lifestyles.",
+    "statementUz": "Ikki xil hayot tarzini taqqoslovchi matnni tushuna olaman."
+  },
+  {
+    "id": "pf_b2_u2_3",
+    "book": 2,
+    "unit": 2,
+    "topicId": 16,
+    "cefr": "A2",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask and tell the exact time in everyday conversations.",
+    "statementUz": "Kundalik suhbatda aniq vaqtni so'ray va ayta olaman."
+  },
+  {
+    "id": "pf_b2_u2_4",
+    "book": 2,
+    "unit": 2,
+    "topicId": 16,
+    "cefr": "A2",
+    "skillUz": "Gapirish",
+    "statementEn": "I can talk about a family member's daily routine using he/she Present Simple.",
+    "statementUz": "Oila a'zomning kun tartibi haqida Present Simple da gapira olaman."
+  },
+  {
+    "id": "pf_b2_u2_5",
+    "book": 2,
+    "unit": 2,
+    "topicId": 16,
+    "cefr": "A2",
+    "skillUz": "Yozish",
+    "statementEn": "I can improve my writing style using subject and object pronouns.",
+    "statementUz": "Olmoshlardan foydalanib yozma matn uslubini yaxshilay olaman."
+  },
+  {
+    "id": "pf_b2_u3_1",
+    "book": 2,
+    "unit": 3,
+    "topicId": 17,
+    "cefr": "A2",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand people talking about their work-life balance.",
+    "statementUz": "Ish va dam olish muvozanati haqidagi suhbatlarni tushuna olaman."
+  },
+  {
+    "id": "pf_b2_u3_2",
+    "book": 2,
+    "unit": 3,
+    "topicId": 17,
+    "cefr": "A2",
+    "skillUz": "O'qish",
+    "statementEn": "I can read articles about how busy people spend their weekends.",
+    "statementUz": "Band insonlarning dam olish kunlari haqidagi maqolalarni o'qiy olaman."
+  },
+  {
+    "id": "pf_b2_u3_3",
+    "book": 2,
+    "unit": 3,
+    "topicId": 17,
+    "cefr": "A2",
+    "skillUz": "Suhbat",
+    "statementEn": "I can use social expressions politely in everyday situations.",
+    "statementUz": "Kundalik vaziyatlarda muloyim ijtimoiy iboralarni qo'llay olaman."
+  },
+  {
+    "id": "pf_b2_u3_4",
+    "book": 2,
+    "unit": 3,
+    "topicId": 17,
+    "cefr": "A2",
+    "skillUz": "Gapirish",
+    "statementEn": "I can talk about seasons, months, and my favourite free-time activities.",
+    "statementUz": "Fasllar, oylar va bo'sh vaqtdagi mashg'ulotlarim haqida gapira olaman."
+  },
+  {
+    "id": "pf_b2_u3_5",
+    "book": 2,
+    "unit": 3,
+    "topicId": 17,
+    "cefr": "A2",
+    "skillUz": "Yozish",
+    "statementEn": "I can fill in an application form with accurate personal details.",
+    "statementUz": "Ariza shaklini aniq shaxsiy ma'lumotlar bilan to'ldira olaman."
+  },
+  {
+    "id": "pf_b2_u4_1",
+    "book": 2,
+    "unit": 4,
+    "topicId": 18,
+    "cefr": "A2",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand someone describing rooms, objects, and prices.",
+    "statementUz": "Xonalar, buyumlar va narxlar ta'rifini tushuna olaman."
+  },
+  {
+    "id": "pf_b2_u4_2",
+    "book": 2,
+    "unit": 4,
+    "topicId": 18,
+    "cefr": "A2",
+    "skillUz": "O'qish",
+    "statementEn": "I can read a factual description of a famous historic building.",
+    "statementUz": "Mashhur tarixiy bino haqidagi ma'lumotli matnni o'qiy olaman."
+  },
+  {
+    "id": "pf_b2_u4_3",
+    "book": 2,
+    "unit": 4,
+    "topicId": 18,
+    "cefr": "A2",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask and answer about numbers, prices, and rooms in a house.",
+    "statementUz": "Raqamlar, narxlar va uydagi xonalar haqida savol-javob qila olaman."
+  },
+  {
+    "id": "pf_b2_u4_4",
+    "book": 2,
+    "unit": 4,
+    "topicId": 18,
+    "cefr": "A2",
+    "skillUz": "Gapirish",
+    "statementEn": "I can describe my home using there is/are, some/any, and prepositions.",
+    "statementUz": "Uyimni there is/are, some/any va predloglar bilan tasvirlay olaman."
+  },
+  {
+    "id": "pf_b2_u4_5",
+    "book": 2,
+    "unit": 4,
+    "topicId": 18,
+    "cefr": "A2",
+    "skillUz": "Yozish",
+    "statementEn": "I can describe my home using linking words (and, so, but, because).",
+    "statementUz": "Bog'lovchilar (and, so, but, because) bilan uyim haqida yoza olaman."
+  },
+  {
+    "id": "pf_b2_u5_1",
+    "book": 2,
+    "unit": 5,
+    "topicId": 19,
+    "cefr": "A2",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand short profiles of talented people in history.",
+    "statementUz": "Tarixdagi iqtidorli insonlar haqidagi qisqa ma'lumotlarni tushuna olaman."
+  },
+  {
+    "id": "pf_b2_u5_2",
+    "book": 2,
+    "unit": 5,
+    "topicId": 19,
+    "cefr": "A2",
+    "skillUz": "O'qish",
+    "statementEn": "I can understand an article about a talented musical family.",
+    "statementUz": "Iqtidorli musiqachilar oilasi haqidagi maqolani tushuna olaman."
+  },
+  {
+    "id": "pf_b2_u5_3",
+    "book": 2,
+    "unit": 5,
+    "topicId": 19,
+    "cefr": "A2",
+    "skillUz": "Suhbat",
+    "statementEn": "I can make and respond to polite requests using Can/Could you...?",
+    "statementUz": "Can/Could you...? bilan muloyim iltimoslar qila olaman."
+  },
+  {
+    "id": "pf_b2_u5_4",
+    "book": 2,
+    "unit": 5,
+    "topicId": 19,
+    "cefr": "A2",
+    "skillUz": "Gapirish",
+    "statementEn": "I can talk about present abilities (can) and past abilities (could).",
+    "statementUz": "Hozirgi (can) va o'tmishdagi (could) qobiliyatlarim haqida gapira olaman."
+  },
+  {
+    "id": "pf_b2_u5_5",
+    "book": 2,
+    "unit": 5,
+    "topicId": 19,
+    "cefr": "A2",
+    "skillUz": "Yozish",
+    "statementEn": "I can write a formal email applying for a job.",
+    "statementUz": "Ishga ariza topshirish uchun rasmiy email yoza olaman."
+  },
+  {
+    "id": "pf_b2_u6_1",
+    "book": 2,
+    "unit": 6,
+    "topicId": 20,
+    "cefr": "A2",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand stories about past events and important years.",
+    "statementUz": "O'tmishdagi voqealar va muhim yillar haqidagi hikoyalarni tushuna olaman."
+  },
+  {
+    "id": "pf_b2_u6_2",
+    "book": 2,
+    "unit": 6,
+    "topicId": 20,
+    "cefr": "A2",
+    "skillUz": "O'qish",
+    "statementEn": "I can understand a short story with regular and irregular Past Simple verbs.",
+    "statementUz": "To'g'ri va noto'g'ri Past Simple fe'llari bor hikoyani tushuna olaman."
+  },
+  {
+    "id": "pf_b2_u6_3",
+    "book": 2,
+    "unit": 6,
+    "topicId": 20,
+    "cefr": "A2",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask and say dates accurately (e.g. the twentieth of July).",
+    "statementUz": "Sanalarni ingliz tilida aniq so'ray va ayta olaman."
+  },
+  {
+    "id": "pf_b2_u6_4",
+    "book": 2,
+    "unit": 6,
+    "topicId": 20,
+    "cefr": "A2",
+    "skillUz": "Gapirish",
+    "statementEn": "I can describe feelings using -ed and -ing adjectives (bored/boring).",
+    "statementUz": "-ed va -ing sifatlar yordamida his-tuyg'ularni ifodalay olaman."
+  },
+  {
+    "id": "pf_b2_u6_5",
+    "book": 2,
+    "unit": 6,
+    "topicId": 20,
+    "cefr": "A2",
+    "skillUz": "Yozish",
+    "statementEn": "I can write a short biography using linking words (however, until).",
+    "statementUz": "Qisqa tarjimai holni bog'lovchi so'zlar bilan yoza olaman."
+  },
+  {
+    "id": "pf_b2_u7_1",
+    "book": 2,
+    "unit": 7,
+    "topicId": 21,
+    "cefr": "A2",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand interviews about historical moments and memories.",
+    "statementUz": "Tarixiy lahzalar va xotiralar haqidagi intervyularni tushuna olaman."
+  },
+  {
+    "id": "pf_b2_u7_2",
+    "book": 2,
+    "unit": 7,
+    "topicId": 21,
+    "cefr": "A2",
+    "skillUz": "O'qish",
+    "statementEn": "I can read short texts about inventions that changed the world.",
+    "statementUz": "Dunyoni o'zgartirgan ixtirolar haqidagi matnlarni o'qiy olaman."
+  },
+  {
+    "id": "pf_b2_u7_3",
+    "book": 2,
+    "unit": 7,
+    "topicId": 21,
+    "cefr": "A2",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask Past Simple questions and give negative answers accurately.",
+    "statementUz": "Past Simple savollari va inkor javoblarini to'g'ri tuza olaman."
+  },
+  {
+    "id": "pf_b2_u7_4",
+    "book": 2,
+    "unit": 7,
+    "topicId": 21,
+    "cefr": "A2",
+    "skillUz": "Gapirish",
+    "statementEn": "I can use time prepositions (in, at, on) and adverbs correctly.",
+    "statementUz": "Vaqt predloglari (in, at, on) va ravishlarni to'g'ri ishlata olaman."
+  },
+  {
+    "id": "pf_b2_u7_5",
+    "book": 2,
+    "unit": 7,
+    "topicId": 21,
+    "cefr": "A2",
+    "skillUz": "Yozish",
+    "statementEn": "I can write a short paragraph about a memorable past day.",
+    "statementUz": "Esda qolarli o'tmishdagi kun haqida qisqa matn yoza olaman."
+  },
+  {
+    "id": "pf_b2_u8_1",
+    "book": 2,
+    "unit": 8,
+    "topicId": 22,
+    "cefr": "A2",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand conversations about shopping and ordering food.",
+    "statementUz": "Xarid qilish va taom buyurtma berish haqidagi suhbatlarni tushuna olaman."
+  },
+  {
+    "id": "pf_b2_u8_2",
+    "book": 2,
+    "unit": 8,
+    "topicId": 22,
+    "cefr": "A2",
+    "skillUz": "O'qish",
+    "statementEn": "I can understand a text about street food and recipes worldwide.",
+    "statementUz": "Dunyo ko'cha taomlari va retseptlari haqidagi matnni tushuna olaman."
+  },
+  {
+    "id": "pf_b2_u8_3",
+    "book": 2,
+    "unit": 8,
+    "topicId": 22,
+    "cefr": "A2",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask for daily items and quantities using much/many and some/any.",
+    "statementUz": "much/many va some/any bilan kundalik mahsulotlarni so'ray olaman."
+  },
+  {
+    "id": "pf_b2_u8_4",
+    "book": 2,
+    "unit": 8,
+    "topicId": 22,
+    "cefr": "A2",
+    "skillUz": "Gapirish",
+    "statementEn": "I can distinguish between Do you like...? and Would you like...?",
+    "statementUz": "Do you like...? va Would you like...? farqini to'g'ri qo'llay olaman."
+  },
+  {
+    "id": "pf_b2_u8_5",
+    "book": 2,
+    "unit": 8,
+    "topicId": 22,
+    "cefr": "A2",
+    "skillUz": "Yozish",
+    "statementEn": "I can write a shopping list and a short recipe.",
+    "statementUz": "Xarid ro'yxati va qisqa taom retseptini yoza olaman."
+  },
+  {
+    "id": "pf_b2_u9_1",
+    "book": 2,
+    "unit": 9,
+    "topicId": 23,
+    "cefr": "A2",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand directions and descriptions of towns and cities.",
+    "statementUz": "Yo'l ko'rsatmalari va shaharlar ta'rifini tushuna olaman."
+  },
+  {
+    "id": "pf_b2_u9_2",
+    "book": 2,
+    "unit": 9,
+    "topicId": 23,
+    "cefr": "A2",
+    "skillUz": "O'qish",
+    "statementEn": "I can read a text comparing city life and countryside life.",
+    "statementUz": "Shahar va qishloq hayotini taqqoslovchi matnni o'qiy olaman."
+  },
+  {
+    "id": "pf_b2_u9_3",
+    "book": 2,
+    "unit": 9,
+    "topicId": 23,
+    "cefr": "A2",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask for and give clear directions using prepositions of movement.",
+    "statementUz": "Harakat predloglari bilan aniq yo'l so'ray va ko'rsata olaman."
+  },
+  {
+    "id": "pf_b2_u9_4",
+    "book": 2,
+    "unit": 9,
+    "topicId": 23,
+    "cefr": "A2",
+    "skillUz": "Gapirish",
+    "statementEn": "I can compare places using comparative and superlative adjectives.",
+    "statementUz": "Qiyosiy va orttirma sifatlar bilan joylarni taqqoslay olaman."
+  },
+  {
+    "id": "pf_b2_u9_5",
+    "book": 2,
+    "unit": 9,
+    "topicId": 23,
+    "cefr": "A2",
+    "skillUz": "Yozish",
+    "statementEn": "I can write a short guide describing my hometown.",
+    "statementUz": "O'z shahrim haqida qisqa qo'llanma yoza olaman."
+  },
+  {
+    "id": "pf_b2_u10_1",
+    "book": 2,
+    "unit": 10,
+    "topicId": 24,
+    "cefr": "A2",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand people describing what is happening right now.",
+    "statementUz": "Ayni paytda sodir bo'layotgan voqealar ta'rifini tushuna olaman."
+  },
+  {
+    "id": "pf_b2_u10_2",
+    "book": 2,
+    "unit": 10,
+    "topicId": 24,
+    "cefr": "A2",
+    "skillUz": "O'qish",
+    "statementEn": "I can read descriptions of people's appearance and clothes.",
+    "statementUz": "Insonlarning tashqi ko'rinishi va kiyimlari ta'rifini o'qiy olaman."
+  },
+  {
+    "id": "pf_b2_u10_3",
+    "book": 2,
+    "unit": 10,
+    "topicId": 24,
+    "cefr": "A2",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask and answer about clothes and possessions (Whose / Who's).",
+    "statementUz": "Kiyimlar va egalik (Whose / Who's) haqida savol-javob qila olaman."
+  },
+  {
+    "id": "pf_b2_u10_4",
+    "book": 2,
+    "unit": 10,
+    "topicId": 24,
+    "cefr": "A2",
+    "skillUz": "Gapirish",
+    "statementEn": "I can contrast Present Simple routines with Present Continuous actions.",
+    "statementUz": "Present Simple va Present Continuous farqini nutqda qo'llay olaman."
+  },
+  {
+    "id": "pf_b2_u10_5",
+    "book": 2,
+    "unit": 10,
+    "topicId": 24,
+    "cefr": "A2",
+    "skillUz": "Yozish",
+    "statementEn": "I can write a short description of a friend's appearance and outfit.",
+    "statementUz": "Do'stimning tashqi ko'rinishi va kiyimini yozma tasvirlay olaman."
+  },
+  {
+    "id": "pf_b2_u11_1",
+    "book": 2,
+    "unit": 11,
+    "topicId": 25,
+    "cefr": "A2",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand weather forecasts and future travel plans.",
+    "statementUz": "Ob-havo ma'lumoti va kelajakdagi sayohat rejalarini tushuna olaman."
+  },
+  {
+    "id": "pf_b2_u11_2",
+    "book": 2,
+    "unit": 11,
+    "topicId": 25,
+    "cefr": "A2",
+    "skillUz": "O'qish",
+    "statementEn": "I can read an article about someone's upcoming adventure.",
+    "statementUz": "Kelgusi sarguzasht haqidagi maqolani o'qiy olaman."
+  },
+  {
+    "id": "pf_b2_u11_3",
+    "book": 2,
+    "unit": 11,
+    "topicId": 25,
+    "cefr": "A2",
+    "skillUz": "Suhbat",
+    "statementEn": "I can make suggestions and talk about the weather.",
+    "statementUz": "Takliflar bildira olaman va ob-havo haqida suhbatlasha olaman."
+  },
+  {
+    "id": "pf_b2_u11_4",
+    "book": 2,
+    "unit": 11,
+    "topicId": 25,
+    "cefr": "A2",
+    "skillUz": "Gapirish",
+    "statementEn": "I can express future plans (going to) and purpose (to + verb).",
+    "statementUz": "Kelajak rejalari (going to) va maqsadni (to + fe'l) ifodalay olaman."
+  },
+  {
+    "id": "pf_b2_u11_5",
+    "book": 2,
+    "unit": 11,
+    "topicId": 25,
+    "cefr": "A2",
+    "skillUz": "Yozish",
+    "statementEn": "I can write a holiday plan describing places and activities.",
+    "statementUz": "Joylar va mashg'ulotlarni ko'rsatib ta'til rejasini yoza olaman."
+  },
+  {
+    "id": "pf_b2_u12_1",
+    "book": 2,
+    "unit": 12,
+    "topicId": 26,
+    "cefr": "A2",
+    "skillUz": "Tinglash",
+    "statementEn": "I can understand people discussing life experiences and travel.",
+    "statementUz": "Hayotiy tajriba va sayohatlar haqidagi suhbatlarni tushuna olaman."
+  },
+  {
+    "id": "pf_b2_u12_2",
+    "book": 2,
+    "unit": 12,
+    "topicId": 26,
+    "cefr": "A2",
+    "skillUz": "O'qish",
+    "statementEn": "I can read travellers' stories using the Present Perfect.",
+    "statementUz": "Present Perfect zamonidagi sayohatchilar hikoyalarini o'qiy olaman."
+  },
+  {
+    "id": "pf_b2_u12_3",
+    "book": 2,
+    "unit": 12,
+    "topicId": 26,
+    "cefr": "A2",
+    "skillUz": "Suhbat",
+    "statementEn": "I can ask Have you ever...? questions and respond naturally.",
+    "statementUz": "Have you ever...? savollarini berib, tabiiy javob qaytara olaman."
+  },
+  {
+    "id": "pf_b2_u12_4",
+    "book": 2,
+    "unit": 12,
+    "topicId": 26,
+    "cefr": "A2",
+    "skillUz": "Gapirish",
+    "statementEn": "I can use ever, never, yet, already, and just with Present Perfect.",
+    "statementUz": "Present Perfect bilan ever, never, yet, already, just ni qo'llay olaman."
+  },
+  {
+    "id": "pf_b2_u12_5",
+    "book": 2,
+    "unit": 12,
+    "topicId": 26,
+    "cefr": "A2",
+    "skillUz": "Yozish",
+    "statementEn": "I can write a travel summary combining Present Perfect and Past Simple.",
+    "statementUz": "Present Perfect va Past Simple ni uyg'unlashtirib sayohat xulosasini yoza olaman."
+  }
+]

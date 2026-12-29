@@ -12,6 +12,7 @@ import { FlashcardsGamePage } from './pages/games/FlashcardsGamePage';
 import { GrammarDrillsPage } from './pages/games/GrammarDrillsPage';
 import { MatchPairsGamePage } from './pages/games/MatchPairsGamePage';
 import { MistakeVaultPage } from './pages/games/MistakeVaultPage';
+import { ReadingPracticePage } from './pages/games/ReadingPracticePage';
 import { SentenceBuilderPage } from './pages/games/SentenceBuilderPage';
 import { SpeedQuizGamePage } from './pages/games/SpeedQuizGamePage';
 import { WordScrambleGamePage } from './pages/games/WordScrambleGamePage';
@@ -34,6 +35,7 @@ export const App: React.FC = () => {
               path="/games/grammar-drills"
               element={<GrammarDrillsPage />}
             />
+            <Route path="/games/reading" element={<ReadingPracticePage />} />
             <Route path="/games/flashcards" element={<FlashcardsGamePage />} />
             <Route path="/games/match-pairs" element={<MatchPairsGamePage />} />
             <Route path="/games/speed-quiz" element={<SpeedQuizGamePage />} />

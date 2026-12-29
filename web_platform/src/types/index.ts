@@ -135,6 +135,68 @@ export interface UserProgressState {
   reminderSettings: ReminderSettings;
   lastProactiveDate: string;
   celebratedMissionDay: number;
+  completedReadingIds?: string[];
+  portfolioRatings?: Record<string, number>;
+}
+
+export interface ReadingKeyWord {
+  en: string;
+  uz: string;
+}
+
+export interface ReadingQuestion {
+  question: string;
+  options: string[];
+  correctIndex: number;
+  explanationUz: string;
+}
+
+export interface ReadingPassage {
+  id: string;
+  book: number;
+  unit: number;
+  topicId: number;
+  pageRef: string;
+  titleEn: string;
+  titleUz: string;
+  categoryUz: string;
+  textEn: string;
+  summaryUz: string;
+  keyWords: ReadingKeyWord[];
+  questions: ReadingQuestion[];
+}
+
+export interface PortfolioCanDoItem {
+  id: string;
+  book: number;
+  unit: number;
+  topicId: number;
+  cefr: string;
+  skillUz: string;
+  statementEn: string;
+  statementUz: string;
+}
+
+export interface OfficialWordlistEntry {
+  id: string;
+  word: string;
+  pos: string;
+  phonetic: string;
+  exampleEn: string;
+  unit: number;
+  topicId: number;
+  book: number;
+}
+
+export interface LibraryResource {
+  id: string;
+  book: number; // 1 = Beginner, 2 = Elementary
+  kind: 'pdf' | 'audio' | 'video' | 'archive';
+  titleUz: string;
+  subtitleUz: string;
+  sizeLabel: string;
+  detailsUz: string;
+  url: string;
 }
 
 export interface RoadmapMetrics {

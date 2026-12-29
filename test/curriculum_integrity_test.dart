@@ -1,8 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:headway_mastery_ai/data/curriculum_seed.dart';
 import 'package:headway_mastery_ai/data/exercises_seed.dart';
+import 'package:headway_mastery_ai/data/library_resources_seed.dart';
 import 'package:headway_mastery_ai/data/playlists_seed.dart';
+import 'package:headway_mastery_ai/data/portfolio_seed.dart';
+import 'package:headway_mastery_ai/data/reading_seed.dart';
 import 'package:headway_mastery_ai/data/vocab_seed.dart';
+import 'package:headway_mastery_ai/data/wordlist_seed.dart';
 
 void main() {
   group('Curriculum Integrity (25 Days / 74 Topics)', () {
@@ -73,9 +77,26 @@ void main() {
         expect(count, greaterThanOrEqualTo(15), reason: 'Book $book needs >= 15 words');
       }
 
-      expect(ExercisesSeed.allSentences.length, greaterThanOrEqualTo(74));
-      expect(ExercisesSeed.allGrammarDrills.length, greaterThanOrEqualTo(45));
+      expect(ExercisesSeed.allSentences.length, greaterThanOrEqualTo(140));
+      expect(ExercisesSeed.allGrammarDrills.length, greaterThanOrEqualTo(200));
       expect(PlaylistsSeed.all.length, equals(15));
+    });
+
+    test('includes complete Headway 5e readings, wordlist, portfolio, and library', () {
+      expect(ReadingSeed.all.length, equals(33));
+      expect(ReadingSeed.forBook(1).length, equals(21));
+      expect(ReadingSeed.forBook(2).length, equals(12));
+      for (final r in ReadingSeed.all) {
+        expect(r.textEn.trim(), isNotEmpty);
+        expect(r.questions.length, equals(3));
+      }
+
+      expect(WordlistSeed.all.length, greaterThanOrEqualTo(950));
+      expect(PortfolioSeed.all.length, equals(311));
+      expect(LibraryResourcesSeed.all.length, equals(12));
+      for (final res in LibraryResourcesSeed.all) {
+        expect(res.url, startsWith('https://drive.google.com/'));
+      }
     });
   });
 }

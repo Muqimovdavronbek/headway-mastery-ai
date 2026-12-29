@@ -297,6 +297,34 @@ class UserProgressNotifier extends StateNotifier<UserProgressState> {
     await _storage.saveUserProgress(state);
   }
 
+  Future<void> markReadingCompleted(String readingId, int topicId) async {
+    final before = computeMetrics();
+    final alreadyDone = state.completedReadingIds.contains(readingId);
+    final updatedIds = {...state.completedReadingIds, readingId};
+    final currentTp = state.progressFor(topicId);
+    final map = Map<int, TopicProgress>.from(state.topicProgress);
+    map[topicId] = currentTp.copyWith(vocabCleared: true);
+
+    state = state.copyWith(
+      completedReadingIds: updatedIds,
+      topicProgress: map,
+      totalXp: alreadyDone ? state.totalXp : state.totalXp + 30,
+    );
+    await _persistAndSync(beforeMetrics: before);
+  }
+
+  Future<void> ratePortfolioItem(String itemId, int rating) async {
+    final clamped = rating.clamp(1, 4);
+    final isFirst = !state.portfolioRatings.containsKey(itemId);
+    final nextRatings = Map<String, int>.from(state.portfolioRatings);
+    nextRatings[itemId] = clamped;
+    state = state.copyWith(
+      portfolioRatings: nextRatings,
+      totalXp: isFirst ? state.totalXp + 5 : state.totalXp,
+    );
+    await _storage.saveUserProgress(state);
+  }
+
   Future<void> setFreeExploreMode(bool enabled) async {
     state = state.copyWith(freeExploreMode: enabled);
     await _storage.saveUserProgress(state);
@@ -411,11 +439,24 @@ class VocabNotifier extends StateNotifier<List<VocabCardModel>> {
   final Ref _ref;
 
   static List<VocabCardModel> _loadInitial(StorageService storage) {
+    final seeded = VocabSeed.buildInitialDeck();
     final saved = storage.loadVocabCards();
     if (saved != null && saved.isNotEmpty) {
+      // Auto-merge newly added Headway 5e seed words without losing SM-2 progress.
+      final existingIds = saved.map((c) => c.id).toSet();
+      final existingKeys =
+          saved.map((c) => '${c.word.toLowerCase()}__${c.book}').toSet();
+      final additions = seeded.where((c) {
+        return !existingIds.contains(c.id) &&
+            !existingKeys.contains('${c.word.toLowerCase()}__${c.book}');
+      }).toList();
+      if (additions.isNotEmpty) {
+        final merged = [...saved, ...additions];
+        storage.saveVocabCards(merged);
+        return merged;
+      }
       return saved;
     }
-    final seeded = VocabSeed.buildInitialDeck();
     storage.saveVocabCards(seeded);
     return seeded;
   }

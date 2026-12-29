@@ -188,6 +188,8 @@ class UserProgressState {
     this.reminderSettings = const ReminderSettings(),
     this.lastProactiveDate = '',
     this.celebratedMissionDay = 0,
+    this.completedReadingIds = const {},
+    this.portfolioRatings = const {},
   });
 
   final int totalXp;
@@ -202,6 +204,8 @@ class UserProgressState {
   final ReminderSettings reminderSettings;
   final String lastProactiveDate; // yyyy-MM-dd
   final int celebratedMissionDay;
+  final Set<String> completedReadingIds;
+  final Map<String, int> portfolioRatings;
 
   TopicProgress progressFor(int topicId) =>
       topicProgress[topicId] ?? TopicProgress(topicId: topicId);
@@ -219,6 +223,8 @@ class UserProgressState {
     ReminderSettings? reminderSettings,
     String? lastProactiveDate,
     int? celebratedMissionDay,
+    Set<String>? completedReadingIds,
+    Map<String, int>? portfolioRatings,
   }) {
     return UserProgressState(
       totalXp: totalXp ?? this.totalXp,
@@ -233,6 +239,8 @@ class UserProgressState {
       reminderSettings: reminderSettings ?? this.reminderSettings,
       lastProactiveDate: lastProactiveDate ?? this.lastProactiveDate,
       celebratedMissionDay: celebratedMissionDay ?? this.celebratedMissionDay,
+      completedReadingIds: completedReadingIds ?? this.completedReadingIds,
+      portfolioRatings: portfolioRatings ?? this.portfolioRatings,
     );
   }
 
@@ -251,6 +259,8 @@ class UserProgressState {
         'reminderSettings': reminderSettings.toJson(),
         'lastProactiveDate': lastProactiveDate,
         'celebratedMissionDay': celebratedMissionDay,
+        'completedReadingIds': completedReadingIds.toList(),
+        'portfolioRatings': portfolioRatings,
       };
 
   factory UserProgressState.fromJson(Map<String, dynamic> json) {
@@ -284,6 +294,12 @@ class UserProgressState {
       lastProactiveDate: json['lastProactiveDate'] as String? ?? '',
       celebratedMissionDay:
           (json['celebratedMissionDay'] as num?)?.toInt() ?? 0,
+      completedReadingIds:
+          (json['completedReadingIds'] as List<dynamic>? ?? [])
+              .map((e) => e.toString())
+              .toSet(),
+      portfolioRatings: (json['portfolioRatings'] as Map<String, dynamic>? ?? {})
+          .map((k, v) => MapEntry(k, (v as num).toInt())),
     );
   }
 }

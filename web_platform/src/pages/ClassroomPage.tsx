@@ -6,15 +6,18 @@ import {
   BookOpen,
   Bot,
   CheckCircle2,
+  ClipboardCheck,
   ExternalLink,
   FileText,
   Gamepad2,
   Layers,
+  Library,
   Play,
   Puzzle,
   Star,
   Volume2,
 } from 'lucide-react';
+import { ReadingPassageCard } from '../components/ReadingPassageCard';
 import {
   getTopicProgress,
   getTopicStarCount,
@@ -27,6 +30,11 @@ import {
   getBookMeta,
   getTopicById,
 } from '../data/curriculum';
+import {
+  getLibraryResourcesForBook,
+  getPortfolioForTopic,
+  getReadingsForTopic,
+} from '../data/headway5e';
 import { voiceService } from '../services/voiceService';
 
 export const ClassroomPage: React.FC = () => {
@@ -41,6 +49,8 @@ export const ClassroomPage: React.FC = () => {
     toggleVideoWatched,
     toggleTopicCompleted,
     saveTopicNote,
+    ratePortfolioItem,
+    setPlaylistsOpen,
     startNewPractice,
     showToast,
   } = useApp();
@@ -48,13 +58,20 @@ export const ClassroomPage: React.FC = () => {
   const tp = getTopicProgress(progress, topic.id);
   const completed = isTopicCompleted(tp, topic.videoIds);
   const stars = getTopicStarCount(tp);
+  const topicReadings = getReadingsForTopic(topic.id);
+  const topicPortfolio = getPortfolioForTopic(topic.id);
+  const bookLibraryDocs = getLibraryResourcesForBook(topic.book);
+  const portfolioRatings = progress.portfolioRatings ?? {};
 
   const [videoIdx, setVideoIdx] = useState(0);
-  const [rightTab, setRightTab] = useState<'grammar' | 'notes'>('grammar');
+  const [rightTab, setRightTab] = useState<
+    'grammar' | 'reading' | 'portfolio' | 'notes'
+  >('grammar');
   const [noteDraft, setNoteDraft] = useState(tp.notes);
 
   useEffect(() => {
     setVideoIdx(0);
+    setRightTab('grammar');
     setNoteDraft(getTopicProgress(progress, topicId).notes);
   }, [topicId]);
 
@@ -319,33 +336,82 @@ export const ClassroomPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Right: Grammar Cheat-Sheet & Personal Notes */}
-        <div className="xl:col-span-5">
+        {/* Right: Grammar Cheat-Sheet, Headway 5e Readings, Portfolio & Notes */}
+        <div className="xl:col-span-5 space-y-4">
+          {bookLibraryDocs.length > 0 && (
+            <div className="flex items-center justify-between gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3">
+              <div className="min-w-0">
+                <p className="text-xs font-extrabold text-emerald-600 dark:text-emerald-300">
+                  Headway 5e {topic.book === 1 ? 'Beginner' : 'Elementary'} Darsliklar
+                </p>
+                <p className="text-[11px] text-slate-600 dark:text-slate-300">
+                  Student&apos;s Book PDF, Workbook with Key, Audio CD va Video
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPlaylistsOpen(true)}
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-emerald-500 px-3 py-1.5 text-xs font-extrabold text-slate-950 hover:bg-emerald-400"
+              >
+                <Library className="h-3.5 w-3.5" />
+                Kutubxona
+              </button>
+            </div>
+          )}
+
           <div className="rounded-3xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-            <div className="grid grid-cols-2 gap-2 rounded-2xl bg-slate-100 p-1 dark:bg-slate-800">
+            <div className="flex flex-wrap gap-1 rounded-2xl bg-slate-100 p-1 dark:bg-slate-800">
               <button
                 type="button"
                 onClick={() => setRightTab('grammar')}
-                className={`flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-extrabold transition ${
+                className={`flex flex-1 items-center justify-center gap-1 rounded-xl px-2 py-2 text-xs font-extrabold transition ${
                   rightTab === 'grammar'
                     ? 'bg-white text-emerald-600 shadow-xs dark:bg-slate-900 dark:text-emerald-400'
                     : 'text-slate-500 dark:text-slate-400'
                 }`}
               >
-                <BookOpen className="h-4 w-4" />
-                Mavzu qoidasi
+                <BookOpen className="h-3.5 w-3.5" />
+                Qoida
               </button>
+              {topicReadings.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setRightTab('reading')}
+                  className={`flex flex-1 items-center justify-center gap-1 rounded-xl px-2 py-2 text-xs font-extrabold transition ${
+                    rightTab === 'reading'
+                      ? 'bg-white text-emerald-600 shadow-xs dark:bg-slate-900 dark:text-emerald-400'
+                      : 'text-slate-500 dark:text-slate-400'
+                  }`}
+                >
+                  <BookOpen className="h-3.5 w-3.5" />
+                  O‘qish ({topicReadings.length})
+                </button>
+              )}
+              {topicPortfolio.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setRightTab('portfolio')}
+                  className={`flex flex-1 items-center justify-center gap-1 rounded-xl px-2 py-2 text-xs font-extrabold transition ${
+                    rightTab === 'portfolio'
+                      ? 'bg-white text-emerald-600 shadow-xs dark:bg-slate-900 dark:text-emerald-400'
+                      : 'text-slate-500 dark:text-slate-400'
+                  }`}
+                >
+                  <ClipboardCheck className="h-3.5 w-3.5" />
+                  Portfel
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => setRightTab('notes')}
-                className={`flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-extrabold transition ${
+                className={`flex flex-1 items-center justify-center gap-1 rounded-xl px-2 py-2 text-xs font-extrabold transition ${
                   rightTab === 'notes'
                     ? 'bg-white text-emerald-600 shadow-xs dark:bg-slate-900 dark:text-emerald-400'
                     : 'text-slate-500 dark:text-slate-400'
                 }`}
               >
-                <FileText className="h-4 w-4" />
-                Qaydlarim
+                <FileText className="h-3.5 w-3.5" />
+                Qaydlar
               </button>
             </div>
 
@@ -431,6 +497,57 @@ export const ClassroomPage: React.FC = () => {
                     </div>
                   </div>
                 )}
+              </div>
+            ) : rightTab === 'reading' ? (
+              <div className="mt-4 space-y-4">
+                {topicReadings.map((passage) => (
+                  <ReadingPassageCard key={passage.id} passage={passage} />
+                ))}
+              </div>
+            ) : rightTab === 'portfolio' ? (
+              <div className="mt-4 space-y-2.5">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Headway 5e Language Portfolio (CEFR): ushbu bo‘lim ko‘nikmalarini 1 (Qiyin) — 4 (Bemalol) oralig‘ida baholang (+5 XP).
+                </p>
+                {topicPortfolio.map((item) => {
+                  const rating = portfolioRatings[item.id] ?? 0;
+                  return (
+                    <div
+                      key={item.id}
+                      className="rounded-2xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-800/50"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="rounded bg-indigo-500/15 px-1.5 py-0.5 text-[10px] font-bold text-indigo-500">
+                          {item.cefr} • {item.skillUz}
+                        </span>
+                        <div className="flex items-center gap-1">
+                          {[1, 2, 3, 4].map((val) => (
+                            <button
+                              key={val}
+                              type="button"
+                              onClick={() => ratePortfolioItem(item.id, val)}
+                              className={`h-7 w-7 rounded-lg text-[11px] font-extrabold transition ${
+                                rating === val
+                                  ? val >= 3
+                                    ? 'bg-emerald-500 text-slate-950'
+                                    : 'bg-amber-400 text-slate-950'
+                                  : 'border border-slate-200 bg-white text-slate-500 dark:border-slate-700 dark:bg-slate-900'
+                              }`}
+                            >
+                              {val}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                      <p className="mt-1.5 text-xs font-bold text-slate-900 dark:text-white">
+                        {item.statementEn}
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                        🇺🇿 {item.statementUz}
+                      </p>
+                    </div>
+                  );
+                })}
               </div>
             ) : (
               <div className="mt-5 space-y-3">

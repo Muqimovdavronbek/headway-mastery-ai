@@ -7,6 +7,7 @@ import '../../features/games/screens/games_hub_screen.dart';
 import '../../features/games/screens/grammar_drills_screen.dart';
 import '../../features/games/screens/match_pairs_game_screen.dart';
 import '../../features/games/screens/mistake_vault_screen.dart';
+import '../../features/games/screens/reading_practice_screen.dart';
 import '../../features/games/screens/sentence_builder_screen.dart';
 import '../../features/games/screens/speed_quiz_game_screen.dart';
 import '../../features/games/screens/word_scramble_game_screen.dart';
@@ -130,6 +131,14 @@ final GoRouter appRouter = GoRouter(
         final topicId = int.tryParse(state.uri.queryParameters['topicId'] ?? '');
         final book = int.tryParse(state.uri.queryParameters['book'] ?? '');
         return GrammarDrillsScreen(topicId: topicId, book: book);
+      },
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/games/reading',
+      builder: (context, state) {
+        final book = int.tryParse(state.uri.queryParameters['book'] ?? '');
+        return ReadingPracticeScreen(initialBook: book);
       },
     ),
     GoRoute(

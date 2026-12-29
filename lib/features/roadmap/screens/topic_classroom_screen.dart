@@ -6,10 +6,15 @@ import 'package:youtube_player_iframe/youtube_player_iframe.dart';
 
 import '../../../core/services/voice_service.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/book_playlists_modal.dart';
 import '../../../core/widgets/celebration_modal.dart';
+import '../../../core/widgets/reading_passage_card.dart';
 import '../../../data/curriculum_seed.dart';
+import '../../../data/library_resources_seed.dart';
 import '../../../data/models/chat_message_model.dart';
 import '../../../data/models/topic_model.dart';
+import '../../../data/portfolio_seed.dart';
+import '../../../data/reading_seed.dart';
 import '../../../providers/app_providers.dart';
 
 /// Built-in Video Classroom screen for a specific Headway topic (1..74).
@@ -467,6 +472,141 @@ class _TopicClassroomScreenState extends ConsumerState<TopicClassroomScreen> {
           ),
 
           const SizedBox(height: 14),
+
+          // Official Headway 5e Textbook / Reading / Portfolio Section (Books 1 & 2)
+          if (LibraryResourcesSeed.forBook(_topic.book).isNotEmpty) ...[
+            Card(
+              color: AppTheme.emerald.withValues(alpha: 0.12),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+                side: BorderSide(color: AppTheme.emerald.withValues(alpha: 0.4)),
+              ),
+              child: ListTile(
+                leading: const Icon(
+                  Icons.local_library_rounded,
+                  color: AppTheme.emerald,
+                ),
+                title: Text(
+                  'Headway 5e ${_topic.book == 1 ? "Beginner" : "Elementary"} Darsliklar',
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 13.5,
+                  ),
+                ),
+                subtitle: const Text(
+                  "Student's Book PDF, Workbook with Key, Audio CD va Video",
+                  style: TextStyle(fontSize: 12),
+                ),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => showBookPlaylistsModal(context),
+              ),
+            ),
+            const SizedBox(height: 12),
+          ],
+
+          if (ReadingSeed.forTopic(_topic.id).isNotEmpty) ...[
+            Text(
+              'Headway 5e Darslik Matni (O‘qish va Test)',
+              style: Theme.of(context)
+                  .textTheme
+                  .titleMedium
+                  ?.copyWith(fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 8),
+            for (final passage in ReadingSeed.forTopic(_topic.id))
+              ReadingPassageCard(passage: passage, initiallyExpandQuiz: true),
+          ],
+
+          if (PortfolioSeed.forTopic(_topic.id).isNotEmpty) ...[
+            Card(
+              child: ExpansionTile(
+                leading: const Icon(
+                  Icons.fact_check_rounded,
+                  color: AppTheme.violet,
+                ),
+                title: Text(
+                  'Til Portfeli — Can-Do (${PortfolioSeed.forTopic(_topic.id).length})',
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 14,
+                  ),
+                ),
+                subtitle: const Text(
+                  '1 (Qiyin) — 4 (Bemalol) o‘zini baholash (+5 XP)',
+                  style: TextStyle(fontSize: 11.5),
+                ),
+                childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                children: [
+                  for (final item in PortfolioSeed.forTopic(_topic.id))
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  item.statementEn,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 12,
+                                  ),
+                                ),
+                                Text(
+                                  '🇺🇿 ${item.statementUz}',
+                                  style: Theme.of(context).textTheme.bodySmall,
+                                ),
+                              ],
+                            ),
+                          ),
+                          for (int val = 1; val <= 4; val++)
+                            Padding(
+                              padding: const EdgeInsets.only(left: 3),
+                              child: InkWell(
+                                borderRadius: BorderRadius.circular(6),
+                                onTap: () => ref
+                                    .read(userProgressProvider.notifier)
+                                    .ratePortfolioItem(item.id, val),
+                                child: Container(
+                                  width: 24,
+                                  height: 24,
+                                  alignment: Alignment.center,
+                                  decoration: BoxDecoration(
+                                    color: userState.portfolioRatings[item.id] ==
+                                            val
+                                        ? (val >= 3
+                                            ? AppTheme.emerald
+                                            : AppTheme.amber)
+                                        : Theme.of(context)
+                                            .colorScheme
+                                            .outline
+                                            .withValues(alpha: 0.14),
+                                    borderRadius: BorderRadius.circular(6),
+                                  ),
+                                  child: Text(
+                                    '$val',
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w800,
+                                      color:
+                                          userState.portfolioRatings[item.id] ==
+                                                  val
+                                              ? Colors.black
+                                              : null,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+          ],
 
           // Personal Notes ("Qaydlarim") auto-saved per topic
           Card(
