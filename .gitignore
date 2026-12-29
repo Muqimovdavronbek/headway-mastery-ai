@@ -55,3 +55,7 @@ web_platform/.vite/
 web_platform/.env.local
 ai_proxy/node_modules/
 ai_proxy/.wrangler/
+
+# Local hardlink mirror of web_platform/public/headway_media for APK bundling
+assets/headway_media/
+web_platform/public/headway_media/

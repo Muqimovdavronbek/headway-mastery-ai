@@ -2,7 +2,9 @@ import rawReadings from './generated/readings.json';
 import rawPortfolio from './generated/portfolio.json';
 import rawWordlist from './generated/wordlist.json';
 import rawLibrary from './generated/library_resources.json';
+import rawMediaCatalog from './generated/media_catalog.json';
 import type {
+  HeadwayMediaItem,
   LibraryResource,
   OfficialWordlistEntry,
   PortfolioCanDoItem,
@@ -16,9 +18,33 @@ export const OFFICIAL_WORDLIST: OfficialWordlistEntry[] =
   rawWordlist as OfficialWordlistEntry[];
 export const LIBRARY_RESOURCES: LibraryResource[] =
   rawLibrary as LibraryResource[];
+export const MEDIA_CATALOG: HeadwayMediaItem[] =
+  rawMediaCatalog as HeadwayMediaItem[];
+
+export const BOOK_PDFS: HeadwayMediaItem[] = MEDIA_CATALOG.filter(
+  (m) => m.kind === 'book_pdf',
+);
+export const READING_PDFS: HeadwayMediaItem[] = MEDIA_CATALOG.filter(
+  (m) => m.kind === 'reading_pdf',
+);
+export const UNIT_VIDEOS: HeadwayMediaItem[] = MEDIA_CATALOG.filter(
+  (m) => m.kind === 'video',
+);
+export const AUDIO_TRACKS: HeadwayMediaItem[] = MEDIA_CATALOG.filter(
+  (m) => m.kind === 'sb_audio' || m.kind === 'wb_audio',
+);
 
 export const HEADWAY_DRIVE_ROOT_URL =
   'https://drive.google.com/drive/folders/17X1pDMZXmQmjVMZlsWqLdvf5YJ-QQ7Rv';
+
+export function getMediaForTopic(topicId: number): HeadwayMediaItem[] {
+  return MEDIA_CATALOG.filter((m) => m.topicId === topicId);
+}
+
+export function getBookPdfsForBook(book: number): HeadwayMediaItem[] {
+  if (book <= 0) return BOOK_PDFS;
+  return BOOK_PDFS.filter((m) => m.book === book);
+}
 
 export function getReadingsForTopic(topicId: number): ReadingPassage[] {
   return READINGS.filter((r) => r.topicId === topicId);

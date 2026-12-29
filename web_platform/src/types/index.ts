@@ -199,6 +199,25 @@ export interface LibraryResource {
   url: string;
 }
 
+export type HeadwayMediaKind =
+  | 'book_pdf'
+  | 'reading_pdf'
+  | 'video'
+  | 'sb_audio'
+  | 'wb_audio';
+
+export interface HeadwayMediaItem {
+  id: string;
+  book: number;
+  unit: number;
+  topicId: number;
+  kind: HeadwayMediaKind;
+  titleUz: string;
+  subtitleUz: string;
+  relativePath: string;
+  sizeLabel: string;
+}
+
 export interface RoadmapMetrics {
   completedCount: number;
   currentDay: number;

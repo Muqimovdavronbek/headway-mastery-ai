@@ -2,21 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../data/library_resources_seed.dart';
+import '../../data/media_catalog_seed.dart';
+import '../../data/models/media_item_model.dart';
 import '../../data/models/playlist_model.dart';
-import '../../data/models/portfolio_model.dart';
 import '../../data/playlists_seed.dart';
 import '../../data/portfolio_seed.dart';
 import '../../data/reading_seed.dart';
 import '../../data/wordlist_seed.dart';
+import '../../features/library/screens/offline_media_viewer_screen.dart';
 import '../../providers/app_providers.dart';
 import '../services/voice_service.dart';
 import '../theme/app_theme.dart';
 import 'reading_passage_card.dart';
 
-/// Modal bottom sheet housing the complete Headway 5th Edition Library:
-/// PDF Books/Workbooks/Audio/Videos, 33 Reading Texts, 950 Official Wordlist,
-/// 311 CEFR Can-Do Portfolio items, and 15 YouTube Playlists.
+/// Modal bottom sheet housing the complete 100% OFFLINE Headway 5th Edition Library:
+/// All 28 PDFs (7 Books + 21 Reading PDFs), 28 MP4 Videos, 349 MP3 Audio CD Tracks,
+/// 33 Reading Texts + Quizzes, 950 Wordlist, 311 CEFR Can-Do Portfolio, and 15 Playlists.
 Future<void> showBookPlaylistsModal(BuildContext context) {
   return showModalBottomSheet<void>(
     context: context,
@@ -30,6 +31,24 @@ Future<void> showBookPlaylistsModal(BuildContext context) {
   );
 }
 
+void openHeadwayMediaOffline(BuildContext context, HeadwayMediaItem item) {
+  Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) => item.isPdf
+          ? OfflinePdfViewerScreen(
+              title: item.titleUz,
+              assetPath: item.flutterAssetPath,
+            )
+          : OfflineMediaPlayerScreen(
+              title: item.titleUz,
+              subtitle: item.subtitleUz,
+              assetPath: item.flutterAssetPath,
+              isVideo: item.isVideo,
+            ),
+    ),
+  );
+}
+
 class _BookPlaylistsSheet extends ConsumerStatefulWidget {
   const _BookPlaylistsSheet();
 
@@ -39,10 +58,12 @@ class _BookPlaylistsSheet extends ConsumerStatefulWidget {
 }
 
 class _BookPlaylistsSheetState extends ConsumerState<_BookPlaylistsSheet> {
-  int _activeTab = 0; // 0=Books, 1=Readings, 2=Wordlist, 3=Portfolio, 4=Playlists
-  int _bookFilter = 0; // 0=All, 1=Beginner, 2=Elementary
-  int _unitFilter = 0; // 0=All, 1..14
-  int _playlistBook = -1; // -1=All, 0=Bonus, 1..6=Books
+  // 0=PDFs, 1=Videos(28), 2=AudioCD(349), 3=Readings(33), 4=Wordlist(950), 5=Portfolio(311), 6=YouTube(15)
+  int _activeTab = 0;
+  int _bookFilter = 0;
+  int _unitFilter = 0;
+  String _audioSource = 'all'; // 'all' | 'beg_sb' | 'beg_wb' | 'elem_wb'
+  int _playlistBook = -1;
   String _wlQuery = '';
 
   Future<void> _openUrl(String rawUrl) async {
@@ -63,9 +84,9 @@ class _BookPlaylistsSheetState extends ConsumerState<_BookPlaylistsSheet> {
 
     return DraggableScrollableSheet(
       expand: false,
-      initialChildSize: 0.90,
+      initialChildSize: 0.92,
       minChildSize: 0.55,
-      maxChildSize: 0.96,
+      maxChildSize: 0.97,
       builder: (context, scrollController) {
         return Column(
           children: [
@@ -99,14 +120,14 @@ class _BookPlaylistsSheetState extends ConsumerState<_BookPlaylistsSheet> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Headway 5e Kutubxona',
+                          'Headway 5e Ichki Kutubxona',
                           style: Theme.of(context)
                               .textTheme
                               .titleLarge
                               ?.copyWith(fontWeight: FontWeight.w800),
                         ),
                         Text(
-                          'PDF Darsliklar • Audio/Video • O‘qish • Wordlist • Portfel',
+                          '405 ta oflayn fayl: 28 PDF • 28 Video • 349 Audio CD',
                           style: Theme.of(context).textTheme.bodySmall,
                         ),
                       ],
@@ -120,7 +141,7 @@ class _BookPlaylistsSheetState extends ConsumerState<_BookPlaylistsSheet> {
               ),
             ),
 
-            // 5 Horizontal Section Tabs
+            // 7 Horizontal Tabs
             SizedBox(
               height: 44,
               child: ListView(
@@ -128,36 +149,49 @@ class _BookPlaylistsSheetState extends ConsumerState<_BookPlaylistsSheet> {
                 padding: const EdgeInsets.symmetric(horizontal: 14),
                 children: [
                   _FilterChipItem(
-                    label: 'PDF/Audio/Video (${LibraryResourcesSeed.all.length})',
+                    label:
+                        'PDF (${MediaCatalogSeed.books.length + MediaCatalogSeed.readingPdfs.length})',
                     selected: _activeTab == 0,
                     color: AppTheme.emerald,
                     onTap: () => setState(() => _activeTab = 0),
                   ),
                   _FilterChipItem(
-                    label:
-                        'O‘qish (${userState.completedReadingIds.length}/${ReadingSeed.all.length})',
+                    label: 'Videolar (${MediaCatalogSeed.videos.length})',
                     selected: _activeTab == 1,
-                    color: AppTheme.sky,
+                    color: AppTheme.violet,
                     onTap: () => setState(() => _activeTab = 1),
                   ),
                   _FilterChipItem(
-                    label: 'Wordlist (${WordlistSeed.all.length})',
+                    label: 'Audio CD (${MediaCatalogSeed.audios.length})',
                     selected: _activeTab == 2,
-                    color: AppTheme.indigo,
+                    color: AppTheme.sky,
                     onTap: () => setState(() => _activeTab = 2),
                   ),
                   _FilterChipItem(
                     label:
-                        'Portfel (${userState.portfolioRatings.length}/${PortfolioSeed.all.length})',
+                        'O‘qish (${userState.completedReadingIds.length}/${ReadingSeed.all.length})',
                     selected: _activeTab == 3,
-                    color: AppTheme.violet,
+                    color: AppTheme.emerald,
                     onTap: () => setState(() => _activeTab = 3),
                   ),
                   _FilterChipItem(
-                    label: 'YouTube (${PlaylistsSeed.all.length})',
+                    label: 'Wordlist (${WordlistSeed.all.length})',
                     selected: _activeTab == 4,
-                    color: AppTheme.amber,
+                    color: AppTheme.indigo,
                     onTap: () => setState(() => _activeTab = 4),
+                  ),
+                  _FilterChipItem(
+                    label:
+                        'Portfel (${userState.portfolioRatings.length}/${PortfolioSeed.all.length})',
+                    selected: _activeTab == 5,
+                    color: AppTheme.violet,
+                    onTap: () => setState(() => _activeTab = 5),
+                  ),
+                  _FilterChipItem(
+                    label: 'YouTube (${PlaylistsSeed.all.length})',
+                    selected: _activeTab == 6,
+                    color: AppTheme.amber,
+                    onTap: () => setState(() => _activeTab = 6),
                   ),
                 ],
               ),
@@ -166,15 +200,17 @@ class _BookPlaylistsSheetState extends ConsumerState<_BookPlaylistsSheet> {
 
             Expanded(
               child: switch (_activeTab) {
-                0 => _buildBooksTab(context, scrollController),
-                1 => _buildReadingsTab(context, scrollController),
-                2 => _buildWordlistTab(
+                0 => _buildPdfsTab(context, scrollController),
+                1 => _buildVideosTab(context, scrollController),
+                2 => _buildAudioTab(context, scrollController),
+                3 => _buildReadingsTab(context, scrollController),
+                4 => _buildWordlistTab(
                     context,
                     scrollController,
                     userState.ttsAccent,
                     existingWords,
                   ),
-                3 => _buildPortfolioTab(
+                5 => _buildPortfolioTab(
                     context,
                     scrollController,
                     userState.portfolioRatings,
@@ -188,39 +224,19 @@ class _BookPlaylistsSheetState extends ConsumerState<_BookPlaylistsSheet> {
     );
   }
 
-  Widget _buildBooksTab(BuildContext context, ScrollController controller) {
-    final items = LibraryResourcesSeed.forBook(_bookFilter);
+  Widget _buildPdfsTab(BuildContext context, ScrollController controller) {
+    final books = MediaCatalogSeed.booksForBook(_bookFilter);
+    final readingPdfs = MediaCatalogSeed.readingPdfs;
+
     return ListView(
       controller: controller,
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
       children: [
-        Card(
-          color: AppTheme.emerald.withValues(alpha: 0.12),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-            side: BorderSide(color: AppTheme.emerald.withValues(alpha: 0.4)),
-          ),
-          child: ListTile(
-            leading:
-                const Icon(Icons.cloud_done_rounded, color: AppTheme.emerald),
-            title: const Text(
-              'Google Drive — To‘liq Headway 5e Papkasi',
-              style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13.5),
-            ),
-            subtitle: const Text(
-              'Barcha PDF darsliklar, Workbook, 349 MP3 audio va 28 video',
-              style: TextStyle(fontSize: 12),
-            ),
-            trailing: const Icon(Icons.open_in_new_rounded),
-            onTap: () => _openUrl(LibraryResourcesSeed.rootLibraryUrl),
-          ),
-        ),
-        const SizedBox(height: 10),
         Wrap(
           spacing: 8,
           children: [
             _FilterChipItem(
-              label: 'Barchasi (${LibraryResourcesSeed.all.length})',
+              label: 'Barchasi (${MediaCatalogSeed.books.length})',
               selected: _bookFilter == 0,
               onTap: () => setState(() => _bookFilter = 0),
             ),
@@ -239,93 +255,193 @@ class _BookPlaylistsSheetState extends ConsumerState<_BookPlaylistsSheet> {
           ],
         ),
         const SizedBox(height: 10),
-        for (final res in items) _buildLibraryResourceCard(context, res),
+        for (final pdf in books) _buildMediaTile(context, pdf),
+        if (_bookFilter != 2) ...[
+          const SizedBox(height: 12),
+          Text(
+            'Dyslexic-Friendly Reading PDFs (${readingPdfs.length} ta)',
+            style: Theme.of(context)
+                .textTheme
+                .titleSmall
+                ?.copyWith(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 8),
+          for (final rpdf in readingPdfs) _buildMediaTile(context, rpdf),
+        ],
       ],
     );
   }
 
-  Widget _buildLibraryResourceCard(BuildContext context, LibraryResource res) {
-    final (IconData icon, Color color, String label) = switch (res.kind) {
-      'pdf' => (Icons.picture_as_pdf_rounded, AppTheme.emerald, 'PDF'),
-      'audio' => (Icons.headphones_rounded, AppTheme.sky, 'Audio CD'),
-      'video' => (Icons.movie_rounded, AppTheme.violet, 'Video MP4'),
-      _ => (Icons.folder_zip_rounded, AppTheme.amber, 'Arxiv'),
-    };
-    return Card(
-      margin: const EdgeInsets.only(bottom: 10),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(18),
-        onTap: () => _openUrl(res.url),
-        child: Padding(
-          padding: const EdgeInsets.all(14),
+  Widget _buildVideosTab(BuildContext context, ScrollController controller) {
+    final videos = MediaCatalogSeed.videos
+        .where((v) => _unitFilter == 0 || v.unit == _unitFilter)
+        .toList();
+
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
           child: Row(
             children: [
-              Container(
-                width: 48,
-                height: 48,
-                decoration: BoxDecoration(
-                  color: color.withValues(alpha: 0.16),
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: Icon(icon, color: color, size: 26),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 7,
-                            vertical: 2,
-                          ),
-                          decoration: BoxDecoration(
-                            color: color.withValues(alpha: 0.15),
-                            borderRadius: BorderRadius.circular(6),
-                          ),
-                          child: Text(
-                            '$label • ${res.sizeLabel}',
-                            style: TextStyle(
-                              fontSize: 10.5,
-                              fontWeight: FontWeight.w800,
-                              color: color,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 5),
-                    Text(
-                      res.titleUz,
-                      style: Theme.of(context)
-                          .textTheme
-                          .titleSmall
-                          ?.copyWith(fontWeight: FontWeight.w800),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      res.subtitleUz,
-                      style: TextStyle(
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w600,
-                        color: color,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      res.detailsUz,
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
-                  ],
+              const Expanded(
+                child: Text(
+                  'Headway 5e Beginner — 28 ta oflayn MP4 video',
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
                 ),
               ),
-              const SizedBox(width: 8),
-              const Icon(Icons.open_in_new_rounded, size: 20),
+              DropdownButton<int>(
+                value: _unitFilter,
+                items: [
+                  const DropdownMenuItem(value: 0, child: Text('Barchasi')),
+                  for (int u = 1; u <= 14; u++)
+                    DropdownMenuItem(value: u, child: Text('Unit $u')),
+                ],
+                onChanged: (v) => setState(() => _unitFilter = v ?? 0),
+              ),
             ],
           ),
         ),
+        Expanded(
+          child: ListView.builder(
+            controller: controller,
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+            itemCount: videos.length,
+            itemBuilder: (context, idx) => _buildMediaTile(context, videos[idx]),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildAudioTab(BuildContext context, ScrollController controller) {
+    final tracks = MediaCatalogSeed.audios.where((a) {
+      if (_audioSource == 'beg_sb' && !(a.book == 1 && a.kind == 'sb_audio')) {
+        return false;
+      }
+      if (_audioSource == 'beg_wb' && !(a.book == 1 && a.kind == 'wb_audio')) {
+        return false;
+      }
+      if (_audioSource == 'elem_wb' && !(a.book == 2 && a.kind == 'wb_audio')) {
+        return false;
+      }
+      if (_unitFilter > 0 && a.unit != _unitFilter) return false;
+      return true;
+    }).toList();
+
+    return Column(
+      children: [
+        SizedBox(
+          height: 42,
+          child: ListView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            children: [
+              _FilterChipItem(
+                label: 'Barchasi (${MediaCatalogSeed.audios.length})',
+                selected: _audioSource == 'all',
+                color: AppTheme.sky,
+                onTap: () => setState(() {
+                  _audioSource = 'all';
+                  _unitFilter = 0;
+                }),
+              ),
+              _FilterChipItem(
+                label: 'Beginner SB (192)',
+                selected: _audioSource == 'beg_sb',
+                color: AppTheme.emerald,
+                onTap: () => setState(() {
+                  _audioSource = 'beg_sb';
+                  _unitFilter = 0;
+                }),
+              ),
+              _FilterChipItem(
+                label: 'Beginner WB (93)',
+                selected: _audioSource == 'beg_wb',
+                color: AppTheme.indigo,
+                onTap: () => setState(() {
+                  _audioSource = 'beg_wb';
+                  _unitFilter = 0;
+                }),
+              ),
+              _FilterChipItem(
+                label: 'Elementary WB (64)',
+                selected: _audioSource == 'elem_wb',
+                color: AppTheme.sky,
+                onTap: () => setState(() {
+                  _audioSource = 'elem_wb';
+                  _unitFilter = 0;
+                }),
+              ),
+            ],
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+          child: Row(
+            children: [
+              Text(
+                '${tracks.length} ta oflayn MP3 trek',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              const Spacer(),
+              DropdownButton<int>(
+                value: _unitFilter,
+                items: [
+                  const DropdownMenuItem(value: 0, child: Text('Barcha Unitlar')),
+                  for (int u = 1;
+                      u <= (_audioSource == 'elem_wb' ? 12 : 14);
+                      u++)
+                    DropdownMenuItem(value: u, child: Text('Unit $u')),
+                ],
+                onChanged: (v) => setState(() => _unitFilter = v ?? 0),
+              ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: ListView.builder(
+            controller: controller,
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+            itemCount: tracks.length,
+            itemBuilder: (context, idx) => _buildMediaTile(context, tracks[idx]),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildMediaTile(BuildContext context, HeadwayMediaItem item) {
+    final (IconData icon, Color color, String badge) = item.isPdf
+        ? (Icons.picture_as_pdf_rounded, AppTheme.emerald, 'Oflayn PDF')
+        : item.isVideo
+            ? (Icons.movie_rounded, AppTheme.violet, 'Oflayn MP4')
+            : (Icons.headphones_rounded, AppTheme.sky, 'Oflayn MP3');
+
+    return Card(
+      margin: const EdgeInsets.only(bottom: 8),
+      child: ListTile(
+        leading: Container(
+          width: 44,
+          height: 44,
+          decoration: BoxDecoration(
+            color: color.withValues(alpha: 0.16),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Icon(icon, color: color),
+        ),
+        title: Text(
+          item.titleUz,
+          style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13.5),
+        ),
+        subtitle: Text(
+          '${item.subtitleUz} • $badge • ${item.sizeLabel}',
+          style: const TextStyle(fontSize: 11.5),
+        ),
+        trailing: Icon(
+          item.isPdf ? Icons.menu_book_rounded : Icons.play_circle_fill_rounded,
+          color: color,
+        ),
+        onTap: () => openHeadwayMediaOffline(context, item),
       ),
     );
   }
@@ -429,7 +545,7 @@ class _BookPlaylistsSheetState extends ConsumerState<_BookPlaylistsSheet> {
                       const SizedBox(width: 6),
                       Text(
                         '(${entry.pos}) • U${entry.unit}',
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
                           color: AppTheme.indigo,
@@ -553,11 +669,6 @@ class _BookPlaylistsSheetState extends ConsumerState<_BookPlaylistsSheet> {
               }),
             ),
           ],
-        ),
-        const SizedBox(height: 8),
-        Text(
-          'Har bir CEFR ko‘nikmani 1 (Qiyin) — 4 (Bemalol) oralig‘ida baholang (+5 XP):',
-          style: Theme.of(context).textTheme.bodySmall,
         ),
         const SizedBox(height: 10),
         for (final item in items)

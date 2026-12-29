@@ -26,6 +26,8 @@ dependencies:
   speech_to_text: ^7.0.0
   google_fonts: ^6.2.1
   uuid: ^4.5.1
+  path_provider: ^2.1.7
+  webview_flutter: ^4.14.1
 
 dev_dependencies:
   flutter_test:
@@ -36,3 +38,9 @@ flutter:
   uses-material-design: true
   assets:
     - assets/images/app_logo.png
+    - assets/headway_media/books/
+    - assets/headway_media/reading_pdfs/
+    - assets/headway_media/videos/
+    - assets/headway_media/audio/beginner_sb_audio/
+    - assets/headway_media/audio/beginner_wb_audio/
+    - assets/headway_media/audio/elementary_wb_audio/

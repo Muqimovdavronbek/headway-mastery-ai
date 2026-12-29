@@ -10,7 +10,7 @@ import '../../../core/widgets/book_playlists_modal.dart';
 import '../../../core/widgets/celebration_modal.dart';
 import '../../../core/widgets/reading_passage_card.dart';
 import '../../../data/curriculum_seed.dart';
-import '../../../data/library_resources_seed.dart';
+import '../../../data/media_catalog_seed.dart';
 import '../../../data/models/chat_message_model.dart';
 import '../../../data/models/topic_model.dart';
 import '../../../data/portfolio_seed.dart';
@@ -473,32 +473,152 @@ class _TopicClassroomScreenState extends ConsumerState<TopicClassroomScreen> {
 
           const SizedBox(height: 14),
 
-          // Official Headway 5e Textbook / Reading / Portfolio Section (Books 1 & 2)
-          if (LibraryResourcesSeed.forBook(_topic.book).isNotEmpty) ...[
+          // Official Extracted Headway 5e Offline Videos, Audio CDs & PDFs for this Unit
+          if (MediaCatalogSeed.forTopic(_topic.id).isNotEmpty ||
+              MediaCatalogSeed.booksForBook(_topic.book).isNotEmpty) ...[
             Card(
-              color: AppTheme.emerald.withValues(alpha: 0.12),
+              color: AppTheme.emerald.withValues(alpha: 0.08),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
-                side: BorderSide(color: AppTheme.emerald.withValues(alpha: 0.4)),
+                borderRadius: BorderRadius.circular(18),
+                side: BorderSide(color: AppTheme.emerald.withValues(alpha: 0.35)),
               ),
-              child: ListTile(
-                leading: const Icon(
-                  Icons.local_library_rounded,
-                  color: AppTheme.emerald,
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        const Icon(
+                          Icons.local_library_rounded,
+                          color: AppTheme.emerald,
+                          size: 20,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            'Headway 5e Oflayn Fayllar — Unit ${_topic.unit}',
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w800,
+                              fontSize: 13.5,
+                            ),
+                          ),
+                        ),
+                        TextButton(
+                          onPressed: () => showBookPlaylistsModal(context),
+                          child: const Text('Barchasi'),
+                        ),
+                      ],
+                    ),
+                    // Unit Videos (MP4)
+                    for (final v in MediaCatalogSeed.forTopic(_topic.id)
+                        .where((m) => m.isVideo))
+                      ListTile(
+                        dense: true,
+                        contentPadding: EdgeInsets.zero,
+                        leading: const Icon(
+                          Icons.movie_rounded,
+                          color: AppTheme.violet,
+                        ),
+                        title: Text(
+                          v.titleUz,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w700,
+                            fontSize: 12.5,
+                          ),
+                        ),
+                        subtitle: Text(
+                          '${v.subtitleUz} • ${v.sizeLabel}',
+                          style: const TextStyle(fontSize: 11),
+                        ),
+                        trailing: const Icon(
+                          Icons.play_circle_fill_rounded,
+                          color: AppTheme.violet,
+                        ),
+                        onTap: () => openHeadwayMediaOffline(context, v),
+                      ),
+                    // Unit Audio CD Tracks (MP3)
+                    if (MediaCatalogSeed.forTopic(_topic.id)
+                        .any((m) => m.isAudio))
+                      ExpansionTile(
+                        tilePadding: EdgeInsets.zero,
+                        leading: const Icon(
+                          Icons.headphones_rounded,
+                          color: AppTheme.sky,
+                        ),
+                        title: Text(
+                          'Audio CD Treklar (${MediaCatalogSeed.forTopic(_topic.id).where((m) => m.isAudio).length} ta MP3)',
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w800,
+                            fontSize: 13,
+                          ),
+                        ),
+                        children: [
+                          for (final a in MediaCatalogSeed.forTopic(_topic.id)
+                              .where((m) => m.isAudio))
+                            ListTile(
+                              dense: true,
+                              contentPadding: const EdgeInsets.only(left: 8),
+                              leading: const Icon(
+                                Icons.play_arrow_rounded,
+                                color: AppTheme.sky,
+                              ),
+                              title: Text(
+                                a.titleUz,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 12.5,
+                                ),
+                              ),
+                              subtitle: Text(
+                                '${a.subtitleUz} • ${a.sizeLabel}',
+                                style: const TextStyle(fontSize: 11),
+                              ),
+                              onTap: () => openHeadwayMediaOffline(context, a),
+                            ),
+                        ],
+                      ),
+                    // Unit Reading PDFs + Core Book PDFs
+                    const SizedBox(height: 6),
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 6,
+                      children: [
+                        for (final rpdf in MediaCatalogSeed.forTopic(_topic.id)
+                            .where((m) => m.kind == 'reading_pdf'))
+                          ActionChip(
+                            avatar: const Icon(
+                              Icons.picture_as_pdf_rounded,
+                              size: 16,
+                              color: AppTheme.emerald,
+                            ),
+                            label: Text(
+                              rpdf.titleUz,
+                              style: const TextStyle(fontSize: 11.5),
+                            ),
+                            onPressed: () =>
+                                openHeadwayMediaOffline(context, rpdf),
+                          ),
+                        for (final bpdf in MediaCatalogSeed.booksForBook(
+                          _topic.book,
+                        ).take(3))
+                          ActionChip(
+                            avatar: const Icon(
+                              Icons.menu_book_rounded,
+                              size: 16,
+                              color: AppTheme.emerald,
+                            ),
+                            label: Text(
+                              bpdf.titleUz.replaceFirst('Headway 5e ', ''),
+                              style: const TextStyle(fontSize: 11.5),
+                            ),
+                            onPressed: () =>
+                                openHeadwayMediaOffline(context, bpdf),
+                          ),
+                      ],
+                    ),
+                  ],
                 ),
-                title: Text(
-                  'Headway 5e ${_topic.book == 1 ? "Beginner" : "Elementary"} Darsliklar',
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w800,
-                    fontSize: 13.5,
-                  ),
-                ),
-                subtitle: const Text(
-                  "Student's Book PDF, Workbook with Key, Audio CD va Video",
-                  style: TextStyle(fontSize: 12),
-                ),
-                trailing: const Icon(Icons.chevron_right_rounded),
-                onTap: () => showBookPlaylistsModal(context),
               ),
             ),
             const SizedBox(height: 12),

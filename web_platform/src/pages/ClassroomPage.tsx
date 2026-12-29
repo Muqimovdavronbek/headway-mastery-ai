@@ -9,7 +9,9 @@ import {
   ClipboardCheck,
   ExternalLink,
   FileText,
+  Film,
   Gamepad2,
+  Headphones,
   Layers,
   Library,
   Play,
@@ -17,6 +19,7 @@ import {
   Star,
   Volume2,
 } from 'lucide-react';
+import { InlineMediaPlayer } from '../components/InlineMediaPlayer';
 import { ReadingPassageCard } from '../components/ReadingPassageCard';
 import {
   getTopicProgress,
@@ -31,11 +34,13 @@ import {
   getTopicById,
 } from '../data/curriculum';
 import {
-  getLibraryResourcesForBook,
+  getBookPdfsForBook,
+  getMediaForTopic,
   getPortfolioForTopic,
   getReadingsForTopic,
 } from '../data/headway5e';
 import { voiceService } from '../services/voiceService';
+import type { HeadwayMediaItem } from '../types';
 
 export const ClassroomPage: React.FC = () => {
   const { topicId: rawId } = useParams();
@@ -60,10 +65,17 @@ export const ClassroomPage: React.FC = () => {
   const stars = getTopicStarCount(tp);
   const topicReadings = getReadingsForTopic(topic.id);
   const topicPortfolio = getPortfolioForTopic(topic.id);
-  const bookLibraryDocs = getLibraryResourcesForBook(topic.book);
+  const topicMedia = getMediaForTopic(topic.id);
+  const topicVideos = topicMedia.filter((m) => m.kind === 'video');
+  const topicAudios = topicMedia.filter(
+    (m) => m.kind === 'sb_audio' || m.kind === 'wb_audio',
+  );
+  const topicReadingPdfs = topicMedia.filter((m) => m.kind === 'reading_pdf');
+  const bookPdfs = getBookPdfsForBook(topic.book);
   const portfolioRatings = progress.portfolioRatings ?? {};
 
   const [videoIdx, setVideoIdx] = useState(0);
+  const [activeMedia, setActiveMedia] = useState<HeadwayMediaItem | null>(null);
   const [rightTab, setRightTab] = useState<
     'grammar' | 'reading' | 'portfolio' | 'notes'
   >('grammar');
@@ -71,6 +83,7 @@ export const ClassroomPage: React.FC = () => {
 
   useEffect(() => {
     setVideoIdx(0);
+    setActiveMedia(null);
     setRightTab('grammar');
     setNoteDraft(getTopicProgress(progress, topicId).notes);
   }, [topicId]);
@@ -258,6 +271,122 @@ export const ClassroomPage: React.FC = () => {
             </div>
           </div>
 
+          {/* Official Extracted Headway 5e Unit Videos, Audio CDs & PDFs */}
+          {(topicVideos.length > 0 ||
+            topicAudios.length > 0 ||
+            topicReadingPdfs.length > 0 ||
+            bookPdfs.length > 0) && (
+            <div className="space-y-3 rounded-3xl border border-emerald-500/30 bg-white p-5 dark:border-emerald-500/25 dark:bg-slate-900">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="flex items-center gap-2 text-sm font-extrabold text-emerald-600 dark:text-emerald-400">
+                  <Library className="h-4 w-4" />
+                  Headway 5e Rasmiy Fayllar — Unit {topic.unit}
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => setPlaylistsOpen(true)}
+                  className="text-xs font-bold text-slate-500 hover:text-emerald-500"
+                >
+                  To‘liq kutubxona →
+                </button>
+              </div>
+
+              {activeMedia && (
+                <InlineMediaPlayer
+                  item={activeMedia}
+                  onClose={() => setActiveMedia(null)}
+                />
+              )}
+
+              {topicVideos.length > 0 && (
+                <div>
+                  <p className="mb-1.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+                    Unit {topic.unit} Rasmiy Videolari ({topicVideos.length} MP4)
+                  </p>
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    {topicVideos.map((v) => (
+                      <button
+                        key={v.id}
+                        type="button"
+                        onClick={() => setActiveMedia(v)}
+                        className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left text-xs font-bold transition ${
+                          activeMedia?.id === v.id
+                            ? 'border-emerald-500 bg-emerald-500/15 text-emerald-600 dark:text-emerald-300'
+                            : 'border-violet-500/25 bg-violet-500/10 text-slate-800 hover:bg-violet-500/20 dark:text-slate-100'
+                        }`}
+                      >
+                        <span className="flex min-w-0 items-center gap-2">
+                          <Film className="h-4 w-4 shrink-0 text-violet-500" />
+                          <span className="truncate">{v.titleUz}</span>
+                        </span>
+                        <span className="shrink-0 text-[10px] text-slate-400">
+                          {v.sizeLabel}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {topicAudios.length > 0 && (
+                <div>
+                  <p className="mb-1.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+                    Unit {topic.unit} Audio CD Treklar ({topicAudios.length} MP3)
+                  </p>
+                  <div className="flex max-h-44 flex-wrap gap-1.5 overflow-y-auto pr-1">
+                    {topicAudios.map((a) => (
+                      <button
+                        key={a.id}
+                        type="button"
+                        onClick={() => setActiveMedia(a)}
+                        className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-[11px] font-bold transition ${
+                          activeMedia?.id === a.id
+                            ? 'border-emerald-500 bg-emerald-500 text-slate-950'
+                            : 'border-sky-500/25 bg-sky-500/10 text-sky-700 hover:bg-sky-500/20 dark:text-sky-300'
+                        }`}
+                      >
+                        <Headphones className="h-3 w-3" />
+                        {a.titleUz}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {(topicReadingPdfs.length > 0 || bookPdfs.length > 0) && (
+                <div>
+                  <p className="mb-1.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+                    PDF Darsliklar va O‘qish Matnlari
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {topicReadingPdfs.map((p) => (
+                      <button
+                        key={p.id}
+                        type="button"
+                        onClick={() => setActiveMedia(p)}
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1.5 text-[11px] font-bold text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300"
+                      >
+                        <FileText className="h-3 w-3" />
+                        {p.titleUz}
+                      </button>
+                    ))}
+                    {bookPdfs.slice(0, 3).map((b) => (
+                      <button
+                        key={b.id}
+                        type="button"
+                        onClick={() => setActiveMedia(b)}
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-100 px-2.5 py-1.5 text-[11px] font-bold text-slate-700 hover:border-emerald-500/50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                      >
+                        <BookOpen className="h-3 w-3 text-emerald-500" />
+                        {b.titleUz.replace('Headway 5e ', '')}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
           {/* Topic Practice Shortcuts */}
           <div className="rounded-3xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
             <h2 className="flex items-center gap-2 text-sm font-extrabold">
@@ -338,27 +467,6 @@ export const ClassroomPage: React.FC = () => {
 
         {/* Right: Grammar Cheat-Sheet, Headway 5e Readings, Portfolio & Notes */}
         <div className="xl:col-span-5 space-y-4">
-          {bookLibraryDocs.length > 0 && (
-            <div className="flex items-center justify-between gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3">
-              <div className="min-w-0">
-                <p className="text-xs font-extrabold text-emerald-600 dark:text-emerald-300">
-                  Headway 5e {topic.book === 1 ? 'Beginner' : 'Elementary'} Darsliklar
-                </p>
-                <p className="text-[11px] text-slate-600 dark:text-slate-300">
-                  Student&apos;s Book PDF, Workbook with Key, Audio CD va Video
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setPlaylistsOpen(true)}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-emerald-500 px-3 py-1.5 text-xs font-extrabold text-slate-950 hover:bg-emerald-400"
-              >
-                <Library className="h-3.5 w-3.5" />
-                Kutubxona
-              </button>
-            </div>
-          )}
-
           <div className="rounded-3xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
             <div className="flex flex-wrap gap-1 rounded-2xl bg-slate-100 p-1 dark:bg-slate-800">
               <button

@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:headway_mastery_ai/data/curriculum_seed.dart';
 import 'package:headway_mastery_ai/data/exercises_seed.dart';
 import 'package:headway_mastery_ai/data/library_resources_seed.dart';
+import 'package:headway_mastery_ai/data/media_catalog_seed.dart';
 import 'package:headway_mastery_ai/data/playlists_seed.dart';
 import 'package:headway_mastery_ai/data/portfolio_seed.dart';
 import 'package:headway_mastery_ai/data/reading_seed.dart';
@@ -97,6 +98,13 @@ void main() {
       for (final res in LibraryResourcesSeed.all) {
         expect(res.url, startsWith('https://drive.google.com/'));
       }
+
+      // Verify all 405 extracted offline Headway 5e media files
+      expect(MediaCatalogSeed.all.length, equals(405));
+      expect(MediaCatalogSeed.books.length, equals(7));
+      expect(MediaCatalogSeed.readingPdfs.length, equals(21));
+      expect(MediaCatalogSeed.videos.length, equals(28));
+      expect(MediaCatalogSeed.audios.length, equals(349));
     });
   });
 }

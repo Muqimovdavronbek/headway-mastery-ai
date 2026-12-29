@@ -2,10 +2,15 @@ import { describe, expect, it } from 'vitest';
 import { TOPICS, TOTAL_DAYS, TOTAL_TOPICS } from '../../data/curriculum';
 import { ALL_GRAMMAR_DRILLS, ALL_SENTENCES } from '../../data/exercises';
 import {
+  AUDIO_TRACKS,
+  BOOK_PDFS,
   LIBRARY_RESOURCES,
+  MEDIA_CATALOG,
   OFFICIAL_WORDLIST,
   PORTFOLIO_ITEMS,
+  READING_PDFS,
   READINGS,
+  UNIT_VIDEOS,
 } from '../../data/headway5e';
 import { PLAYLISTS } from '../../data/playlists';
 import { buildInitialVocabDeck } from '../../data/vocab';
@@ -127,6 +132,11 @@ describe('Curriculum & Seed Integrity', () => {
     expect(OFFICIAL_WORDLIST.length).toBeGreaterThanOrEqual(950);
     expect(PORTFOLIO_ITEMS.length).toBe(311);
     expect(LIBRARY_RESOURCES.length).toBe(12);
+    expect(MEDIA_CATALOG.length).toBe(405);
+    expect(BOOK_PDFS.length).toBe(7);
+    expect(READING_PDFS.length).toBe(21);
+    expect(UNIT_VIDEOS.length).toBe(28);
+    expect(AUDIO_TRACKS.length).toBe(349);
     for (const res of LIBRARY_RESOURCES) {
       expect(res.url.startsWith('https://drive.google.com/')).toBe(true);
     }
