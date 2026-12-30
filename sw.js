@@ -1,9 +1,10 @@
 // Headway Mastery AI — Offline-First Service Worker (PWA)
-// Caches the entire App Shell, PDFs, Audio CDs, and Videos (with HTTP 206 Range support)
-// so learners in remote areas with zero internet can study 100% offline.
+// Caches the entire App Shell, PDFs, Audio CDs, and Videos (with HTTP 206 Range
+// support + transparent chunk reassembly for large textbooks/videos) so learners
+// in remote areas with zero internet can study 100% offline.
 
-const SHELL_CACHE = 'headway-shell-v2';
-const MEDIA_CACHE = 'headway-media-v2';
+const SHELL_CACHE = 'headway-shell-v3';
+const MEDIA_CACHE = 'headway-media-v3';
 
 const CORE_SHELL_URLS = [
   './',
@@ -58,12 +59,63 @@ async function serveRangeFromCache(request, cachedResponse) {
   });
 }
 
+async function tryAssembleChunked(urlHref, cache) {
+  const manifestUrl = `${urlHref}.chunks.json`;
+  const mRes = await fetch(manifestUrl);
+  if (!mRes.ok) return null;
+  const meta = await mRes.json();
+  const parts = Array.isArray(meta.parts) ? meta.parts : [];
+  if (!parts.length) return null;
+
+  const buffers = [];
+  let totalBytes = 0;
+  for (const partName of parts) {
+    const partUrl = new URL(partName, urlHref).href;
+    const pRes = await fetch(partUrl);
+    if (!pRes.ok) throw new Error(`Failed chunk ${partName}: ${pRes.status}`);
+    const ab = await pRes.arrayBuffer();
+    buffers.push(new Uint8Array(ab));
+    totalBytes += ab.byteLength;
+  }
+
+  const combined = new Uint8Array(totalBytes);
+  let offset = 0;
+  for (const b of buffers) {
+    combined.set(b, offset);
+    offset += b.byteLength;
+  }
+
+  const contentType =
+    meta.contentType ||
+    (urlHref.endsWith('.pdf')
+      ? 'application/pdf'
+      : urlHref.endsWith('.mp4')
+        ? 'video/mp4'
+        : 'application/octet-stream');
+
+  const fullRes = new Response(combined, {
+    status: 200,
+    headers: {
+      'Content-Type': contentType,
+      'Content-Length': String(totalBytes),
+      'Accept-Ranges': 'bytes',
+    },
+  });
+  await cache.put(new Request(urlHref, { method: 'GET' }), fullRes.clone());
+  return fullRes;
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+
+  // Never intercept chunk pieces themselves
+  if (url.pathname.endsWith('.chunks.json') || /\.p\d{2}$/.test(url.pathname)) {
+    return;
+  }
 
   // Navigation requests: network first, fallback to cached index.html offline
   if (req.mode === 'navigate') {
@@ -88,7 +140,6 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith(
     caches.open(cacheName).then(async (cache) => {
-      // Match without Range header so cached full files answer partial Range requests offline
       const cacheKey = new Request(url.href, { method: 'GET' });
       const cached = await cache.match(cacheKey);
       if (cached) {
@@ -97,9 +148,15 @@ self.addEventListener('fetch', (event) => {
 
       try {
         const netRes = await fetch(req);
-        // Only cache full 200 responses (not partial 206 responses)
         if (netRes.status === 200) {
           cache.put(cacheKey, netRes.clone()).catch(() => {});
+          return netRes;
+        }
+        if (isMedia && netRes.status === 404) {
+          const assembled = await tryAssembleChunked(url.href, cache);
+          if (assembled) {
+            return serveRangeFromCache(req, assembled);
+          }
         }
         return netRes;
       } catch (err) {
