@@ -105,29 +105,42 @@ class OfflineVideoService {
     final client = http.Client();
     IOSink? sink;
     try {
-      final req = http.Request('GET', Uri.parse(entry.mp4Url));
-      final resp = await client.send(req);
-      if (resp.statusCode < 200 || resp.statusCode >= 300) {
-        throw HttpException('HTTP ${resp.statusCode}');
-      }
-      final total = resp.contentLength ?? entry.sizeBytes;
+      final urls = entry.isChunked ? entry.partUrls : [entry.mp4Url];
+      final total = entry.sizeBytes;
       var received = 0;
       final outSink = temp.openWrite();
       sink = outSink;
 
-      await for (final chunk in resp.stream) {
+      for (final url in urls) {
         if (_cancelled.contains(entry.youtubeId)) {
           await outSink.close();
           sink = null;
           if (await temp.exists()) await temp.delete();
           return null;
         }
-        outSink.add(chunk);
-        received += chunk.length;
-        final pct = total > 0 ? (received / total).clamp(0.0, 0.99) : 0.5;
-        _activeProgress[entry.youtubeId] = pct;
-        onProgress?.call(pct);
-        _progressController.add(Map.of(_activeProgress));
+        final req = http.Request('GET', Uri.parse(url));
+        final resp = await client.send(req);
+        if (resp.statusCode < 200 || resp.statusCode >= 300) {
+          throw HttpException('HTTP ${resp.statusCode}');
+        }
+        final effectiveTotal = total > 0 ? total : (resp.contentLength ?? 0);
+
+        await for (final chunk in resp.stream) {
+          if (_cancelled.contains(entry.youtubeId)) {
+            await outSink.close();
+            sink = null;
+            if (await temp.exists()) await temp.delete();
+            return null;
+          }
+          outSink.add(chunk);
+          received += chunk.length;
+          final pct = effectiveTotal > 0
+              ? (received / effectiveTotal).clamp(0.0, 0.99)
+              : 0.5;
+          _activeProgress[entry.youtubeId] = pct;
+          onProgress?.call(pct);
+          _progressController.add(Map.of(_activeProgress));
+        }
       }
       await outSink.flush();
       await outSink.close();

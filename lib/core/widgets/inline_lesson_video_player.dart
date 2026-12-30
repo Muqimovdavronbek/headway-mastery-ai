@@ -87,6 +87,18 @@ class _InlineLessonVideoPlayerState extends State<InlineLessonVideoPlayer> {
 
     final localUrl = await LocalMediaServer.instance
         .offlineLessonVideoUrl(widget.youtubeId);
+    if (localUrl == null && entry.isChunked) {
+      // Chunked video not yet saved locally: show prompt to download offline or watch via YouTube
+      if (!mounted) return;
+      setState(() {
+        _isOfflineReady = false;
+        _activeSourceUrl = null;
+        _errorMsg = null;
+      });
+      _initYoutube(widget.youtubeId);
+      return;
+    }
+
     final srcUrl = localUrl ?? entry.mp4Url;
     if (!mounted) return;
 
@@ -191,7 +203,10 @@ class _InlineLessonVideoPlayerState extends State<InlineLessonVideoPlayer> {
   @override
   Widget build(BuildContext context) {
     final entry = _entry;
-    final useDirectMp4 = entry != null && !_forceYoutube && !kIsWeb;
+    final useDirectMp4 = entry != null &&
+        !_forceYoutube &&
+        !kIsWeb &&
+        (_isOfflineReady || !entry.isChunked);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -268,44 +283,45 @@ class _InlineLessonVideoPlayerState extends State<InlineLessonVideoPlayer> {
                     ),
                   ],
                 ),
-                if (useDirectMp4) ...[
+                if (!kIsWeb) ...[
                   const SizedBox(height: 8),
                   Row(
                     children: [
-                      for (final r in [0.75, 1.0, 1.25, 1.5])
-                        Padding(
-                          padding: const EdgeInsets.only(right: 6),
-                          child: InkWell(
-                            borderRadius: BorderRadius.circular(8),
-                            onTap: () => _setRate(r),
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 9,
-                                vertical: 5,
-                              ),
-                              decoration: BoxDecoration(
-                                color: _playbackRate == r
-                                    ? AppTheme.emerald
-                                    : Theme.of(context)
-                                        .colorScheme
-                                        .surfaceContainerHighest,
-                                borderRadius: BorderRadius.circular(8),
-                              ),
-                              child: Text(
-                                '${r}x',
-                                style: TextStyle(
-                                  fontSize: 11.5,
-                                  fontWeight: FontWeight.w800,
+                      if (useDirectMp4)
+                        for (final r in [0.75, 1.0, 1.25, 1.5])
+                          Padding(
+                            padding: const EdgeInsets.only(right: 6),
+                            child: InkWell(
+                              borderRadius: BorderRadius.circular(8),
+                              onTap: () => _setRate(r),
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 9,
+                                  vertical: 5,
+                                ),
+                                decoration: BoxDecoration(
                                   color: _playbackRate == r
-                                      ? Colors.black
+                                      ? AppTheme.emerald
                                       : Theme.of(context)
                                           .colorScheme
-                                          .onSurface,
+                                          .surfaceContainerHighest,
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                child: Text(
+                                  '${r}x',
+                                  style: TextStyle(
+                                    fontSize: 11.5,
+                                    fontWeight: FontWeight.w800,
+                                    color: _playbackRate == r
+                                        ? Colors.black
+                                        : Theme.of(context)
+                                            .colorScheme
+                                            .onSurface,
+                                  ),
                                 ),
                               ),
                             ),
                           ),
-                        ),
                       const Spacer(),
                       if (_downloadProgress != null)
                         Row(

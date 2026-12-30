@@ -12,6 +12,7 @@ class LessonVideoEntry {
     required this.sizeBytes,
     required this.sizeLabel,
     required this.mp4Url,
+    this.partUrls = const [],
   });
 
   final String youtubeId;
@@ -23,6 +24,11 @@ class LessonVideoEntry {
   final int sizeBytes;
   final String sizeLabel;
   final String mp4Url;
+  /// When non-empty, the MP4 is split into <= 6 MB resumable chunks for fast,
+  /// dropout-proof offline download on slow village networks.
+  final List<String> partUrls;
+
+  bool get isChunked => partUrls.isNotEmpty;
 
   String get qualityLabel => height >= 720 ? '${height}p HD' : '${height}p';
 
