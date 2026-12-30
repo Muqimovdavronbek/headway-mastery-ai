@@ -228,6 +228,7 @@ export interface LessonVideoEntry {
   sizeBytes: number;
   sizeLabel: string;
   mp4Url: string;
+  partUrls?: string[];
 }
 
 export interface RoadmapMetrics {

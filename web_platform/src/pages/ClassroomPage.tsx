@@ -112,7 +112,10 @@ export const ClassroomPage: React.FC = () => {
 
   const activeVideoId = topic.videoIds[videoIdx] ?? topic.videoIds[0];
   const lessonVideo = getLessonVideo(activeVideoId);
-  const useDirectMp4 = Boolean((lessonVideo || localVideoUrl) && !forceYoutube);
+  const hasDirectSingleMp4 = Boolean(
+    lessonVideo && (!lessonVideo.partUrls || lessonVideo.partUrls.length === 0),
+  );
+  const useDirectMp4 = Boolean((hasDirectSingleMp4 || localVideoUrl) && !forceYoutube);
   const isVideoWatched = activeVideoId
     ? tp.watchedVideoIds.includes(activeVideoId)
     : false;
@@ -277,7 +280,9 @@ export const ClassroomPage: React.FC = () => {
                   <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-500/20 px-2 py-0.5 text-[11px] font-extrabold text-emerald-300">
                     {localVideoUrl
                       ? '⚡ 100% Oflayn (Qurilmadan)'
-                      : `🎬 Ichki MP4 • ${lessonVideo!.height >= 720 ? `${lessonVideo!.height}p HD` : `${lessonVideo!.height}p`} • ${lessonVideo!.sizeLabel}`}
+                      : hasDirectSingleMp4
+                        ? `🎬 Ichki MP4 • ${lessonVideo!.height >= 720 ? `${lessonVideo!.height}p HD` : `${lessonVideo!.height}p`} • ${lessonVideo!.sizeLabel}`
+                        : `📱 Android APK’da 1-bosishda oflayn (${lessonVideo!.height >= 720 ? `${lessonVideo!.height}p HD` : `${lessonVideo!.height}p`} • ${lessonVideo!.sizeLabel})`}
                   </span>
                   {useDirectMp4 && (
                     <div className="flex items-center gap-1">
@@ -300,7 +305,7 @@ export const ClassroomPage: React.FC = () => {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-1.5">
-                  {lessonVideo && (
+                  {hasDirectSingleMp4 && lessonVideo && (
                     <a
                       href={lessonVideo.mp4Url}
                       download={`${lessonVideo.youtubeId}.mp4`}
@@ -318,13 +323,15 @@ export const ClassroomPage: React.FC = () => {
                     <FolderOpen className="h-3.5 w-3.5" />
                     Oflayn ochish
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => setForceYoutube((v) => !v)}
-                    className="rounded-lg bg-slate-800 px-2.5 py-1 text-[11px] font-bold text-slate-300 hover:bg-slate-700"
-                  >
-                    {forceYoutube ? 'Ichki MP4' : 'YouTube'}
-                  </button>
+                  {hasDirectSingleMp4 && (
+                    <button
+                      type="button"
+                      onClick={() => setForceYoutube((v) => !v)}
+                      className="rounded-lg bg-slate-800 px-2.5 py-1 text-[11px] font-bold text-slate-300 hover:bg-slate-700"
+                    >
+                      {forceYoutube ? 'Ichki MP4' : 'YouTube'}
+                    </button>
+                  )}
                   <input
                     ref={filePickerRef}
                     type="file"

@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
 """
-Download all 132 curriculum YouTube lesson videos at crisp 720p (standard/high
-quality so on-screen text is clearly readable), optimize with faststart H.264,
-upload to per-book GitHub Releases (media-videos-b1 .. media-videos-b6) — using
-5.8 MB resumable chunks for files > 7 MB so slow links never hit HTTP 408 — and
-regenerate both:
-  - web_platform/src/data/generated/lesson_videos.json
-  - lib/data/lesson_video_manifest.dart
+Network-dropout-proof, resumable pipeline for all 132 curriculum YouTube videos:
+- Waits cleanly whenever Wi-Fi/internet disconnects (never skips videos on offline blips)
+- Resumes partial yt-dlp downloads from `.yt_cache/partial/<vid>/` (zero wasted bytes)
+- Downloads crisp 720p (480p-720p HD so whiteboard/slide text is razor sharp)
+- Encodes faststart H.264 (1280x720, 20fps, CRF 29, AAC 48k mono)
+- Uploads in <= 5.8 MB resumable chunks to GitHub Releases `media-videos-b1..b6`
+- Regenerates `web_platform/src/data/generated/lesson_videos.json` and
+  `lib/data/lesson_video_manifest.dart` after every completed video
 """
 
 import argparse
 import json
 import os
 import shutil
+import socket
 import subprocess
 import sys
 import tempfile
@@ -25,7 +27,23 @@ META_CACHE_JSON = REPO_ROOT / "scripts/lesson_videos_meta.json"
 WEB_MANIFEST_JSON = REPO_ROOT / "web_platform/src/data/generated/lesson_videos.json"
 DART_MANIFEST_FILE = REPO_ROOT / "lib/data/lesson_video_manifest.dart"
 CACHE_READY_DIR = REPO_ROOT / ".yt_cache/ready_mp4"
+CACHE_PARTIAL_DIR = REPO_ROOT / ".yt_cache/partial"
 GH_REPO = os.environ.get("GH_REPO", "Muqimovdavronbek/headway-mastery-ai")
+
+
+def wait_for_network(host: str = "github.com", port: int = 443):
+    announced = False
+    while True:
+        try:
+            with socket.create_connection((host, port), timeout=6):
+                if announced:
+                    print(f"  [NET] Connection to {host} restored!", flush=True)
+                return
+        except OSError:
+            if not announced:
+                print(f"  [NET] Waiting for internet connection ({host})...", flush=True)
+                announced = True
+            time.sleep(15)
 
 
 def run(cmd, check=True, capture=True, timeout=None):
@@ -63,55 +81,72 @@ def load_book_videos():
     return list(seen.values())
 
 
-def load_meta_cache():
-    if META_CACHE_JSON.exists():
+def load_meta_cache(book_suffix: str = ""):
+    merged = {}
+    for p in sorted((REPO_ROOT / "scripts").glob("lesson_videos_meta*.json")):
         try:
-            return json.loads(META_CACHE_JSON.read_text(encoding="utf-8"))
+            merged.update(json.loads(p.read_text(encoding="utf-8")))
         except Exception:
-            return {}
-    return {}
+            pass
+    return merged
 
 
-def save_meta_cache(meta: dict):
-    META_CACHE_JSON.parent.mkdir(parents=True, exist_ok=True)
-    META_CACHE_JSON.write_text(
+def save_meta_cache(meta: dict, book_suffix: str = ""):
+    path = (
+        REPO_ROOT / f"scripts/lesson_videos_meta_{book_suffix}.json"
+        if book_suffix
+        else META_CACHE_JSON
+    )
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(
         json.dumps(meta, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
+    tmp.replace(path)
 
 
 def ensure_release(book: int) -> dict:
     """Returns dict of {asset_name: asset_size} already on media-videos-b<book>."""
     tag = f"media-videos-b{book}"
-    res = run(
-        ["gh", "release", "view", tag, "-R", GH_REPO, "--json", "assets"],
-        check=False,
-    )
-    if res.returncode != 0:
-        title = f"Headway Mastery AI — Book {book} Lesson Videos (720p HD MP4)"
-        notes = (
-            f"Direct 720p HD faststart MP4 mirror of Book {book} curriculum "
-            f"lesson videos for instant built-in playback and 1-tap offline "
-            f"download inside Headway Mastery AI App & Web."
+    for attempt in range(1, 6):
+        wait_for_network("api.github.com")
+        res = run(
+            ["gh", "release", "view", tag, "-R", GH_REPO, "--json", "assets"],
+            check=False,
+            timeout=60,
         )
-        run(
-            [
-                "gh",
-                "release",
-                "create",
-                tag,
-                "-R",
-                GH_REPO,
-                "--title",
-                title,
-                "--notes",
-                notes,
-                "--prerelease",
-            ]
-        )
-        return {}
-    data = json.loads(res.stdout)
-    return {a["name"]: int(a.get("size") or 0) for a in data.get("assets", [])}
+        if res.returncode == 0:
+            data = json.loads(res.stdout)
+            return {a["name"]: int(a.get("size") or 0) for a in data.get("assets", [])}
+        if "release not found" in (res.stderr or "").lower():
+            title = f"Headway Mastery AI — Book {book} Lesson Videos (720p HD MP4)"
+            notes = (
+                f"Direct 720p HD faststart MP4 mirror of Book {book} curriculum "
+                f"lesson videos for instant built-in playback and 1-tap offline "
+                f"download inside Headway Mastery AI App & Web."
+            )
+            cr = run(
+                [
+                    "gh",
+                    "release",
+                    "create",
+                    tag,
+                    "-R",
+                    GH_REPO,
+                    "--title",
+                    title,
+                    "--notes",
+                    notes,
+                    "--prerelease",
+                ],
+                check=False,
+                timeout=60,
+            )
+            if cr.returncode == 0 or "already exists" in (cr.stderr or "").lower():
+                continue
+        time.sleep(5 * attempt)
+    raise RuntimeError(f"Could not ensure release {tag}")
 
 
 def probe_video(path: Path) -> dict:
@@ -127,7 +162,8 @@ def probe_video(path: Path) -> dict:
             "-of",
             "json",
             str(path),
-        ]
+        ],
+        timeout=60,
     )
     d = json.loads(res.stdout)
     stream = (d.get("streams") or [{}])[0]
@@ -142,9 +178,11 @@ def probe_video(path: Path) -> dict:
     }
 
 
-def download_and_encode(item: dict, work_dir: Path, cookies_file: str | None) -> tuple[Path, dict]:
+def download_and_encode(item: dict, cookies_file: str | None) -> tuple[Path, dict]:
     vid = item["youtubeId"]
     url = f"https://www.youtube.com/watch?v={vid}"
+    work_dir = CACHE_PARTIAL_DIR / vid
+    work_dir.mkdir(parents=True, exist_ok=True)
     raw_base = work_dir / f"{vid}_raw"
     raw_mp4 = work_dir / f"{vid}_raw.mp4"
     out_mp4 = work_dir / f"{vid}.mp4"
@@ -160,10 +198,19 @@ def download_and_encode(item: dict, work_dir: Path, cookies_file: str | None) ->
         "yt-dlp",
         "--no-warnings",
         "--no-playlist",
+        "--continue",
+        "--retries",
+        "20",
+        "--fragment-retries",
+        "20",
+        "--retry-sleep",
+        "5",
+        "--socket-timeout",
+        "30",
         "--js-runtimes",
         "node",
         "-N",
-        "4",
+        "2",
         "-f",
         fmt_selector,
         "--merge-output-format",
@@ -176,12 +223,44 @@ def download_and_encode(item: dict, work_dir: Path, cookies_file: str | None) ->
     if cookies_file and os.path.isfile(cookies_file):
         yt_cmd[1:1] = ["--cookies", cookies_file]
 
-    run(yt_cmd, check=True, capture=True, timeout=1800)
+    # Retry download cleanly across transient network drops (resuming partial files)
+    last_err = ""
+    for dl_try in range(1, 5):
+        if raw_mp4.exists() and raw_mp4.stat().st_size > 100000:
+            break
+        wait_for_network("www.youtube.com")
+        try:
+            res = run(yt_cmd, check=False, capture=True, timeout=2400)
+            if res.returncode == 0:
+                break
+            last_err = (res.stderr or res.stdout or "").strip()[-240:]
+            # Permanent YouTube unavailable errors: don't waste retries
+            lower = last_err.lower()
+            if any(
+                k in lower
+                for k in (
+                    "video unavailable",
+                    "private video",
+                    "this video has been removed",
+                    "account associated with this video has been terminated",
+                )
+            ):
+                raise RuntimeError(f"UNAVAILABLE: {last_err}")
+            print(f"    [DL RETRY {dl_try}/4] {vid}: {last_err[:120]}", flush=True)
+            time.sleep(10 * dl_try)
+        except subprocess.TimeoutExpired:
+            print(f"    [DL TIMEOUT {dl_try}/4] {vid}: resuming partial file...", flush=True)
+            last_err = "yt-dlp timeout (resuming)"
+            time.sleep(5)
 
     if not raw_mp4.exists():
-        candidates = [p for p in work_dir.glob(f"{vid}_raw.*") if p.suffix in (".mp4", ".mkv", ".webm")]
+        candidates = [
+            p
+            for p in work_dir.glob(f"{vid}_raw.*")
+            if p.suffix in (".mp4", ".mkv", ".webm") and not p.name.endswith(".part")
+        ]
         if not candidates:
-            raise RuntimeError(f"Downloaded file not found for {vid}")
+            raise RuntimeError(f"Download failed for {vid}: {last_err}")
         raw_mp4 = candidates[0]
 
     yt_title = item["titleUz"]
@@ -241,7 +320,7 @@ def download_and_encode(item: dict, work_dir: Path, cookies_file: str | None) ->
                 "+faststart",
                 str(out_mp4),
             ],
-            timeout=1500,
+            timeout=2400,
         )
 
     out_info = probe_video(out_mp4)
@@ -260,26 +339,29 @@ def download_and_encode(item: dict, work_dir: Path, cookies_file: str | None) ->
     return out_mp4, entry
 
 
-def upload_asset_with_retry(tag: str, file_path: Path, max_retries: int = 5):
+def upload_asset_with_retry(tag: str, file_path: Path, max_retries: int = 8):
     for attempt in range(1, max_retries + 1):
-        res = run(
-            ["gh", "release", "upload", tag, str(file_path), "-R", GH_REPO, "--clobber"],
-            check=False,
-            timeout=300,
-        )
-        if res.returncode == 0:
-            return
+        wait_for_network("uploads.github.com")
+        try:
+            res = run(
+                ["gh", "release", "upload", tag, str(file_path), "-R", GH_REPO, "--clobber"],
+                check=False,
+                timeout=300,
+            )
+            if res.returncode == 0:
+                return
+            err = (res.stderr or "").strip()[:140]
+        except subprocess.TimeoutExpired:
+            err = "upload timeout (300s)"
         print(
-            f"    [WARN] Upload {file_path.name} attempt {attempt} failed: "
-            f"{res.stderr.strip()[:140]}",
+            f"    [WARN] Upload {file_path.name} attempt {attempt}/{max_retries} failed: {err}",
             flush=True,
         )
-        time.sleep(4 * attempt)
+        time.sleep(min(60, 6 * attempt))
     raise RuntimeError(f"Upload failed for {file_path.name} after {max_retries} attempts")
 
 
 def upload_video_smart(tag: str, mp4_path: Path, existing: dict, chunk_mb: float, split_above_mb: float) -> list[str]:
-    """Uploads directly if <= split_above_mb, else splits into <= chunk_mb resumable pieces."""
     size = mp4_path.stat().st_size
     split_above = int(split_above_mb * 1024 * 1024)
     chunk_bytes = int(chunk_mb * 1024 * 1024)
@@ -332,17 +414,17 @@ def regenerate_manifests(all_items: list[dict], meta_cache: dict):
     live_videos = {}
     for book in range(1, 7):
         tag = f"media-videos-b{book}"
-        assets = ensure_release(book) if False else {}
+        wait_for_network("api.github.com")
         res = run(
             ["gh", "release", "view", tag, "-R", GH_REPO, "--json", "assets"],
             check=False,
+            timeout=60,
         )
         if res.returncode != 0:
             continue
         data = json.loads(res.stdout)
         assets = {a["name"]: int(a.get("size") or 0) for a in data.get("assets", [])}
 
-        # Group direct .mp4 and chunked .mp4.pNN + .mp4.chunks.json
         for name, sz in assets.items():
             if name.endswith(".mp4"):
                 vid = name[:-4]
@@ -476,52 +558,76 @@ def regenerate_manifests(all_items: list[dict], meta_cache: dict):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--book", type=str, default="all", help="Book number 1-6 or 'all'")
+    parser.add_argument("--books", type=str, default="1,2,3,4,5,6", help="Comma-separated books e.g. 1,2,3")
+    parser.add_argument("--book", type=str, default="", help="Single book number or 'all'")
     parser.add_argument("--limit", type=int, default=0, help="Max videos to process (0=unlimited)")
-    parser.add_argument("--chunk-mb", type=float, default=5.8, help="Chunk size MB for large MP4s")
-    parser.add_argument("--split-above-mb", type=float, default=7.0, help="Split MP4s larger than this MB")
+    parser.add_argument("--chunk-mb", type=float, default=5.0, help="Chunk size MB for large MP4s")
+    parser.add_argument("--split-above-mb", type=float, default=6.5, help="Split MP4s larger than this MB")
     parser.add_argument("--cookies", type=str, default=None, help="Optional cookies.txt path")
     parser.add_argument("--manifest-only", action="store_true", help="Only regenerate manifests")
+    parser.add_argument("--skip-manifest", action="store_true", help="Skip regenerating shared manifests")
     args = parser.parse_args()
 
     all_items = load_book_videos()
-    meta_cache = load_meta_cache()
+    if args.book and args.book != "all":
+        books = [int(args.book)]
+    else:
+        books = [int(b.strip()) for b in args.books.split(",") if b.strip()]
+
+    book_suffix = "b" + "_".join(str(b) for b in books)
+    meta_cache = load_meta_cache(book_suffix)
 
     if args.manifest_only:
         regenerate_manifests(all_items, meta_cache)
         return
 
-    books = [1, 2, 3, 4, 5, 6] if args.book == "all" else [int(args.book)]
     processed = 0
+    unavailable = []
     failed = []
 
     for book in books:
         tag = f"media-videos-b{book}"
         existing = ensure_release(book)
         targets = [x for x in all_items if x["book"] == book]
-        # Process already-encoded cached MP4s first so uploads happen immediately
         targets.sort(
             key=lambda x: 0
             if (CACHE_READY_DIR / f"b{book}" / f"{x['youtubeId']}.mp4").exists()
             else 1
         )
-        print(f"\n=== Book {book} ({tag}): {len(targets)} videos ===", flush=True)
+        done_already = sum(
+            1
+            for x in targets
+            if f"{x['youtubeId']}.mp4" in existing
+            or f"{x['youtubeId']}.mp4.chunks.json" in existing
+        )
+        print(
+            f"\n=== Book {book} ({tag}): {done_already}/{len(targets)} already uploaded ===",
+            flush=True,
+        )
 
-        for item in targets:
-            vid = item["youtubeId"]
-            fname = f"{vid}.mp4"
-            if fname in existing or f"{fname}.chunks.json" in existing:
-                print(f"[SKIP] {vid} already uploaded to {tag}", flush=True)
-                continue
-            if args.limit and processed >= args.limit:
+        for pass_num in (1, 2):
+            pending = [
+                x
+                for x in targets
+                if f"{x['youtubeId']}.mp4" not in existing
+                and f"{x['youtubeId']}.mp4.chunks.json" not in existing
+                and x["youtubeId"] not in unavailable
+            ]
+            if not pending:
                 break
+            if pass_num == 2:
+                print(f"--- Book {book} Pass 2 retry ({len(pending)} remaining) ---", flush=True)
 
-            book_cache = CACHE_READY_DIR / f"b{book}"
-            book_cache.mkdir(parents=True, exist_ok=True)
-            cached_mp4 = book_cache / fname
+            for item in pending:
+                vid = item["youtubeId"]
+                fname = f"{vid}.mp4"
+                if args.limit and processed >= args.limit:
+                    break
 
-            with tempfile.TemporaryDirectory(prefix=f"yt_{vid}_") as td:
-                work_dir = Path(td)
+                book_cache = CACHE_READY_DIR / f"b{book}"
+                book_cache.mkdir(parents=True, exist_ok=True)
+                cached_mp4 = book_cache / fname
+
                 print(f"[WORK] Book {book} | {vid} | {item['titleUz']}", flush=True)
                 try:
                     if cached_mp4.exists() and cached_mp4.stat().st_size > 100000:
@@ -539,14 +645,16 @@ def main():
                             "mp4Url": f"https://github.com/{GH_REPO}/releases/download/{tag}/{vid}.mp4",
                         }
                         meta_cache[vid] = entry
-                        save_meta_cache(meta_cache)
+                        save_meta_cache(meta_cache, book_suffix)
                         print(f"  -> Reusing cached {out_mp4.name} ({entry['sizeLabel']})", flush=True)
                     else:
-                        out_mp4, entry = download_and_encode(item, work_dir, args.cookies)
+                        out_mp4, entry = download_and_encode(item, args.cookies)
                         shutil.copy2(out_mp4, cached_mp4)
+                        # Clean up raw partial dir once encoded & cached
+                        shutil.rmtree(CACHE_PARTIAL_DIR / vid, ignore_errors=True)
                         out_mp4 = cached_mp4
                         meta_cache[vid] = entry
-                        save_meta_cache(meta_cache)
+                        save_meta_cache(meta_cache, book_suffix)
                         print(
                             f"  -> Encoded {entry['width']}x{entry['height']} "
                             f"({entry['sizeLabel']}), uploading to {tag}...",
@@ -555,15 +663,23 @@ def main():
 
                     upload_video_smart(tag, out_mp4, existing, args.chunk_mb, args.split_above_mb)
                     processed += 1
-                    print(f"  [OK] Uploaded {vid}.mp4 ({processed} done)", flush=True)
-                    regenerate_manifests(all_items, meta_cache)
+                    print(f"  [OK] Uploaded {vid}.mp4 ({processed} done in this worker)", flush=True)
+                    if not args.skip_manifest:
+                        regenerate_manifests(all_items, meta_cache)
                 except Exception as exc:
-                    print(f"  [FAIL] {vid}: {exc}", file=sys.stderr, flush=True)
-                    failed.append((vid, str(exc)))
+                    msg = str(exc)
+                    print(f"  [FAIL] {vid}: {msg[:200]}", file=sys.stderr, flush=True)
+                    if "UNAVAILABLE:" in msg:
+                        unavailable.append(vid)
+                    elif pass_num == 2:
+                        failed.append((vid, msg))
 
-    regenerate_manifests(all_items, meta_cache)
+    if not args.skip_manifest:
+        regenerate_manifests(all_items, meta_cache)
+    if unavailable:
+        print(f"\nPermanently unavailable on YouTube ({len(unavailable)}): {unavailable}", flush=True)
     if failed:
-        print(f"\nCompleted with {len(failed)} failures:", flush=True)
+        print(f"\nRemaining failures ({len(failed)}):", flush=True)
         for vid, err in failed:
             print(f"  - {vid}: {err[:160]}", flush=True)
 
