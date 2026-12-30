@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:youtube_player_iframe/youtube_player_iframe.dart';
 
 import '../../../core/services/voice_service.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/book_playlists_modal.dart';
 import '../../../core/widgets/celebration_modal.dart';
+import '../../../core/widgets/inline_lesson_video_player.dart';
 import '../../../core/widgets/reading_passage_card.dart';
 import '../../../data/curriculum_seed.dart';
 import '../../../data/media_catalog_seed.dart';
@@ -30,7 +30,6 @@ class TopicClassroomScreen extends ConsumerStatefulWidget {
 
 class _TopicClassroomScreenState extends ConsumerState<TopicClassroomScreen> {
   late TopicModel _topic;
-  late YoutubePlayerController _ytController;
   late TextEditingController _notesController;
   int _activeVideoIndex = 0;
 
@@ -38,16 +37,6 @@ class _TopicClassroomScreenState extends ConsumerState<TopicClassroomScreen> {
   void initState() {
     super.initState();
     _topic = CurriculumSeed.byId(widget.topicId);
-    final initialVideoId = _topic.videoIds.first;
-    _ytController = YoutubePlayerController.fromVideoId(
-      videoId: initialVideoId,
-      autoPlay: false,
-      params: const YoutubePlayerParams(
-        showControls: true,
-        showFullscreenButton: true,
-        strictRelatedVideos: true,
-      ),
-    );
     final savedNote =
         ref.read(userProgressProvider).progressFor(_topic.id).notes;
     _notesController = TextEditingController(text: savedNote);
@@ -55,7 +44,6 @@ class _TopicClassroomScreenState extends ConsumerState<TopicClassroomScreen> {
 
   @override
   void dispose() {
-    _ytController.close();
     _notesController.dispose();
     super.dispose();
   }
@@ -63,7 +51,6 @@ class _TopicClassroomScreenState extends ConsumerState<TopicClassroomScreen> {
   void _selectVideo(int index) {
     if (index == _activeVideoIndex || index >= _topic.videoIds.length) return;
     setState(() => _activeVideoIndex = index);
-    _ytController.cueVideoById(videoId: _topic.videoIds[index]);
   }
 
   Future<void> _openInYoutube(String videoId) async {
@@ -152,13 +139,10 @@ class _TopicClassroomScreenState extends ConsumerState<TopicClassroomScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
-          // Embedded YouTube Video Player
-          ClipRRect(
-            borderRadius: BorderRadius.circular(18),
-            child: AspectRatio(
-              aspectRatio: 16 / 9,
-              child: YoutubePlayer(controller: _ytController),
-            ),
+          // Direct MP4 / Offline Lesson Player (with YouTube fallback)
+          InlineLessonVideoPlayer(
+            youtubeId: activeVideoId,
+            titleUz: _topic.titleUz,
           ),
           const SizedBox(height: 12),
 

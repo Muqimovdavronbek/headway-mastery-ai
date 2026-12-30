@@ -3,8 +3,10 @@ import rawPortfolio from './generated/portfolio.json';
 import rawWordlist from './generated/wordlist.json';
 import rawLibrary from './generated/library_resources.json';
 import rawMediaCatalog from './generated/media_catalog.json';
+import rawLessonVideos from './generated/lesson_videos.json';
 import type {
   HeadwayMediaItem,
+  LessonVideoEntry,
   LibraryResource,
   OfficialWordlistEntry,
   PortfolioCanDoItem,
@@ -20,6 +22,19 @@ export const LIBRARY_RESOURCES: LibraryResource[] =
   rawLibrary as LibraryResource[];
 export const MEDIA_CATALOG: HeadwayMediaItem[] =
   rawMediaCatalog as HeadwayMediaItem[];
+export const LESSON_VIDEOS: LessonVideoEntry[] =
+  rawLessonVideos as LessonVideoEntry[];
+
+const LESSON_VIDEO_MAP: Record<string, LessonVideoEntry> = Object.fromEntries(
+  LESSON_VIDEOS.map((v) => [v.youtubeId, v]),
+);
+
+export function getLessonVideo(
+  youtubeId: string | undefined,
+): LessonVideoEntry | undefined {
+  if (!youtubeId) return undefined;
+  return LESSON_VIDEO_MAP[youtubeId];
+}
 
 export const BOOK_PDFS: HeadwayMediaItem[] = MEDIA_CATALOG.filter(
   (m) => m.kind === 'book_pdf',

@@ -4,9 +4,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 
+import 'offline_video_service.dart';
+
 /// Offline local HTTP server serving bundled Flutter assets (`assets/headway_media/...`)
-/// over `127.0.0.1` with HTTP Range (206) support so HTML5 `<video>` and `<audio>`
-/// work smoothly inside Android WebView, and caching PDFs locally for native PdfRenderer.
+/// and downloaded offline lesson videos over `127.0.0.1` with HTTP Range (206) support
+/// so HTML5 `<video>` and `<audio>` work smoothly inside Android WebView, and caching
+/// PDFs locally for native PdfRenderer.
 class LocalMediaServer {
   LocalMediaServer._();
 
@@ -51,30 +54,58 @@ class LocalMediaServer {
     return 'http://127.0.0.1:$port/media?asset=$encoded';
   }
 
+  /// Returns a localhost HTTP URL for an offline downloaded YouTube lesson MP4.
+  Future<String?> offlineLessonVideoUrl(String youtubeId) async {
+    if (kIsWeb) return null;
+    final file = await OfflineVideoService.instance.getLocalFile(youtubeId);
+    if (file == null) return null;
+    final port = await ensureStarted();
+    final encoded = Uri.encodeComponent(youtubeId);
+    return 'http://127.0.0.1:$port/offline-video?id=$encoded';
+  }
+
   Future<void> _handleRequest(HttpRequest req) async {
     try {
-      if (req.uri.path != '/media') {
+      File? file;
+      String contentType = 'application/octet-stream';
+
+      if (req.uri.path == '/media') {
+        final assetPath = req.uri.queryParameters['asset'];
+        if (assetPath == null || !assetPath.startsWith('assets/headway_media/')) {
+          req.response.statusCode = HttpStatus.forbidden;
+          await req.response.close();
+          return;
+        }
+        file = await materializeAsset(assetPath);
+        final ext = assetPath.toLowerCase();
+        contentType = ext.endsWith('.mp4')
+            ? 'video/mp4'
+            : ext.endsWith('.mp3')
+                ? 'audio/mpeg'
+                : ext.endsWith('.pdf')
+                    ? 'application/pdf'
+                    : 'application/octet-stream';
+      } else if (req.uri.path == '/offline-video') {
+        final id = req.uri.queryParameters['id'];
+        if (id == null || id.isEmpty) {
+          req.response.statusCode = HttpStatus.badRequest;
+          await req.response.close();
+          return;
+        }
+        file = await OfflineVideoService.instance.getLocalFile(id);
+        if (file == null) {
+          req.response.statusCode = HttpStatus.notFound;
+          await req.response.close();
+          return;
+        }
+        contentType = 'video/mp4';
+      } else {
         req.response.statusCode = HttpStatus.notFound;
         await req.response.close();
         return;
       }
-      final assetPath = req.uri.queryParameters['asset'];
-      if (assetPath == null || !assetPath.startsWith('assets/headway_media/')) {
-        req.response.statusCode = HttpStatus.forbidden;
-        await req.response.close();
-        return;
-      }
 
-      final file = await materializeAsset(assetPath);
       final totalLength = await file.length();
-      final ext = assetPath.toLowerCase();
-      final contentType = ext.endsWith('.mp4')
-          ? 'video/mp4'
-          : ext.endsWith('.mp3')
-              ? 'audio/mpeg'
-              : ext.endsWith('.pdf')
-                  ? 'application/pdf'
-                  : 'application/octet-stream';
 
       req.response.headers.set(HttpHeaders.contentTypeHeader, contentType);
       req.response.headers.set(HttpHeaders.acceptRangesHeader, 'bytes');

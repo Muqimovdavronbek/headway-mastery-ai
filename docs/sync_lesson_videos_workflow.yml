@@ -1,0 +1,58 @@
+name: Sync 720p Lesson Videos to GitHub Releases
+
+on:
+  workflow_dispatch:
+    inputs:
+      book:
+        description: 'Book number (1-6) or all'
+        required: true
+        default: '1'
+      limit:
+        description: 'Max videos per book (0 = all)'
+        required: true
+        default: '0'
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        book: [1, 2, 3, 4, 5, 6]
+    steps:
+      - name: Skip non-selected books
+        id: check
+        run: |
+          if [ "${{ github.event.inputs.book }}" != "all" ] && [ "${{ github.event.inputs.book }}" != "${{ matrix.book }}" ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout repository
+        if: steps.check.outputs.run == 'true'
+        uses: actions/checkout@v4
+
+      - name: Install yt-dlp, ffmpeg, and Node.js
+        if: steps.check.outputs.run == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg nodejs
+          curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -o /tmp/yt-dlp
+          chmod +x /tmp/yt-dlp
+          sudo mv /tmp/yt-dlp /usr/local/bin/yt-dlp
+          yt-dlp --version
+
+      - name: Download, encode 720p HD, and upload to GitHub Releases
+        if: steps.check.outputs.run == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python3 scripts/sync_lesson_videos.py \
+            --book "${{ matrix.book }}" \
+            --limit "${{ github.event.inputs.limit }}"

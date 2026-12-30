@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -7,9 +7,11 @@ import {
   Bot,
   CheckCircle2,
   ClipboardCheck,
+  Download,
   ExternalLink,
   FileText,
   Film,
+  FolderOpen,
   Gamepad2,
   Headphones,
   Layers,
@@ -35,6 +37,7 @@ import {
 } from '../data/curriculum';
 import {
   getBookPdfsForBook,
+  getLessonVideo,
   getMediaForTopic,
   getPortfolioForTopic,
   getReadingsForTopic,
@@ -75,6 +78,11 @@ export const ClassroomPage: React.FC = () => {
   const portfolioRatings = progress.portfolioRatings ?? {};
 
   const [videoIdx, setVideoIdx] = useState(0);
+  const [forceYoutube, setForceYoutube] = useState(false);
+  const [videoRate, setVideoRate] = useState(1.0);
+  const [localVideoUrl, setLocalVideoUrl] = useState<string | null>(null);
+  const lessonVideoRef = useRef<HTMLVideoElement | null>(null);
+  const filePickerRef = useRef<HTMLInputElement | null>(null);
   const [activeMedia, setActiveMedia] = useState<HeadwayMediaItem | null>(null);
   const [rightTab, setRightTab] = useState<
     'grammar' | 'reading' | 'portfolio' | 'notes'
@@ -83,15 +91,48 @@ export const ClassroomPage: React.FC = () => {
 
   useEffect(() => {
     setVideoIdx(0);
+    setForceYoutube(false);
+    setVideoRate(1.0);
+    setLocalVideoUrl((prev) => {
+      if (prev) URL.revokeObjectURL(prev);
+      return null;
+    });
     setActiveMedia(null);
     setRightTab('grammar');
     setNoteDraft(getTopicProgress(progress, topicId).notes);
   }, [topicId]);
 
+  useEffect(() => {
+    setForceYoutube(false);
+    setLocalVideoUrl((prev) => {
+      if (prev) URL.revokeObjectURL(prev);
+      return null;
+    });
+  }, [videoIdx]);
+
   const activeVideoId = topic.videoIds[videoIdx] ?? topic.videoIds[0];
+  const lessonVideo = getLessonVideo(activeVideoId);
+  const useDirectMp4 = Boolean((lessonVideo || localVideoUrl) && !forceYoutube);
   const isVideoWatched = activeVideoId
     ? tp.watchedVideoIds.includes(activeVideoId)
     : false;
+
+  const handleVideoRate = (r: number) => {
+    setVideoRate(r);
+    if (lessonVideoRef.current) {
+      lessonVideoRef.current.playbackRate = r;
+    }
+  };
+
+  const handleLocalFilePick = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (localVideoUrl) URL.revokeObjectURL(localVideoUrl);
+    setLocalVideoUrl(URL.createObjectURL(file));
+    setForceYoutube(false);
+    showToast(`Oflayn video ochildi: ${file.name} ⚡`, 'emerald');
+    e.target.value = '';
+  };
 
   const handleToggleWatched = () => {
     if (!activeVideoId) return;
@@ -198,7 +239,22 @@ export const ClassroomPage: React.FC = () => {
         <div className="space-y-4 xl:col-span-7">
           <div className="overflow-hidden rounded-3xl border border-slate-200 bg-slate-950 shadow-lg dark:border-slate-800">
             <div className="aspect-video w-full bg-black">
-              {activeVideoId ? (
+              {useDirectMp4 ? (
+                <video
+                  key={localVideoUrl ?? lessonVideo?.mp4Url}
+                  ref={lessonVideoRef}
+                  src={localVideoUrl ?? lessonVideo?.mp4Url}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  onLoadedMetadata={() => {
+                    if (lessonVideoRef.current) {
+                      lessonVideoRef.current.playbackRate = videoRate;
+                    }
+                  }}
+                  className="h-full w-full bg-black"
+                />
+              ) : activeVideoId ? (
                 <iframe
                   key={activeVideoId}
                   src={`https://www.youtube.com/embed/${activeVideoId}?rel=0&modestbranding=1`}
@@ -213,6 +269,72 @@ export const ClassroomPage: React.FC = () => {
                 </div>
               )}
             </div>
+
+            {/* Direct MP4 & Offline Bar */}
+            {(lessonVideo || localVideoUrl) && (
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 bg-slate-950 px-4 py-2 text-xs text-slate-200">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-500/20 px-2 py-0.5 text-[11px] font-extrabold text-emerald-300">
+                    {localVideoUrl
+                      ? '⚡ 100% Oflayn (Qurilmadan)'
+                      : `🎬 Ichki MP4 • ${lessonVideo!.height >= 720 ? `${lessonVideo!.height}p HD` : `${lessonVideo!.height}p`} • ${lessonVideo!.sizeLabel}`}
+                  </span>
+                  {useDirectMp4 && (
+                    <div className="flex items-center gap-1">
+                      {[0.75, 1.0, 1.25, 1.5].map((r) => (
+                        <button
+                          key={r}
+                          type="button"
+                          onClick={() => handleVideoRate(r)}
+                          className={`rounded-md px-2 py-0.5 text-[11px] font-extrabold transition ${
+                            videoRate === r
+                              ? 'bg-emerald-500 text-slate-950'
+                              : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                          }`}
+                        >
+                          {r}x
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {lessonVideo && (
+                    <a
+                      href={lessonVideo.mp4Url}
+                      download={`${lessonVideo.youtubeId}.mp4`}
+                      className="inline-flex items-center gap-1 rounded-lg bg-emerald-500/20 px-2.5 py-1 text-[11px] font-bold text-emerald-300 hover:bg-emerald-500/30"
+                    >
+                      <Download className="h-3.5 w-3.5" />
+                      Oflayn yuklab olish
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => filePickerRef.current?.click()}
+                    className="inline-flex items-center gap-1 rounded-lg bg-slate-800 px-2.5 py-1 text-[11px] font-bold text-slate-200 hover:bg-slate-700"
+                  >
+                    <FolderOpen className="h-3.5 w-3.5" />
+                    Oflayn ochish
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setForceYoutube((v) => !v)}
+                    className="rounded-lg bg-slate-800 px-2.5 py-1 text-[11px] font-bold text-slate-300 hover:bg-slate-700"
+                  >
+                    {forceYoutube ? 'Ichki MP4' : 'YouTube'}
+                  </button>
+                  <input
+                    ref={filePickerRef}
+                    type="file"
+                    accept="video/mp4,video/*"
+                    onChange={handleLocalFilePick}
+                    className="hidden"
+                  />
+                </div>
+              </div>
+            )}
 
             {/* Video Action Toolbar */}
             <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-900 px-4 py-3 text-white">

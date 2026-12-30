@@ -218,6 +218,18 @@ export interface HeadwayMediaItem {
   sizeLabel: string;
 }
 
+export interface LessonVideoEntry {
+  youtubeId: string;
+  book: number;
+  title: string;
+  durationSec: number;
+  width: number;
+  height: number;
+  sizeBytes: number;
+  sizeLabel: string;
+  mp4Url: string;
+}
+
 export interface RoadmapMetrics {
   completedCount: number;
   currentDay: number;
