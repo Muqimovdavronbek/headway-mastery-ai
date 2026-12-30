@@ -6,7 +6,7 @@ on:
       book:
         description: 'Book number (1-6) or all'
         required: true
-        default: '1'
+        default: 'all'
       limit:
         description: 'Max videos per book (0 = all)'
         required: true
@@ -42,10 +42,17 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg nodejs
-          curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -o /tmp/yt-dlp
+          curl -fsSL https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -o /tmp/yt-dlp
           chmod +x /tmp/yt-dlp
           sudo mv /tmp/yt-dlp /usr/local/bin/yt-dlp
           yt-dlp --version
+
+      - name: Optional YouTube cookies
+        if: steps.check.outputs.run == 'true' && secrets.YT_COOKIES != ''
+        env:
+          YT_COOKIES: ${{ secrets.YT_COOKIES }}
+        run: |
+          printf '%s' "$YT_COOKIES" > /tmp/yt_cookies.txt
 
       - name: Download, encode 720p HD, and upload to GitHub Releases
         if: steps.check.outputs.run == 'true'
@@ -53,6 +60,38 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
         run: |
+          COOKIES_ARG=""
+          if [ -s /tmp/yt_cookies.txt ]; then
+            COOKIES_ARG="--cookies /tmp/yt_cookies.txt"
+          fi
           python3 scripts/sync_lesson_videos.py \
             --book "${{ matrix.book }}" \
-            --limit "${{ github.event.inputs.limit }}"
+            --limit "${{ github.event.inputs.limit }}" \
+            $COOKIES_ARG
+
+  publish_manifest:
+    needs: sync
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Regenerate Web & Flutter video manifests from live GitHub Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python3 scripts/sync_lesson_videos.py --manifest-only
+
+      - name: Commit & push updated manifests to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web_platform/src/data/generated/lesson_videos.json lib/data/lesson_video_manifest.dart
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(video): update 720p lesson video manifests from GitHub Releases"
+            git push origin HEAD:main
+          else
+            echo "No manifest changes to commit."
+          fi

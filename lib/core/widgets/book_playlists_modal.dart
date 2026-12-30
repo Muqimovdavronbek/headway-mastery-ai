@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../data/lesson_video_manifest.dart';
 import '../../data/media_catalog_seed.dart';
 import '../../data/models/media_item_model.dart';
 import '../../data/models/playlist_model.dart';
@@ -11,6 +12,7 @@ import '../../data/reading_seed.dart';
 import '../../data/wordlist_seed.dart';
 import '../../features/library/screens/offline_media_viewer_screen.dart';
 import '../../providers/app_providers.dart';
+import '../services/offline_video_service.dart';
 import '../services/voice_service.dart';
 import '../theme/app_theme.dart';
 import 'reading_passage_card.dart';
@@ -65,6 +67,57 @@ class _BookPlaylistsSheetState extends ConsumerState<_BookPlaylistsSheet> {
   String _audioSource = 'all'; // 'all' | 'beg_sb' | 'beg_wb' | 'elem_wb'
   int _playlistBook = -1;
   String _wlQuery = '';
+  Set<String> _offlineLessonIds = {};
+  bool _batchDownloading = false;
+  String _batchStatus = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _refreshOfflineLessons();
+  }
+
+  Future<void> _refreshOfflineLessons() async {
+    final ids = await OfflineVideoService.instance.listDownloadedIds();
+    if (mounted) setState(() => _offlineLessonIds = ids);
+  }
+
+  Future<void> _downloadBookLessons(int book) async {
+    if (_batchDownloading) return;
+    final list = LessonVideoManifest.forBook(book);
+    if (list.isEmpty) return;
+    setState(() {
+      _batchDownloading = true;
+      _batchStatus = '$book-kitob videolari yuklanmoqda...';
+    });
+    var done = 0;
+    for (final v in list) {
+      if (!mounted) break;
+      if (_offlineLessonIds.contains(v.youtubeId)) {
+        done++;
+        continue;
+      }
+      setState(() {
+        _batchStatus = '$book-kitob: ${done + 1}/${list.length} (${v.sizeLabel})';
+      });
+      try {
+        await OfflineVideoService.instance.downloadVideo(v);
+        done++;
+        await _refreshOfflineLessons();
+      } catch (_) {}
+    }
+    if (mounted) {
+      setState(() {
+        _batchDownloading = false;
+        _batchStatus = '';
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('$book-kitob: $done/${list.length} ta 720p video oflayn saqlandi ⚡'),
+        ),
+      );
+    }
+  }
 
   Future<void> _openUrl(String rawUrl) async {
     final uri = Uri.parse(rawUrl);
@@ -276,9 +329,76 @@ class _BookPlaylistsSheetState extends ConsumerState<_BookPlaylistsSheet> {
     final videos = MediaCatalogSeed.videos
         .where((v) => _unitFilter == 0 || v.unit == _unitFilter)
         .toList();
+    final mirroredCount = LessonVideoManifest.byId.length;
 
     return Column(
       children: [
+        if (mirroredCount > 0)
+          Container(
+            margin: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: AppTheme.emerald.withValues(alpha: 0.10),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: AppTheme.emerald.withValues(alpha: 0.35),
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const Icon(
+                      Icons.offline_pin_rounded,
+                      size: 18,
+                      color: AppTheme.emerald,
+                    ),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        '720p Dars Videolari (Oflayn): ${_offlineLessonIds.length}/$mirroredCount saqlangan',
+                        style: const TextStyle(
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                if (_batchDownloading) ...[
+                  const SizedBox(height: 6),
+                  Text(_batchStatus, style: const TextStyle(fontSize: 11.5)),
+                  const SizedBox(height: 4),
+                  const LinearProgressIndicator(
+                    minHeight: 5,
+                    color: AppTheme.emerald,
+                  ),
+                ] else ...[
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: [
+                      for (int b = 1; b <= 6; b++)
+                        if (LessonVideoManifest.forBook(b).isNotEmpty)
+                          ActionChip(
+                            avatar: const Icon(
+                              Icons.download_rounded,
+                              size: 15,
+                            ),
+                            label: Text(
+                              '$b-kitob (${LessonVideoManifest.forBook(b).length})',
+                              style: const TextStyle(fontSize: 11.5),
+                            ),
+                            onPressed: () => _downloadBookLessons(b),
+                          ),
+                    ],
+                  ),
+                ],
+              ],
+            ),
+          ),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
           child: Row(
