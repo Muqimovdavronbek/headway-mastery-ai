@@ -1,12 +1,14 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Download,
   ExternalLink,
   FileText,
   Film,
   Headphones,
+  Loader2,
   X,
 } from 'lucide-react';
+import { fetchAndCacheMedia } from '../services/pwaOfflineService';
 import type { HeadwayMediaItem } from '../types';
 
 interface InlineMediaPlayerProps {
@@ -20,7 +22,45 @@ export const InlineMediaPlayer: React.FC<InlineMediaPlayerProps> = ({
 }) => {
   const mediaRef = useRef<HTMLVideoElement | HTMLAudioElement | null>(null);
   const [rate, setRate] = useState(1.0);
-  const url = `./${item.relativePath}`;
+  const rawUrl = `./${item.relativePath}`;
+  const [resolvedUrl, setResolvedUrl] = useState<string>(rawUrl);
+  const [loadingChunks, setLoadingChunks] = useState<boolean>(false);
+
+  const isPdf = item.kind === 'book_pdf' || item.kind === 'reading_pdf';
+  const isVideo = item.kind === 'video';
+
+  useEffect(() => {
+    let cancelled = false;
+    let createdBlobUrl: string | null = null;
+    setResolvedUrl(rawUrl);
+
+    // Check if direct file exists; if 404 (chunked large book/video), assemble & cache offline!
+    const resolve = async () => {
+      try {
+        const head = await fetch(rawUrl, { method: 'HEAD' });
+        if (head.ok) return;
+        if (head.status === 404) {
+          if (!cancelled) setLoadingChunks(true);
+          const fullRes = await fetchAndCacheMedia(rawUrl);
+          if (!cancelled && fullRes.ok) {
+            const blob = await fullRes.blob();
+            createdBlobUrl = URL.createObjectURL(blob);
+            setResolvedUrl(createdBlobUrl);
+          }
+        }
+      } catch {
+        // Offline or SW will handle directly from cache
+      } finally {
+        if (!cancelled) setLoadingChunks(false);
+      }
+    };
+    resolve();
+
+    return () => {
+      cancelled = true;
+      if (createdBlobUrl) URL.revokeObjectURL(createdBlobUrl);
+    };
+  }, [rawUrl]);
 
   const changeRate = (next: number) => {
     setRate(next);
@@ -28,9 +68,6 @@ export const InlineMediaPlayer: React.FC<InlineMediaPlayerProps> = ({
       mediaRef.current.playbackRate = next;
     }
   };
-
-  const isPdf = item.kind === 'book_pdf' || item.kind === 'reading_pdf';
-  const isVideo = item.kind === 'video';
 
   return (
     <div className="overflow-hidden rounded-2xl border border-emerald-500/40 bg-slate-950 text-white shadow-xl">
@@ -56,7 +93,7 @@ export const InlineMediaPlayer: React.FC<InlineMediaPlayerProps> = ({
 
         <div className="flex items-center gap-1.5">
           <a
-            href={url}
+            href={resolvedUrl}
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1 rounded-lg bg-slate-800 px-2.5 py-1 text-[11px] font-bold text-slate-200 hover:bg-slate-700"
@@ -65,8 +102,8 @@ export const InlineMediaPlayer: React.FC<InlineMediaPlayerProps> = ({
             Oyna
           </a>
           <a
-            href={url}
-            download
+            href={resolvedUrl}
+            download={item.relativePath.split('/').pop()}
             className="inline-flex items-center gap-1 rounded-lg bg-emerald-500/20 px-2.5 py-1 text-[11px] font-bold text-emerald-300 hover:bg-emerald-500/30"
           >
             <Download className="h-3.5 w-3.5" />
@@ -86,14 +123,22 @@ export const InlineMediaPlayer: React.FC<InlineMediaPlayerProps> = ({
       </div>
 
       {/* Media Body */}
-      {isVideo ? (
+      {loadingChunks ? (
+        <div className="flex flex-col items-center justify-center gap-2 py-16 text-xs text-slate-300">
+          <Loader2 className="h-7 w-7 animate-spin text-emerald-400" />
+          <p className="font-bold">Fayl yuklanib oflayn keshga saqlanmoqda...</p>
+          <p className="text-[11px] text-slate-400">
+            Keyingi safar internetsiz bir zumda ochiladi ⚡
+          </p>
+        </div>
+      ) : isVideo ? (
         <div className="p-3">
           <video
-            key={url}
+            key={resolvedUrl}
             ref={(el) => {
               mediaRef.current = el;
             }}
-            src={url}
+            src={resolvedUrl}
             controls
             playsInline
             autoPlay
@@ -119,8 +164,8 @@ export const InlineMediaPlayer: React.FC<InlineMediaPlayerProps> = ({
       ) : isPdf ? (
         <div className="h-[68vh] w-full bg-slate-900">
           <iframe
-            key={url}
-            src={url}
+            key={resolvedUrl}
+            src={resolvedUrl}
             title={item.titleUz}
             className="h-full w-full"
           />
@@ -128,11 +173,11 @@ export const InlineMediaPlayer: React.FC<InlineMediaPlayerProps> = ({
       ) : (
         <div className="p-4">
           <audio
-            key={url}
+            key={resolvedUrl}
             ref={(el) => {
               mediaRef.current = el;
             }}
-            src={url}
+            src={resolvedUrl}
             controls
             autoPlay
             className="w-full"
