@@ -1,0 +1,19 @@
+{
+  "name": "Headway Mastery AI — Oflayn Ingliz Tili Platformasi",
+  "short_name": "Headway AI",
+  "description": "25 kunlik, 74 mavzuli ingliz tili kursi, 405 ta oflayn Headway 5e kitob/audio/video va 720p dars videolari.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "lang": "uz",
+  "icons": [
+    {
+      "src": "./app_logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
