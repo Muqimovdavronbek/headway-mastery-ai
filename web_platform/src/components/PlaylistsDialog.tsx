@@ -1,8 +1,9 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   BookOpen,
   CheckCircle2,
   ClipboardCheck,
+  Download,
   ExternalLink,
   FileText,
   Film,
@@ -12,12 +13,14 @@ import {
   Search,
   Sparkles,
   Volume2,
+  WifiOff,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { getBookMeta } from '../data/curriculum';
 import {
   AUDIO_TRACKS,
   BOOK_PDFS,
+  MEDIA_CATALOG,
   OFFICIAL_WORDLIST,
   PORTFOLIO_ITEMS,
   READING_PDFS,
@@ -29,6 +32,10 @@ import {
   getPlaylistEmbedUrl,
   getPlaylistUrl,
 } from '../data/playlists';
+import {
+  getOfflineCachedCount,
+  precacheMediaUrls,
+} from '../services/pwaOfflineService';
 import { voiceService } from '../services/voiceService';
 import type { HeadwayMediaItem, ResourcePlaylist } from '../types';
 import { InlineMediaPlayer } from './InlineMediaPlayer';
@@ -71,6 +78,42 @@ export const PlaylistsDialog: React.FC<PlaylistsDialogProps> = ({
   const [playlistBookFilter, setPlaylistBookFilter] = useState<number>(-1);
   const [activeMedia, setActiveMedia] = useState<HeadwayMediaItem | null>(null);
   const [previewItem, setPreviewItem] = useState<ResourcePlaylist | null>(null);
+  const [cachedCount, setCachedCount] = useState<number>(0);
+  const [cachingState, setCachingState] = useState<{
+    running: boolean;
+    done: number;
+    total: number;
+    failed: number;
+  }>({ running: false, done: 0, total: 0, failed: 0 });
+  const abortRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    if (open) {
+      getOfflineCachedCount().then(setCachedCount);
+    }
+  }, [open]);
+
+  const handlePrecache = async (items: HeadwayMediaItem[], label: string) => {
+    if (cachingState.running) return;
+    const ctrl = new AbortController();
+    abortRef.current = ctrl;
+    const urls = items.map((m) => `./${m.relativePath}`);
+    setCachingState({ running: true, done: 0, total: urls.length, failed: 0 });
+    const res = await precacheMediaUrls(
+      urls,
+      (done, total, failed) =>
+        setCachingState({ running: true, done, total, failed }),
+      ctrl.signal,
+    );
+    abortRef.current = null;
+    setCachingState({ running: false, done: res.done, total: urls.length, failed: res.failed });
+    const totalCached = await getOfflineCachedCount();
+    setCachedCount(totalCached);
+    showToast(
+      `${label}: ${res.done - res.failed}/${urls.length} ta fayl oflayn keshga saqlandi ⚡`,
+      'emerald',
+    );
+  };
 
   const existingVocabWords = useMemo(
     () => new Set(vocab.map((c) => c.word.toLowerCase())),
@@ -162,6 +205,55 @@ export const PlaylistsDialog: React.FC<PlaylistsDialogProps> = ({
       subtitle="Barcha 405 ta arxivdan chiqarilgan fayl (28 PDF, 28 MP4 video, 349 MP3 audio) bevosita platforma ichida!"
       maxWidthClass="w-[min(96vw,68rem)]"
     >
+      {/* PWA Offline Cache Bar for zero-internet village study */}
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-xs">
+        <div className="flex items-center gap-2">
+          <WifiOff className="h-4 w-4 shrink-0 text-emerald-500" />
+          <div>
+            <p className="font-extrabold text-emerald-700 dark:text-emerald-300">
+              100% Oflayn Rejim (PWA) — {cachedCount} ta fayl brauzerda saqlangan
+            </p>
+            {cachingState.running && (
+              <p className="text-[11px] text-slate-600 dark:text-slate-300">
+                Saqlanmoqda: {cachingState.done}/{cachingState.total} fayl...
+              </p>
+            )}
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-1.5">
+          {cachingState.running ? (
+            <button
+              type="button"
+              onClick={() => abortRef.current?.abort()}
+              className="rounded-lg bg-rose-500/20 px-2.5 py-1 text-[11px] font-bold text-rose-400 hover:bg-rose-500/30"
+            >
+              To‘xtatish
+            </button>
+          ) : (
+            <>
+              <button
+                type="button"
+                onClick={() =>
+                  handlePrecache([...BOOK_PDFS, ...READING_PDFS], 'PDF Kitoblar')
+                }
+                className="inline-flex items-center gap-1 rounded-lg bg-emerald-500 px-2.5 py-1 text-[11px] font-extrabold text-slate-950 hover:bg-emerald-400"
+              >
+                <Download className="h-3.5 w-3.5" />
+                PDF’larni saqlash
+              </button>
+              <button
+                type="button"
+                onClick={() => handlePrecache(MEDIA_CATALOG, 'Barcha 405 fayl')}
+                className="inline-flex items-center gap-1 rounded-lg bg-slate-800 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-slate-700"
+              >
+                <Download className="h-3.5 w-3.5" />
+                Hammasini oflayn saqlash
+              </button>
+            </>
+          )}
+        </div>
+      </div>
+
       {/* Inline Active Media Player (Video / Audio / PDF right inside the dialog!) */}
       {activeMedia && (
         <div className="mb-4">
