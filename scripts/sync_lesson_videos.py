@@ -194,8 +194,13 @@ def download_and_encode(item: dict, cookies_file: str | None) -> tuple[Path, dic
         "bestvideo[height<=1080][protocol=https]+bestaudio[protocol=https]/"
         "best[height<=720]/best"
     )
+    yt_bin = (
+        "/home/admin3011/.local/bin/yt-dlp"
+        if os.path.isfile("/home/admin3011/.local/bin/yt-dlp")
+        else "yt-dlp"
+    )
     yt_cmd = [
-        "yt-dlp",
+        yt_bin,
         "--no-warnings",
         "--no-playlist",
         "--continue",
